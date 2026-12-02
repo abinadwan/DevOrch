@@ -14,3 +14,11 @@ Current display name **DevOrch**, package ID `devorch`, central skill ID `develo
 | `skills/<id>/assets/icon.svg` and `icon.png` | Skill interface icons |
 
 Use meaningful alt text and light/dark variants. Actual host rendering and repository social preview configuration require separate verification; see [Review](REVIEW.md) and [Accessibility](../ACCESSIBILITY.md).
+
+## Visual Asset Provenance
+
+All DevOrch visual assets were generated using
+ChatGPT specifically for this project.
+
+No third-party visual assets were incorporated,
+as confirmed by the project owner.
