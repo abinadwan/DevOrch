@@ -1,0 +1,3535 @@
+[
+  {
+    "id": "I01-stable-target",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "I02-advanced-target",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-new",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "I03-missing-target",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": null,
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "I04-stale-approval",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-approval"
+  },
+  {
+    "id": "I05-stale-checks",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-checks"
+  },
+  {
+    "id": "I06-no-coordination",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": null
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "I07-source-only-capability",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "I08-coordinated-positive",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas",
+        "merge-coordination"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "coordinated",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "I09-missing-approved-target",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": null
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-approval"
+  },
+  {
+    "id": "I10-unbound-safety",
+    "kind": "integration",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-proof",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "other"
+      }
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "R01-retained-owner",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "blocked",
+      "reason": "unresolved-effects",
+      "task": "A"
+    }
+  },
+  {
+    "id": "R02-dropped-active-slot",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "active-task-mismatch"
+    }
+  },
+  {
+    "id": "R03-in-progress-pending",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "IN_PROGRESS",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "blocked",
+      "reason": "unresolved-effects",
+      "task": "A"
+    }
+  },
+  {
+    "id": "R04-safe-blocked",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "B"
+    }
+  },
+  {
+    "id": "R05-unresolved-reclassified",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "invalid-effects"
+    }
+  },
+  {
+    "id": "R06-legacy",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 1,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "legacy-checkpoint"
+    }
+  },
+  {
+    "id": "R07-missing-effect-observation",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": null
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "invalid-effects"
+    }
+  },
+  {
+    "id": "R08-release-unproven",
+    "kind": "write",
+    "input": {
+      "storageAvailable": true,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "previousWriteUnknown": false,
+      "previousReadVerified": true,
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "unresolved-effects"
+    }
+  },
+  {
+    "id": "R09-release-proven",
+    "kind": "write",
+    "input": {
+      "storageAvailable": true,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "previousWriteUnknown": false,
+      "previousReadVerified": true,
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "reconciled",
+              "attemptId": "attempt-A",
+              "reference": "verified-observation",
+              "verified": true,
+              "dispositionAuthorized": true
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "decision": "write-with-cas"
+    }
+  },
+  {
+    "id": "R10-owner-changed",
+    "kind": "write",
+    "input": {
+      "storageAvailable": true,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "previousWriteUnknown": false,
+      "previousReadVerified": true,
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "other",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "reconciled",
+              "attemptId": "attempt-A",
+              "reference": "verified-observation",
+              "verified": true,
+              "dispositionAuthorized": true
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "unresolved-effects"
+    }
+  },
+  {
+    "id": "R11-unverified-previous",
+    "kind": "write",
+    "input": {
+      "storageAvailable": true,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "previousWriteUnknown": false,
+      "previousReadVerified": false,
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "reconciled",
+              "attemptId": "attempt-A",
+              "reference": "verified-observation",
+              "verified": true,
+              "dispositionAuthorized": true
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "decision": "reconcile"
+    }
+  },
+  {
+    "id": "R12-conflicting-evidence",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "VERIFIED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            },
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "pass-log",
+                "environment": "local",
+                "state": "current"
+              },
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "fail",
+                "reference": "fail-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "R13-superseded-evidence",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "VERIFIED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            },
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "pass-log",
+                "environment": "local",
+                "state": "current"
+              },
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "fail",
+                "reference": "fail-log",
+                "environment": "local",
+                "state": "superseded",
+                "supersededBy": "pass-log",
+                "supersessionReference": "verified-retest",
+                "supersessionVerified": true
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "B"
+    }
+  },
+  {
+    "id": "R14-unproven-supersession",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "VERIFIED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            },
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "pass-log",
+                "environment": "local",
+                "state": "current"
+              },
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "fail",
+                "reference": "fail-log",
+                "environment": "local",
+                "state": "superseded",
+                "supersededBy": "pass-log"
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "R15-unknown-evidence",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "status": "VERIFIED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            },
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "pass-log",
+                "environment": "local",
+                "state": "current"
+              },
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "unknown",
+                "reference": "fail-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "R16-independent-lane-positive",
+    "kind": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "independent-lane",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "lane-B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "lane-B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "independent-lane",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "lane-B"
+    }
+  },
+  {
+    "id": "R17-unresolved-other-task",
+    "kind": "write",
+    "input": {
+      "storageAvailable": true,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "previousWriteUnknown": false,
+      "previousReadVerified": true,
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "A",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "PLANNED",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "reconcile",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "status": "BLOCKED",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "pending",
+              "attemptId": "attempt-A"
+            }
+          },
+          {
+            "id": "B",
+            "status": "IN_PROGRESS",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "multiple-active-tasks"
+    }
+  },
+  {
+    "id": "G01-release-eligible",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "operation": "release",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": true
+    },
+    "expected": "eligible-for-operation-preflight"
+  },
+  {
+    "id": "G02-release-gate-false",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "operation": "release",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": false
+    },
+    "expected": "block-release"
+  },
+  {
+    "id": "G03-checkpoint-false",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "operation": "release",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": false,
+      "releaseGatesPassed": true
+    },
+    "expected": "block-release"
+  },
+  {
+    "id": "G04-missing-release-gates",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "operation": "release",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": null
+    },
+    "expected": "block-release"
+  },
+  {
+    "id": "G05-merge-eligible",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "merge",
+      "operation": "merge",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": true,
+      "targetRevisionVerified": true,
+      "integrationGatesPassed": true
+    },
+    "expected": "eligible-for-operation-preflight"
+  },
+  {
+    "id": "G06-merge-stale-target",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "merge",
+      "operation": "merge",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": true,
+      "targetRevisionVerified": false,
+      "integrationGatesPassed": true
+    },
+    "expected": "block-merge"
+  },
+  {
+    "id": "G07-operation-mismatch",
+    "kind": "gate",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "operation": "merge",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": true
+    },
+    "expected": "block-release"
+  },
+  {
+    "id": "G08-resume-unreconciled",
+    "kind": "gate",
+    "input": {
+      "event": "resume",
+      "checkpointVerified": true,
+      "recoveryDecision": "blocked"
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "G09-required-checks-unknown",
+    "kind": "gate",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "checkpointVerified": true
+    },
+    "expected": "stay"
+  },
+  {
+    "id": "L01-full-coverage",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "ready"
+    }
+  },
+  {
+    "id": "L02-missing-coverage-declaration",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": null
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "L03-missing-empty-ar",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "L04-justified-na",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {
+            "empty": {
+              "reason": "no empty state on this surface",
+              "reference": "verified-ui-contract"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "ready"
+    }
+  },
+  {
+    "id": "L05-unjustified-na",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {
+            "empty": {
+              "reason": "not needed"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "L06-hardcoded-check-missing",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "L07-layout-cannot-exempt",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {
+            "layout": {
+              "reason": "skip",
+              "reference": "note"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "L08-unrelated-unit-coverage",
+    "kind": "planner",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  }
+]

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Exploration"
+  short_description: "Use for explicit ideation or material unresolved design decisions; skip clear approved implementation and routine fixes without design choices."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

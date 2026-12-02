@@ -1,0 +1,5 @@
+interface:
+  display_name: "Decision Mapping"
+  short_description: "Map unresolved decisions for complex multi-session efforts or explicit Wayfinder requests; preserve prior decisions without duplicating execution plans."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

@@ -1,0 +1,3253 @@
+[
+  {
+    "id": "resume-active",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "B"
+    }
+  },
+  {
+    "id": "resume-next",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "B"
+    }
+  },
+  {
+    "id": "completed-not-replayed",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "complete"
+    }
+  },
+  {
+    "id": "blocked-dependency",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "BLOCKED",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "blocked",
+      "reason": "no-eligible-task"
+    }
+  },
+  {
+    "id": "duplicate-id",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "invalid-task"
+    }
+  },
+  {
+    "id": "cycle",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "dependency-cycle"
+    }
+  },
+  {
+    "id": "missing-dependency",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": null,
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "X"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "missing-dependency"
+    }
+  },
+  {
+    "id": "stale-prerequisite",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": false,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "missing-evidence",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "evidence-wrong-candidate",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "xyz",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "accepted-without-approval",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "ACCEPTED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "stale-or-incomplete-evidence"
+    }
+  },
+  {
+    "id": "accepted-with-approval",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "ACCEPTED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "approval": {
+              "authorized": true,
+              "candidate": "abc",
+              "reference": "user-message"
+            },
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "B"
+    }
+  },
+  {
+    "id": "active-unmet",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "active-dependency-unmet"
+    }
+  },
+  {
+    "id": "multiple-active",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "multiple-active-tasks"
+    }
+  },
+  {
+    "id": "mismatched-active",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "C",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "active-task-mismatch"
+    }
+  },
+  {
+    "id": "unverified-read",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": false,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "checkpoint-unverified-or-write-unknown"
+    }
+  },
+  {
+    "id": "interrupted-write",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": true
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "checkpoint-unverified-or-write-unknown"
+    }
+  },
+  {
+    "id": "missing-checkpoint",
+    "op": "resume",
+    "input": {
+      "checkpoint": null,
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "invalid-checkpoint"
+    }
+  },
+  {
+    "id": "candidate-changed",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "xyz",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "workspace-mismatch"
+    }
+  },
+  {
+    "id": "branch-changed",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "other",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "workspace-mismatch"
+    }
+  },
+  {
+    "id": "dirty-changed",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": true
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "workspace-mismatch"
+    }
+  },
+  {
+    "id": "dirty-unsaved",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": true,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "reconcile",
+      "reason": "unsaved-work"
+    }
+  },
+  {
+    "id": "dirty-recoverable",
+    "op": "resume",
+    "input": {
+      "checkpoint": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "patch-hash",
+        "dirty": true,
+        "dirtyRecoverable": true,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "observed": {
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "patch-hash",
+        "dirty": true
+      },
+      "readVerified": true,
+      "writePending": false
+    },
+    "expected": {
+      "decision": "resume",
+      "task": "B"
+    }
+  },
+  {
+    "id": "write-cas",
+    "op": "write",
+    "input": {
+      "storageAvailable": true,
+      "previousWriteUnknown": false,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previousReadVerified": true
+    },
+    "expected": {
+      "decision": "write-with-cas"
+    }
+  },
+  {
+    "id": "write-conflict",
+    "op": "write",
+    "input": {
+      "storageAvailable": true,
+      "previousWriteUnknown": false,
+      "actualRevisionKnown": true,
+      "actualRevision": 2,
+      "expectedRevision": 1,
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previousReadVerified": true
+    },
+    "expected": {
+      "decision": "conflict"
+    }
+  },
+  {
+    "id": "unknown-write",
+    "op": "write",
+    "input": {
+      "storageAvailable": true,
+      "previousWriteUnknown": true,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previousReadVerified": true
+    },
+    "expected": {
+      "decision": "reconcile"
+    }
+  },
+  {
+    "id": "unknown-revision",
+    "op": "write",
+    "input": {
+      "storageAvailable": true,
+      "previousWriteUnknown": false,
+      "actualRevisionKnown": false,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previousReadVerified": true
+    },
+    "expected": {
+      "decision": "reconcile"
+    }
+  },
+  {
+    "id": "no-storage",
+    "op": "write",
+    "input": {
+      "storageAvailable": false,
+      "previousWriteUnknown": false,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "next": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previousReadVerified": true
+    },
+    "expected": {
+      "decision": "handoff"
+    }
+  },
+  {
+    "id": "invalid-revision",
+    "op": "write",
+    "input": {
+      "storageAvailable": true,
+      "previousWriteUnknown": false,
+      "actualRevisionKnown": true,
+      "actualRevision": 1,
+      "expectedRevision": 1,
+      "next": {
+        "schemaVersion": 2,
+        "revision": 3,
+        "previousRevision": 2,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previous": {
+        "schemaVersion": 2,
+        "revision": 1,
+        "previousRevision": 0,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "previousReadVerified": true
+    },
+    "expected": {
+      "decision": "reject",
+      "reason": "revision-mismatch"
+    }
+  },
+  {
+    "id": "readback-match",
+    "op": "readback",
+    "input": {
+      "expected": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": true
+  },
+  {
+    "id": "readback-difference",
+    "op": "readback",
+    "input": {
+      "expected": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "different",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      }
+    },
+    "expected": false
+  },
+  {
+    "id": "readback-missing",
+    "op": "readback",
+    "input": {
+      "expected": {
+        "schemaVersion": 2,
+        "revision": 2,
+        "previousRevision": 1,
+        "project": "example",
+        "branch": "feature",
+        "candidate": "abc",
+        "worktreeFingerprint": "clean",
+        "dirty": false,
+        "dirtyRecoverable": false,
+        "timestamp": "2026-11-28T00:00:00Z",
+        "nextAction": "finish B",
+        "activeTask": "B",
+        "tasks": [
+          {
+            "id": "A",
+            "owner": "agent",
+            "scope": [
+              "A.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [],
+            "status": "VERIFIED",
+            "candidate": "abc",
+            "evidenceCurrent": true,
+            "evidence": [
+              {
+                "criterion": "AC1",
+                "candidate": "abc",
+                "result": "pass",
+                "reference": "test-log",
+                "environment": "local",
+                "state": "current"
+              }
+            ],
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "B",
+            "owner": "agent",
+            "scope": [
+              "B.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "A"
+            ],
+            "status": "IN_PROGRESS",
+            "effects": {
+              "state": "clear"
+            }
+          },
+          {
+            "id": "C",
+            "owner": "agent",
+            "scope": [
+              "C.js"
+            ],
+            "criteria": [
+              "AC1"
+            ],
+            "dependencies": [
+              "B"
+            ],
+            "status": "PLANNED",
+            "effects": {
+              "state": "clear"
+            }
+          }
+        ]
+      },
+      "actual": null
+    },
+    "expected": false
+  }
+]

@@ -1,0 +1,3 @@
+# Design completeness check
+
+For complex or high-impact designs only when independent review adds material value. Read the authorized existing design [DOCUMENT_PATH], relevant constraints and prior evidence. Identify material missing requirements, risks and acceptance gaps; rank by impact and explain why. Do not restart brainstorming, propose an unsolicited replacement design, repeat answered questions or read unrelated files. Report no findings if none remain. Do not send data elsewhere. If actual authorized delegation is unavailable, the primary agent may perform a scoped self-review and disclose that it is not independent.

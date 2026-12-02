@@ -1,0 +1,5 @@
+interface:
+  display_name: "Interactive Prototyping"
+  short_description: "Use for requested disposable interactive UI, state or logic experiments; ask before optional experiments. Not static design comparison or production implementation."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

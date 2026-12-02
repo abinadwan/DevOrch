@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verification Before Completion"
+  short_description: "Verify explicit and implied completion, review and integration-readiness claims against current scoped evidence."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

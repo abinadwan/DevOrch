@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Skill authoring</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="13,19 5,19 5,5 14,5" stroke="#11F3FF"/>
+  <polyline points="8,9 12,9" stroke="#A6FF00"/>
+  <polyline points="8,13 11,13" stroke="#A6FF00"/>
+  <polyline points="12,16 13,12 19,6 21,8 15,14 12,16" stroke="#A6FF00"/>
+  </g>
+</svg>

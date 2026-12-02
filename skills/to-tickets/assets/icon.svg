@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Work ticket</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="4,7 20,7 20,10 17,12 20,14 20,17 4,17 4,14 7,12 4,10 4,7" stroke="#11F3FF"/>
+  <polyline points="12,8 12,11" stroke="#A6FF00"/>
+  <polyline points="12,14 12,16" stroke="#A6FF00"/>
+  </g>
+</svg>

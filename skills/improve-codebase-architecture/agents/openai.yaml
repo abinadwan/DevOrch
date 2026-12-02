@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architecture Review"
+  short_description: "Identify and rank architectural refactor candidates in a requested subsystem; not detailed module-interface design."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

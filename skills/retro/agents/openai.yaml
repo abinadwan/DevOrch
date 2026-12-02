@@ -1,0 +1,5 @@
+interface:
+  display_name: "Engineering Retrospective"
+  short_description: "Review a completed development session or milestone for evidence-based workflow improvements within the authorized scope."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

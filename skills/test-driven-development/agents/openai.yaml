@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test-Driven Development"
+  short_description: "Apply a test-first cycle to executable features, bug fixes and behavior changes."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

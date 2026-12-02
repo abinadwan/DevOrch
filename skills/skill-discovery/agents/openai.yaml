@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Discovery & Routing"
+  short_description: "Select relevant development guidance when a software task benefits from it."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

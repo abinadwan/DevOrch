@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "scope": "Private development candidate packaging under the DevOrch version profile; not public distribution authorization",
+  "sourcePreserved": true,
+  "replace": [],
+  "requiredNotices": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/SUPERPOWERS_INVENTORY.json",
+    "docs/APPROVED_SKILLS_INVENTORY.json"
+  ],
+  "exclude": [
+    ".git/",
+    "private session logs",
+    "credentials",
+    "checkpoint data containing project/user information",
+    "upstream hooks or unverified runtime packages",
+    "skills/diagnosing-superpowers/",
+    "skills/mcp-builder/",
+    "skills/openapi-to-mcp/",
+    "skills/writing-skills/references/anthropic-best-practices.md",
+    "packaging/replacements/anthropic-best-practices.md",
+    "skills/using-superpowers/",
+    "licenses/"
+  ],
+  "verify": [
+    "all required notices and source revision records included",
+    "both original upstream MIT license texts embedded verbatim in THIRD_PARTY_NOTICES.md and checked against their pinned original Git blob hashes",
+    "all skill references resolve",
+    "no secrets or unapproved assets",
+    "no external scripts auto-run",
+    "independent rights review and explicit approval before distribution",
+    "no withdrawn skill directories or unresolved third-party reference",
+    "exact current candidate inventory and file modes"
+  ]
+}

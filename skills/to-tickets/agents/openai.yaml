@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ticket Engineering"
+  short_description: "Convert approved plans into traceable, dependency-aware implementation tickets; draft by default, publish only with authorization, never execute by implication."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

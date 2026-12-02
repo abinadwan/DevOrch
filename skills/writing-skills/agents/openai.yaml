@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Engineering"
+  short_description: "Create or revise reusable skill guidance and verify behavior before distribution."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

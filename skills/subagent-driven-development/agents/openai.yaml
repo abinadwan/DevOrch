@@ -1,0 +1,5 @@
+interface:
+  display_name: "Delegated Development"
+  short_description: "Execute approved implementation plans with focused delegated agents and task-scoped review when the host supports delegation."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

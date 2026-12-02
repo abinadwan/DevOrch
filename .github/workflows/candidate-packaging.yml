@@ -1,0 +1,156 @@
+name: Private candidate packaging
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - 'plugin.json'
+      - 'packaging/**'
+      - 'skills/**'
+      - 'assets/**'
+      - 'tests/**'
+      - 'templates/**'
+      - 'LICENSE'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'docs/*INVENTORY.json'
+      - 'docs/P2_VERIFICATION.md'
+      - 'docs/VERSIONING.md'
+      - 'docs/ARCHITECTURE.md'
+      - 'docs/DEVELOPMENT.md'
+      - 'docs/PROJECT_STATE.md'
+      - 'ROADMAP.md'
+      - 'CHANGELOG.md'
+      - 'SECURITY.md'
+      - 'docs/SKILL_SOURCE_SELECTION.md'
+      - 'README.md'
+      - 'llms.txt'
+      - '.gitattributes'
+      - '.github/workflows/candidate-packaging.yml'
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned YAML parser
+        run: python3 -m pip install -r packaging/requirements.txt
+      - name: Verify scoped security changes
+        run: |
+          node tests/p7-security.test.mjs
+          python3 tests/p9-runtime.test.py
+      - name: Verify affected recovery and integration contracts
+        run: |
+          node tests/p4-recovery.test.mjs
+          node tests/p5-planner.test.mjs
+          node tests/p6-integration.test.mjs
+          node tests/p9-r224.test.mjs
+          node tests/p9-r224-followup.test.mjs
+      - name: Verify final identity and Skill Engineering layout
+        run: |
+          node tests/p9-final-brand.test.mjs
+          node --test tests/p9-r222.test.mjs
+          python3 tests/p9-presentation.test.py
+      - name: Verify canonical version and policy regressions
+        run: |
+          python3 -B packaging/check_version.py
+          python3 -B tests/version-policy.test.py
+      - name: Verify technology skill integration
+        run: |
+          python3 -B tests/technology-integration.test.py
+          python3 -B tests/p9-packaging.test.py
+      - name: Build twice and verify deterministic archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 packaging/build_candidate.py --output "$RUNNER_TEMP/candidate-a"
+          python3 packaging/build_candidate.py --output "$RUNNER_TEMP/candidate-b"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          manifest = json.loads(Path("plugin.json").read_text())
+          name = manifest["name"] + "-" + manifest["version"] + ".zip"
+          head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          dirs = [Path(os.environ["RUNNER_TEMP"]) / ("candidate-" + suffix) for suffix in ("a", "b")]
+          archives = []
+          for directory in dirs:
+              if set(p.name for p in directory.iterdir()) != {name, "candidate-evidence.json"}:
+                  raise SystemExit("unexpected candidate output")
+              archive = directory / name
+              data = archive.read_bytes()
+              evidence = json.loads((directory / "candidate-evidence.json").read_text())
+              if not (evidence["candidate"] == head and evidence["archive"] == name
+                      and evidence["sha256"] == hashlib.sha256(data).hexdigest()
+                      and evidence["bytes"] == len(data) and len(evidence["skills"]) == 26
+                      and evidence["status"] == "archive-verified-only"
+                      and evidence["runtimeVerified"] is False
+                      and evidence["distributionAuthorized"] is False):
+                  raise SystemExit("candidate evidence mismatch")
+              archives.append(data)
+          if archives[0] != archives[1]:
+              raise SystemExit("nondeterministic archive")
+          PY
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          python3 -B packaging/check_version.py --candidate "$(git rev-parse HEAD)" --tag "v$version" --archive "$RUNNER_TEMP/candidate-a/devorch-$version.zip" --evidence "$RUNNER_TEMP/candidate-a/candidate-evidence.json"
+      - name: Store private candidate and evidence
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: devorch-private-candidate
+          path: |
+            ${{ runner.temp }}/candidate-a/*.zip
+            ${{ runner.temp }}/candidate-a/candidate-evidence.json
+          if-no-files-found: error
+          retention-days: 7
+  windows-packaging:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned YAML parser
+        run: python -m pip install -r packaging/requirements.txt
+      - name: Verify Windows packaging and build candidate
+        run: |
+          python -B packaging/check_version.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/version-policy.test.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tests/p9-final-brand.test.mjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/technology-integration.test.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/p9-packaging.test.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B packaging/build_candidate.py --output "$env:RUNNER_TEMP/candidate-windows"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $version = (Get-Content plugin.json -Raw | ConvertFrom-Json).version
+          $candidate = git rev-parse HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B packaging/check_version.py --candidate $candidate --tag "v$version" --archive "$env:RUNNER_TEMP/candidate-windows/devorch-$version.zip" --evidence "$env:RUNNER_TEMP/candidate-windows/candidate-evidence.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Store Windows candidate and evidence
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: devorch-private-candidate-windows
+          path: |
+            ${{ runner.temp }}/candidate-windows/*.zip
+            ${{ runner.temp }}/candidate-windows/candidate-evidence.json
+          if-no-files-found: error
+          retention-days: 7

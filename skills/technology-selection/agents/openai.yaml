@@ -1,0 +1,5 @@
+interface:
+  display_name: "Technology Selection"
+  short_description: "Use when a new software project needs a technology stack or an existing project needs a material technology change; compare viable options and obtain explicit developer approval before implementation."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

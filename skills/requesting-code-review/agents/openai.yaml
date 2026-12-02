@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Conduct or arrange scoped, evidence-based code review of material changes, pull requests or a candidate before acceptance."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

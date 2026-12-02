@@ -1,0 +1,533 @@
+{
+  "source": "obra/superpowers",
+  "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "tree": "8fddc972a73e9af7501442df0e638d8e29842b6b",
+  "license": {
+    "historicalPath": "licenses/SUPERPOWERS-MIT.txt",
+    "currentPath": "THIRD_PARTY_NOTICES.md",
+    "section": "Original MIT license — Jesse Vincent",
+    "sha": "abf0390320aa14406af7a520b9b0739fdda9bf08"
+  },
+  "skills": [
+    "brainstorming",
+    "diagnosing-superpowers",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "receiving-code-review",
+    "requesting-code-review",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "test-driven-development",
+    "using-git-worktrees",
+    "using-superpowers",
+    "verification-before-completion",
+    "writing-plans",
+    "writing-skills"
+  ],
+  "groups": {
+    "P2-T02": [
+      "brainstorming",
+      "diagnosing-superpowers",
+      "dispatching-parallel-agents",
+      "executing-plans",
+      "finishing-a-development-branch"
+    ],
+    "P2-T03": [
+      "receiving-code-review",
+      "requesting-code-review",
+      "subagent-driven-development",
+      "systematic-debugging",
+      "test-driven-development"
+    ],
+    "P2-T04": [
+      "using-git-worktrees",
+      "using-superpowers",
+      "verification-before-completion",
+      "writing-plans",
+      "writing-skills"
+    ]
+  },
+  "files": [
+    {
+      "path": "skills/brainstorming/SKILL.md",
+      "mode": "100644",
+      "sha": "9eb0edc7fedf26e1d3e2f3f223e5bcc5058aed6a",
+      "size": 15190
+    },
+    {
+      "path": "skills/brainstorming/builder-check-prompt.md",
+      "mode": "100644",
+      "sha": "136e9c1d516ee1852abc5e556e76ce1b085d3827",
+      "size": 881
+    },
+    {
+      "path": "skills/brainstorming/scripts/frame-template.html",
+      "mode": "100644",
+      "sha": "f540bb8a4f88107e2b37b2871a4c1a55a3b6f720",
+      "size": 8094
+    },
+    {
+      "path": "skills/brainstorming/scripts/helper.js",
+      "mode": "100644",
+      "sha": "e11d26489ce248f37af3e4dd01ddec6a4e88287f",
+      "size": 5615
+    },
+    {
+      "path": "skills/brainstorming/scripts/server.cjs",
+      "mode": "100644",
+      "sha": "fdc796122583f5d6687d9582eb265c2fa0cb7781",
+      "size": 25699
+    },
+    {
+      "path": "skills/brainstorming/scripts/start-server.sh",
+      "mode": "100755",
+      "sha": "f6d538a47b14aed925a856e34411ba8258ec54c9",
+      "size": 7315
+    },
+    {
+      "path": "skills/brainstorming/scripts/stop-server.sh",
+      "mode": "100755",
+      "sha": "7cacfe9440043f7a46eac555cd835fad0769c425",
+      "size": 3263
+    },
+    {
+      "path": "skills/brainstorming/visual-companion.md",
+      "mode": "100644",
+      "sha": "8dca065bd9adb9d4fa82a66acbb4176ea23259c6",
+      "size": 13413
+    },
+    {
+      "path": "skills/diagnosing-superpowers/SKILL.md",
+      "mode": "100644",
+      "sha": "dda2692d528574c410b118a6de545d6afc7eb047",
+      "size": 6941
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/analyst-common.md",
+      "mode": "100644",
+      "sha": "d7c4033065f1390b4bb681a5d81968cd2190867d",
+      "size": 1582
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/cost-and-time.md",
+      "mode": "100644",
+      "sha": "fb9cc0a196e504d7dac46f4a6b5bfe059d34f7db",
+      "size": 1640
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/plan-adherence.md",
+      "mode": "100644",
+      "sha": "aaaeac740e9fd65f587025d5e29df1f9a7681e34",
+      "size": 1637
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/quality-evidence.md",
+      "mode": "100644",
+      "sha": "26ca5643dc940d67caaa6dcb1791b0473d3c999e",
+      "size": 1476
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/repeated-work.md",
+      "mode": "100644",
+      "sha": "da2645a4164c8ac4e6ff894de37a3da3e7da061a",
+      "size": 1469
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/request-conflicts.md",
+      "mode": "100644",
+      "sha": "4532236e754ae22e1f9f41a1ed6e6c462f04ac38",
+      "size": 1011
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/scrub-audit.md",
+      "mode": "100644",
+      "sha": "12e8e6d39a5a62a3b6f8f0cfbc970ed8a0054a38",
+      "size": 1363
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/scrub.md",
+      "mode": "100644",
+      "sha": "d4f8dd6429678ea960d9b10f9647d77644dbc121",
+      "size": 1471
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/similar-session.md",
+      "mode": "100644",
+      "sha": "d012001d25ead6f885b229edf3cbd2f0f8ca8de9",
+      "size": 1711
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/skill-timeline.md",
+      "mode": "100644",
+      "sha": "ecbe21d113d7d34bf3c9d18720f19d88d31cd070",
+      "size": 1646
+    },
+    {
+      "path": "skills/diagnosing-superpowers/prompts/stumbles.md",
+      "mode": "100644",
+      "sha": "22b3705fc29dbe88c6a9a9639ce348b83b14712e",
+      "size": 1330
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/context-safety.md",
+      "mode": "100644",
+      "sha": "be09ed84fb5c30b770f3700b723c64adbe4f09ae",
+      "size": 990
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/github-issues.md",
+      "mode": "100644",
+      "sha": "de787f7b7c10566e0cbb0dc9fb060a0f4714b32a",
+      "size": 1636
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/redaction-policy.md",
+      "mode": "100644",
+      "sha": "c80b6232abef32fa1868b70585203b6e623380d6",
+      "size": 2243
+    },
+    {
+      "path": "skills/diagnosing-superpowers/references/session-discovery.md",
+      "mode": "100644",
+      "sha": "d069ff8b975e31997dd3196b53d95d261c6b24af",
+      "size": 1859
+    },
+    {
+      "path": "skills/diagnosing-superpowers/templates/bundle-README.md",
+      "mode": "100644",
+      "sha": "c469b157b511c073abc787b102e5383637cb0cf2",
+      "size": 3672
+    },
+    {
+      "path": "skills/diagnosing-superpowers/templates/case.md",
+      "mode": "100644",
+      "sha": "c1a182beefa64a5f92ff33074aa8b7246d33c205",
+      "size": 2983
+    },
+    {
+      "path": "skills/diagnosing-superpowers/templates/issue.md",
+      "mode": "100644",
+      "sha": "dec8cfc25bcdf9d78c012f1459c3d332f79ba4f1",
+      "size": 2680
+    },
+    {
+      "path": "skills/diagnosing-superpowers/templates/report.md",
+      "mode": "100644",
+      "sha": "1ab721204f1d92b27385828b06713dc0605ace7a",
+      "size": 2359
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/SKILL.md",
+      "mode": "100644",
+      "sha": "3fa091b348bbe0a18eaa0e17e9092c97f7005cbe",
+      "size": 6078
+    },
+    {
+      "path": "skills/executing-plans/SKILL.md",
+      "mode": "100644",
+      "sha": "ea23196d745043eefb0287387112825d2ca99f05",
+      "size": 18364
+    },
+    {
+      "path": "skills/executing-plans/scripts/task-done",
+      "mode": "100755",
+      "sha": "d6400b40f4404586ab7557747ae64be83cd02998",
+      "size": 1900
+    },
+    {
+      "path": "skills/executing-plans/scripts/task-start",
+      "mode": "100755",
+      "sha": "04f1c6588be8d4fca7e9f83b20d01d0b0a165d97",
+      "size": 1185
+    },
+    {
+      "path": "skills/finishing-a-development-branch/SKILL.md",
+      "mode": "100644",
+      "sha": "fa8aecaf8813f1b19d19996f7957d1b0121f2d9c",
+      "size": 7781
+    },
+    {
+      "path": "skills/receiving-code-review/SKILL.md",
+      "mode": "100644",
+      "sha": "950da7b74bf6dbed6b8726d12ddadd65a9f5fda7",
+      "size": 6203
+    },
+    {
+      "path": "skills/requesting-code-review/SKILL.md",
+      "mode": "100644",
+      "sha": "68d338a58ecdd8b77bfbb519b781ef223dbbb842",
+      "size": 2974
+    },
+    {
+      "path": "skills/requesting-code-review/code-reviewer.md",
+      "mode": "100644",
+      "sha": "6d358b5d7d450c83cacbe450b7dbd4e673b694ad",
+      "size": 6449
+    },
+    {
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "mode": "100644",
+      "sha": "45195787cb3f5d141af203e2fdc12f158be14522",
+      "size": 19740
+    },
+    {
+      "path": "skills/subagent-driven-development/implementer-prompt.md",
+      "mode": "100644",
+      "sha": "5c8ecd61fba036263bf88d0af24d47125780efa0",
+      "size": 6335
+    },
+    {
+      "path": "skills/subagent-driven-development/re-review-prompt.md",
+      "mode": "100644",
+      "sha": "eb520dfe7fc1b3d027feef4d4bf5e4abc4c1624e",
+      "size": 4833
+    },
+    {
+      "path": "skills/subagent-driven-development/references/batching.md",
+      "mode": "100644",
+      "sha": "6224e4ba255ed8359d608aaa4b8af785b6fdee70",
+      "size": 583
+    },
+    {
+      "path": "skills/subagent-driven-development/references/cannot-verify.md",
+      "mode": "100644",
+      "sha": "e952f2d40c2646840f33f7856707f08828cbd46a",
+      "size": 513
+    },
+    {
+      "path": "skills/subagent-driven-development/references/final-review.md",
+      "mode": "100644",
+      "sha": "cf035464bd8b585532b2c01b5a78226ac3ba39dd",
+      "size": 2576
+    },
+    {
+      "path": "skills/subagent-driven-development/references/fix-loop.md",
+      "mode": "100644",
+      "sha": "34e4a48fe16b69171e09a436857bdd57260fff58",
+      "size": 4314
+    },
+    {
+      "path": "skills/subagent-driven-development/references/handling-reports.md",
+      "mode": "100644",
+      "sha": "cf91cdcddde1e051bf2fc51329197af4063b9dbc",
+      "size": 1062
+    },
+    {
+      "path": "skills/subagent-driven-development/references/preflight.md",
+      "mode": "100644",
+      "sha": "170164883949e00aace6297b600b2c5a72bc6d5a",
+      "size": 1353
+    },
+    {
+      "path": "skills/subagent-driven-development/references/resuming.md",
+      "mode": "100644",
+      "sha": "409b826eb8c875c51dd3799add37fcaab43b69b3",
+      "size": 614
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/review-package",
+      "mode": "100755",
+      "sha": "04c2b918c6289b49e716fe1faa0afc98a4e465f9",
+      "size": 2444
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/sdd-repo",
+      "mode": "100755",
+      "sha": "b1756b975cf7df470bd4f8b8a0ed9e24f3d64c5f",
+      "size": 2356
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/sdd-workspace",
+      "mode": "100755",
+      "sha": "ca3ac3b087fed24e460a249b6686910ea4ef5a95",
+      "size": 4823
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/task-brief",
+      "mode": "100755",
+      "sha": "a490211ad85b3236de038df27261395ac107befc",
+      "size": 4769
+    },
+    {
+      "path": "skills/subagent-driven-development/task-reviewer-prompt.md",
+      "mode": "100644",
+      "sha": "4cf7860a45d386800fc3eaa6f346210146f3c397",
+      "size": 9175
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "mode": "100644",
+      "sha": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed",
+      "size": 9530
+    },
+    {
+      "path": "skills/systematic-debugging/condition-based-waiting-example.ts",
+      "mode": "100644",
+      "sha": "703a06b653160d060bbf46ab5c6e0cd7446bd592",
+      "size": 5054
+    },
+    {
+      "path": "skills/systematic-debugging/condition-based-waiting.md",
+      "mode": "100644",
+      "sha": "70994f777c586f7d4c43033aac34c7cf0da6688b",
+      "size": 3516
+    },
+    {
+      "path": "skills/systematic-debugging/defense-in-depth.md",
+      "mode": "100644",
+      "sha": "e2483354dc2b62478a2624e34ca18bc0efe887b2",
+      "size": 3650
+    },
+    {
+      "path": "skills/systematic-debugging/find-polluter.sh",
+      "mode": "100755",
+      "sha": "985f5d08ccf8a3f2d40739cfcaf4413bb24bf1cb",
+      "size": 1986
+    },
+    {
+      "path": "skills/systematic-debugging/root-cause-tracing.md",
+      "mode": "100644",
+      "sha": "0e72e8f9566b7ef85e814633d1feacad9d0c5868",
+      "size": 5321
+    },
+    {
+      "path": "skills/test-driven-development/SKILL.md",
+      "mode": "100644",
+      "sha": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+      "size": 9578
+    },
+    {
+      "path": "skills/test-driven-development/writing-good-tests.md",
+      "mode": "100644",
+      "sha": "d3c4482fd30b4f9084bb61545fe73939a7502c28",
+      "size": 8268
+    },
+    {
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "mode": "100644",
+      "sha": "1381dacb3516b94382dd6ec736ede21ee8ede2b3",
+      "size": 6813
+    },
+    {
+      "path": "skills/using-superpowers/SKILL.md",
+      "mode": "100644",
+      "sha": "069d578445805a28b8dacbf70cdf045e1673def0",
+      "size": 3192
+    },
+    {
+      "path": "skills/using-superpowers/references/antigravity-tools.md",
+      "mode": "100644",
+      "sha": "2e1eac90534af6e1f27df4e18410be8a7b442448",
+      "size": 1495
+    },
+    {
+      "path": "skills/using-superpowers/references/claude-code-tools.md",
+      "mode": "100644",
+      "sha": "550b8e456db58b549bfc2bfc6388dcf01b020a14",
+      "size": 1469
+    },
+    {
+      "path": "skills/using-superpowers/references/codex-tools.md",
+      "mode": "100644",
+      "sha": "e4488fb224bb0fa0a33e9ac7dc961174e9f0c150",
+      "size": 4762
+    },
+    {
+      "path": "skills/using-superpowers/references/gemini-tools.md",
+      "mode": "100644",
+      "sha": "b01b65238a50981aeed22ae52ee20f8b55d16b42",
+      "size": 4598
+    },
+    {
+      "path": "skills/using-superpowers/references/hermes-tools.md",
+      "mode": "100644",
+      "sha": "0f1fa57bc1b495462e75c6ce11e798245a34987e",
+      "size": 1964
+    },
+    {
+      "path": "skills/using-superpowers/references/muse-tools.md",
+      "mode": "100644",
+      "sha": "a87d6d83878518ba4f748be8dcd1ac9aad4b99e5",
+      "size": 1908
+    },
+    {
+      "path": "skills/using-superpowers/references/pi-tools.md",
+      "mode": "100644",
+      "sha": "0c1f21713a45255ece4144fd2fee353e4ed4f90e",
+      "size": 1242
+    },
+    {
+      "path": "skills/verification-before-completion/SKILL.md",
+      "mode": "100644",
+      "sha": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+      "size": 3646
+    },
+    {
+      "path": "skills/writing-plans/SKILL.md",
+      "mode": "100644",
+      "sha": "4cf0275d88d67aa4ef09f4bbca9970ed6ff74a00",
+      "size": 10335
+    },
+    {
+      "path": "skills/writing-skills/SKILL.md",
+      "mode": "100644",
+      "sha": "09d76b79dd4080fe4dcc9bfb3c54d05dbff8a563",
+      "size": 16738
+    },
+    {
+      "path": "skills/writing-skills/references/CLAUDE_MD_TESTING.md",
+      "mode": "100644",
+      "sha": "47881fc85bd6c01b32b84d52ed9a0c73c8d6a089",
+      "size": 5423
+    },
+    {
+      "path": "skills/writing-skills/references/anthropic-best-practices.md",
+      "mode": "100644",
+      "sha": "15ea9eae223d9081b602618849791c07a7758f3d",
+      "size": 46197
+    },
+    {
+      "path": "skills/writing-skills/references/bulletproofing.md",
+      "mode": "100644",
+      "sha": "38e26fb39d6e7f21ad82f82d98800c1317ff741e",
+      "size": 2577
+    },
+    {
+      "path": "skills/writing-skills/references/discovery.md",
+      "mode": "100644",
+      "sha": "fc3009d178f1de3f85de3b5625fa131c7f0bf616",
+      "size": 7616
+    },
+    {
+      "path": "skills/writing-skills/references/flowcharts.md",
+      "mode": "100644",
+      "sha": "63f9bfae675585652e7c0052392c170e2f00c0a1",
+      "size": 1262
+    },
+    {
+      "path": "skills/writing-skills/references/graphviz-conventions.dot",
+      "mode": "100644",
+      "sha": "3509e2f028cacaa8118cbc8c80025efb089ec28e",
+      "size": 5970
+    },
+    {
+      "path": "skills/writing-skills/references/persuasion-principles.md",
+      "mode": "100644",
+      "sha": "9756416a59600b70ecca4044e0919ee7d4a37b21",
+      "size": 5901
+    },
+    {
+      "path": "skills/writing-skills/references/testing-skills-with-subagents.md",
+      "mode": "100644",
+      "sha": "e5bf682cb4099b220d3a2fa65d170f3b9e62af21",
+      "size": 12557
+    },
+    {
+      "path": "skills/writing-skills/render-graphs.js",
+      "mode": "100755",
+      "sha": "59e74b54e8538ff0a358d05c770479b3eb8484aa",
+      "size": 4968
+    }
+  ]
+}

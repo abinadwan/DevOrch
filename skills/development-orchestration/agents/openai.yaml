@@ -1,0 +1,5 @@
+interface:
+  display_name: "Development Orchestration"
+  short_description: "Use when developing software, fixing bugs, planning or reviewing changes, working with GitHub or Codex, or resuming interrupted development work."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

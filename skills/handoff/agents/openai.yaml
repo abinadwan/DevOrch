@@ -1,0 +1,5 @@
+interface:
+  display_name: "Context Handoff & Continuity"
+  short_description: "Prepare a compact, verified, recipient-specific handoff for an authorized fresh session or executor, preserving continuity and separating delivery from execution and acceptance."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Retrospective</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="5,10 7,6 12,4 17,6 20,10 20,15 16,19 10,20 6,17" stroke="#11F3FF"/>
+  <polyline points="4,5 5,10 10,10" stroke="#A6FF00"/>
+  <polyline points="12,8 12,13 16,15" stroke="#A6FF00"/>
+  </g>
+</svg>

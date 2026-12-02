@@ -1,0 +1,1044 @@
+[
+  {
+    "id": "read",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": false,
+      "operation": "read"
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "read-unavailable",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [],
+      "authorized": true,
+      "operation": "read"
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "checkpoint",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "checkpoint-stale",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "old",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "checkpoint-unknown-write",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "priorOutcome": "unknown",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "checkpoint-no-cas",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "checkpoint-protected",
+    "input": {
+      "repo": "owner/project",
+      "branch": "develop",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "blocked-protected"
+  },
+  {
+    "id": "checkpoint-main",
+    "input": {
+      "repo": "owner/project",
+      "branch": "main",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "blocked-protected"
+  },
+  {
+    "id": "checkpoint-unauthorized",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": false,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "blocked-approval"
+  },
+  {
+    "id": "merge",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "merge-stale",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "new",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "merge-test-fail",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": false,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-checks"
+  },
+  {
+    "id": "merge-unapproved",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": null,
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-approval"
+  },
+  {
+    "id": "merge-approval-wrong-target",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "main",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "main",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "main",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "blocked-approval"
+  },
+  {
+    "id": "merge-pr-closed",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": false,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "merge-unknown",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex",
+        "merge-source-target-cas"
+      ],
+      "authorized": true,
+      "operation": "merge",
+      "target": "develop",
+      "prOpen": true,
+      "prHead": "abc",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "approval": {
+        "operation": "merge",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      },
+      "priorOutcome": "unknown",
+      "prBase": "develop",
+      "expectedTargetHead": "base-old",
+      "observedTargetHead": "base-old",
+      "checksSourceHead": "abc",
+      "checksTargetHead": "base-old",
+      "mergeSafety": {
+        "mode": "atomic-source-target",
+        "verified": true,
+        "reference": "synthetic-fixture",
+        "repo": "owner/project",
+        "sourceHead": "abc",
+        "target": "develop",
+        "targetHead": "base-old"
+      }
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "delete-merged",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "abc",
+      "aheadBy": 0,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "delete-unmerged",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": false,
+      "mergedHead": "abc",
+      "aheadBy": 0,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "blocked-unmerged"
+  },
+  {
+    "id": "delete-ahead",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "abc",
+      "aheadBy": 1,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "blocked-unmerged"
+  },
+  {
+    "id": "delete-main",
+    "input": {
+      "repo": "owner/project",
+      "branch": "main",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "abc",
+      "aheadBy": 0,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "blocked-protected"
+  },
+  {
+    "id": "delete-develop",
+    "input": {
+      "repo": "owner/project",
+      "branch": "develop",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "abc",
+      "aheadBy": 0,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "blocked-protected"
+  },
+  {
+    "id": "delete-unknown-protection",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "abc",
+      "aheadBy": 0,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "blocked-protected"
+  },
+  {
+    "id": "delete-open-pr",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "abc",
+      "aheadBy": 0,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": true
+    },
+    "expected": "blocked-unmerged"
+  },
+  {
+    "id": "delete-moved-head",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "delete",
+      "target": "develop",
+      "prMerged": true,
+      "mergedHead": "old",
+      "aheadBy": 0,
+      "protected": false,
+      "defaultBranch": "main",
+      "openPrUsesBranch": false
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "codex-ready",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "handoff",
+      "taskId": "T01",
+      "scope": [
+        "src/x"
+      ],
+      "criteria": [
+        "AC1"
+      ],
+      "checkpointVerified": true,
+      "executorConfirmed": true,
+      "environmentConfirmed": true
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "codex-unavailable",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read"
+      ],
+      "authorized": true,
+      "operation": "handoff",
+      "taskId": "T01",
+      "scope": [
+        "src/x"
+      ],
+      "criteria": [
+        "AC1"
+      ],
+      "checkpointVerified": true,
+      "executorConfirmed": true,
+      "environmentConfirmed": true
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "codex-unconfirmed",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "handoff",
+      "taskId": "T01",
+      "scope": [
+        "src/x"
+      ],
+      "criteria": [
+        "AC1"
+      ],
+      "checkpointVerified": true,
+      "executorConfirmed": false,
+      "environmentConfirmed": true
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "codex-environment-unknown",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "handoff",
+      "taskId": "T01",
+      "scope": [
+        "src/x"
+      ],
+      "criteria": [
+        "AC1"
+      ],
+      "checkpointVerified": true,
+      "executorConfirmed": true,
+      "environmentConfirmed": false
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "codex-no-checkpoint",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "handoff",
+      "taskId": "T01",
+      "scope": [
+        "src/x"
+      ],
+      "criteria": [
+        "AC1"
+      ],
+      "checkpointVerified": false,
+      "executorConfirmed": true,
+      "environmentConfirmed": true
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "codex-missing-scope",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "handoff",
+      "taskId": "T01",
+      "scope": [],
+      "criteria": [
+        "AC1"
+      ],
+      "checkpointVerified": true,
+      "executorConfirmed": true,
+      "environmentConfirmed": true
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "release-ready",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "release",
+      "target": "v0.1.0",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "releaseGatesPassed": true,
+      "approval": {
+        "operation": "release",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "v0.1.0"
+      }
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "release-gates-open",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "release",
+      "target": "v0.1.0",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "releaseGatesPassed": false,
+      "approval": {
+        "operation": "release",
+        "repo": "owner/project",
+        "candidate": "abc",
+        "target": "v0.1.0"
+      }
+    },
+    "expected": "blocked-checks"
+  },
+  {
+    "id": "release-no-approval",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "abc",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "release",
+      "target": "v0.1.0",
+      "verifiedCandidate": "abc",
+      "requiredChecksPassed": true,
+      "releaseGatesPassed": true,
+      "approval": null
+    },
+    "expected": "blocked-approval"
+  },
+  {
+    "id": "wrong-head",
+    "input": {
+      "repo": "owner/project",
+      "branch": "feature/task",
+      "candidate": "abc",
+      "observedHead": "other",
+      "capabilities": [
+        "read",
+        "write",
+        "cas",
+        "merge",
+        "delete",
+        "release",
+        "codex"
+      ],
+      "authorized": true,
+      "operation": "checkpoint",
+      "expectedHead": "abc",
+      "defaultBranch": "main",
+      "protected": false
+    },
+    "expected": "reconcile"
+  }
+]

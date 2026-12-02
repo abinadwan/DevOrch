@@ -1,0 +1,5 @@
+# Condition-based waiting
+
+Wait for the actual observable state or event instead of guessing a delay. Prefer the project's native wait/assertion utilities or event subscriptions when available; otherwise poll at a bounded appropriate interval. Use a monotonic deadline, cancellation and clear failure on timeout. Re-read fresh state; do not retain stale results. A fixed delay is appropriate only for behavior whose timing is itself the requirement.
+
+See [generic example](condition-based-waiting-example.ts) if no suitable native utility exists. Its synchronous reader returns `undefined` only while not ready; false, zero, null and empty strings are valid results. For a boolean predicate, adapt it to return `true` or `undefined`. The reader must be short and non-blocking; it is not an asynchronous callback and cannot be forcibly interrupted. Timeout and cancellation are checked before and after each read; a late result is not accepted, and cancellation clears a pending timer. Use task-scoped synthetic events and avoid logging raw event data. Verify success, timeout, cancellation and errors for the affected behavior.

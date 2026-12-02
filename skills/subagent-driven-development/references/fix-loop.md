@@ -1,0 +1,3 @@
+# Bounded fix loop
+
+For each verified material finding, record the finding, evidence, severity, owner and affected criteria. Retain the same capable authorized implementer for targeted corrections where possible; reconcile existing work before reassignment. Recheck the resulting candidate using the re-review prompt; reuse unaffected evidence and rerun only changed behavior and affected regressions. Keep scope, permissions and retry limits explicit. Stop when a blocker, missing authority, repeated material failure or retry cap prevents safe progress; preserve evidence and report FAIL/UNKNOWN, not PASS. Never defer a material acceptance blocker merely to close a task.

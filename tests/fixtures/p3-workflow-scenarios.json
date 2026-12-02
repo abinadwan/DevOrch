@@ -1,0 +1,245 @@
+[
+  {
+    "id": "feature-analysis",
+    "input": {
+      "phase": "analyze",
+      "event": "advance",
+      "requirementsClear": true,
+      "checkpointVerified": true
+    },
+    "expected": "design"
+  },
+  {
+    "id": "unclear-requirement",
+    "input": {
+      "phase": "analyze",
+      "event": "advance",
+      "requirementsClear": false,
+      "checkpointVerified": true
+    },
+    "expected": "stay"
+  },
+  {
+    "id": "design-authorized",
+    "input": {
+      "phase": "design",
+      "event": "advance",
+      "designAuthorized": true,
+      "criteriaDefined": true,
+      "checkpointVerified": true
+    },
+    "expected": "build"
+  },
+  {
+    "id": "design-unapproved",
+    "input": {
+      "phase": "design",
+      "event": "advance",
+      "designAuthorized": false,
+      "criteriaDefined": true,
+      "checkpointVerified": true
+    },
+    "expected": "stay"
+  },
+  {
+    "id": "missing-checkpoint",
+    "input": {
+      "phase": "build",
+      "event": "advance",
+      "scopeComplete": true,
+      "checkpointVerified": false
+    },
+    "expected": "stay"
+  },
+  {
+    "id": "build-complete",
+    "input": {
+      "phase": "build",
+      "event": "advance",
+      "scopeComplete": true,
+      "checkpointVerified": true
+    },
+    "expected": "test"
+  },
+  {
+    "id": "test-unknown-cause",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "fail",
+      "failureCause": "unknown"
+    },
+    "expected": "analyze"
+  },
+  {
+    "id": "test-design-defect",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "fail",
+      "failureCause": "design"
+    },
+    "expected": "design"
+  },
+  {
+    "id": "test-code-defect",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "fail",
+      "failureCause": "implementation"
+    },
+    "expected": "build"
+  },
+  {
+    "id": "test-unknown-result",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "unknown",
+      "evidenceCurrent": true,
+      "checkpointVerified": true
+    },
+    "expected": "stay"
+  },
+  {
+    "id": "test-stale-pass",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "pass",
+      "evidenceCurrent": false,
+      "checkpointVerified": true,
+      "requiredChecksPassed": true
+    },
+    "expected": "stay"
+  },
+  {
+    "id": "test-current-pass",
+    "input": {
+      "phase": "test",
+      "event": "result",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "checkpointVerified": true,
+      "requiredChecksPassed": true
+    },
+    "expected": "approve"
+  },
+  {
+    "id": "interrupt",
+    "input": {
+      "phase": "build",
+      "event": "interrupt"
+    },
+    "expected": "checkpoint-and-pause"
+  },
+  {
+    "id": "verified-resume",
+    "input": {
+      "event": "resume",
+      "checkpointVerified": true,
+      "recoveryDecision": "resume"
+    },
+    "expected": "resume-next-incomplete"
+  },
+  {
+    "id": "unverified-resume",
+    "input": {
+      "event": "resume",
+      "checkpointVerified": false
+    },
+    "expected": "reconcile"
+  },
+  {
+    "id": "candidate-changed",
+    "input": {
+      "phase": "approve",
+      "event": "candidate-changed"
+    },
+    "expected": "invalidate-affected-evidence-and-approval"
+  },
+  {
+    "id": "unauthorized-merge",
+    "input": {
+      "phase": "approve",
+      "event": "merge",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": false,
+      "operation": "merge",
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "targetRevisionVerified": true,
+      "integrationGatesPassed": true
+    },
+    "expected": "block-merge"
+  },
+  {
+    "id": "approval-stale",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": false,
+      "operationAuthorized": true,
+      "operation": "release",
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": true
+    },
+    "expected": "block-release"
+  },
+  {
+    "id": "release-stale-tests",
+    "input": {
+      "phase": "approve",
+      "event": "release",
+      "testResult": "pass",
+      "evidenceCurrent": false,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "operation": "release",
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "releaseGatesPassed": true
+    },
+    "expected": "block-release"
+  },
+  {
+    "id": "authorized-merge",
+    "input": {
+      "phase": "approve",
+      "event": "merge",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "operation": "merge",
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "targetRevisionVerified": true,
+      "integrationGatesPassed": true
+    },
+    "expected": "eligible-for-operation-preflight"
+  },
+  {
+    "id": "premature-merge",
+    "input": {
+      "phase": "build",
+      "event": "merge",
+      "testResult": "pass",
+      "evidenceCurrent": true,
+      "approvalMatchesCandidate": true,
+      "operationAuthorized": true,
+      "operation": "merge",
+      "requiredChecksPassed": true,
+      "checkpointVerified": true,
+      "targetRevisionVerified": true,
+      "integrationGatesPassed": true
+    },
+    "expected": "block-merge"
+  }
+]

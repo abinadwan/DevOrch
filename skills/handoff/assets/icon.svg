@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Handoff</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="4,8 19,8" stroke="#11F3FF"/>
+  <polyline points="16,5 19,8 16,11" stroke="#A6FF00"/>
+  <polyline points="20,16 5,16" stroke="#A6FF00"/>
+  <polyline points="8,13 5,16 8,19" stroke="#A6FF00"/>
+  </g>
+</svg>

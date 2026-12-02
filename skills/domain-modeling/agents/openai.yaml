@@ -1,0 +1,5 @@
+interface:
+  display_name: "Domain Modeling"
+  short_description: "Clarify domain terminology, business rules and material domain decisions; record consequential architectural decisions when requested or necessary."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

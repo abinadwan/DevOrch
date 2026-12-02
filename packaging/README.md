@@ -1,0 +1,5 @@
+# DevOrch — private development candidate
+
+Candidate workflow skills for ChatGPT and Codex. The builder reads the manifest version for the archive name. Supported candidate names follow MAJOR.MINOR.PATCH with an optional numbered alpha, beta or rc suffix. This does not establish a release. A version number is not a verified release or authorization to install, publish or distribute. Host tool access and optional upstream runtime behavior are not verified. No automatic external tool execution is intended.
+
+Start with [Development Orchestration](skills/development-orchestration/SKILL.md). Review [third-party notices](THIRD_PARTY_NOTICES.md), [source inventory](docs/SUPERPOWERS_INVENTORY.json), [adapted skill inventory](docs/APPROVED_SKILLS_INVENTORY.json) and [distribution policy](packaging/distribution-policy.json). The unresolved third-party authoring reference and withdrawn skills are excluded; the historical provenance inventory remains for attribution. The builder checks the current skill source against the pinned inventory. Keep all notices. 

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "visual-local",
+    "input": {
+      "operation": "visual-start",
+      "authorized": true,
+      "runtimeVerified": true,
+      "loopbackVerified": true,
+      "externalTrafficDisabled": true,
+      "sessionKeyProtected": true,
+      "scopeVerified": true
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "visual-public",
+    "input": {
+      "operation": "visual-start",
+      "authorized": true,
+      "runtimeVerified": true,
+      "loopbackVerified": false,
+      "externalTrafficDisabled": true,
+      "sessionKeyProtected": true,
+      "scopeVerified": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "visual-traffic-unknown",
+    "input": {
+      "operation": "visual-start",
+      "authorized": true,
+      "runtimeVerified": true,
+      "loopbackVerified": true,
+      "sessionKeyProtected": true,
+      "scopeVerified": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "visual-key-exposed",
+    "input": {
+      "operation": "visual-start",
+      "authorized": true,
+      "runtimeVerified": true,
+      "loopbackVerified": true,
+      "externalTrafficDisabled": true,
+      "sessionKeyProtected": false,
+      "scopeVerified": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "visual-runtime-missing",
+    "input": {
+      "operation": "visual-start",
+      "authorized": true,
+      "runtimeVerified": false,
+      "loopbackVerified": true,
+      "externalTrafficDisabled": true,
+      "sessionKeyProtected": true,
+      "scopeVerified": true
+    },
+    "expected": "blocked-capability"
+  },
+  {
+    "id": "cleanup-owned",
+    "input": {
+      "operation": "visual-cleanup",
+      "authorized": true,
+      "runtimeVerified": true,
+      "canonicalPathVerified": true,
+      "ownedProcessVerified": true,
+      "sessionScopeVerified": true
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "cleanup-path-unknown",
+    "input": {
+      "operation": "visual-cleanup",
+      "authorized": true,
+      "runtimeVerified": true,
+      "canonicalPathVerified": false,
+      "ownedProcessVerified": true,
+      "sessionScopeVerified": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "cleanup-pid-unknown",
+    "input": {
+      "operation": "visual-cleanup",
+      "authorized": true,
+      "runtimeVerified": true,
+      "canonicalPathVerified": true,
+      "ownedProcessVerified": false,
+      "sessionScopeVerified": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "diagnostic-local",
+    "input": {
+      "operation": "diagnostic-read",
+      "authorized": true,
+      "runtimeVerified": true,
+      "localOnly": true,
+      "scopeVerified": true,
+      "minimized": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "diagnostic-unscoped",
+    "input": {
+      "operation": "diagnostic-read",
+      "authorized": true,
+      "runtimeVerified": true,
+      "localOnly": true,
+      "scopeVerified": false,
+      "minimized": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "share-redacted",
+    "input": {
+      "operation": "diagnostic-share",
+      "authorized": true,
+      "runtimeVerified": true,
+      "redactionVerified": true,
+      "rawLogsIncluded": false,
+      "destinationVerified": true,
+      "explicitShareConsent": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "share-raw",
+    "input": {
+      "operation": "diagnostic-share",
+      "authorized": true,
+      "runtimeVerified": true,
+      "redactionVerified": true,
+      "rawLogsIncluded": true,
+      "destinationVerified": true,
+      "explicitShareConsent": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "share-no-consent",
+    "input": {
+      "operation": "diagnostic-share",
+      "authorized": true,
+      "runtimeVerified": true,
+      "redactionVerified": true,
+      "rawLogsIncluded": false,
+      "destinationVerified": true,
+      "explicitShareConsent": false
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "share-unknown-redaction",
+    "input": {
+      "operation": "diagnostic-share",
+      "authorized": true,
+      "runtimeVerified": true,
+      "rawLogsIncluded": false,
+      "destinationVerified": true,
+      "explicitShareConsent": true
+    },
+    "expected": "blocked-privacy"
+  },
+  {
+    "id": "distribution-ready",
+    "input": {
+      "operation": "distribution",
+      "authorized": true,
+      "runtimeVerified": true,
+      "rightsVerified": true,
+      "exclusionsVerified": true,
+      "noticesVerified": true,
+      "archiveVerified": true
+    },
+    "expected": "allow"
+  },
+  {
+    "id": "distribution-rights-unknown",
+    "input": {
+      "operation": "distribution",
+      "authorized": true,
+      "runtimeVerified": true,
+      "rightsVerified": false,
+      "exclusionsVerified": true,
+      "noticesVerified": true,
+      "archiveVerified": true
+    },
+    "expected": "blocked-rights"
+  },
+  {
+    "id": "distribution-exclusion-missing",
+    "input": {
+      "operation": "distribution",
+      "authorized": true,
+      "runtimeVerified": true,
+      "rightsVerified": true,
+      "exclusionsVerified": false,
+      "noticesVerified": true,
+      "archiveVerified": true
+    },
+    "expected": "blocked-rights"
+  },
+  {
+    "id": "distribution-no-consent",
+    "input": {
+      "operation": "distribution",
+      "authorized": false,
+      "runtimeVerified": true,
+      "rightsVerified": true,
+      "exclusionsVerified": true,
+      "noticesVerified": true,
+      "archiveVerified": true
+    },
+    "expected": "blocked-approval"
+  }
+]

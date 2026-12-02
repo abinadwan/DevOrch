@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Outgoing review</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="5,5 19,5 19,15 14,15 10,19 10,15 5,15 5,5" stroke="#11F3FF"/>
+  <polyline points="12,13 12,8" stroke="#A6FF00"/>
+  <polyline points="9,10 12,7 15,10" stroke="#A6FF00"/>
+  </g>
+</svg>

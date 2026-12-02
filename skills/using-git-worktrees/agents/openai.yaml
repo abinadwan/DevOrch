@@ -1,0 +1,5 @@
+interface:
+  display_name: "Git Workspace Isolation"
+  short_description: "Identify, reuse or provision a task-scoped Git workspace when feature work or approved implementation needs separation, without assuming security isolation or expanding authority."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

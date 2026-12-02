@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {planTests} from '../skills/development-orchestration/references/test-planner.mjs';
+import {integrationDecision} from '../skills/development-orchestration/references/integration-guard.mjs';
+import {privacyDecision} from '../skills/development-orchestration/references/privacy-guard.mjs';
+const read=n=>JSON.parse(readFileSync(new URL('./fixtures/'+n,import.meta.url),'utf8'));
+const r=read('p7-regressions.json');
+const p=read('p7-privacy-scenarios.json');
+for(const x of r.locale)assert.deepEqual(planTests(x.input),x.expected,x.id);
+for(const x of r.integration)assert.equal(integrationDecision(x.input),x.expected,x.id);
+for(const x of p)assert.equal(privacyDecision(x.input),x.expected,x.id);
+console.log(`${r.locale.length+r.integration.length+p.length} P7 cases passed`);

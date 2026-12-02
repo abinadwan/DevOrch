@@ -1,0 +1,27 @@
+# DevOrch
+
+> AI-assisted software engineering guidance for ChatGPT and Codex. Current source 0.1.0 (private, unreleased); reviewed baseline 0.1.0-rc.6.
+
+## Core
+- [README](README.md): overview and 26-skill catalog.
+- [Architecture](docs/ARCHITECTURE.md): components and trust boundaries.
+- [Development Orchestration](skills/development-orchestration/SKILL.md): lifecycle and approval.
+- [Routing](skills/development-orchestration/references/routing.md): task ownership.
+- [Supplemental routing](skills/development-orchestration/references/approved-skill-routing.md): specialist selection.
+- [Recovery](skills/development-orchestration/references/recovery.md): checkpoint and uncertain writes.
+- [Targeted testing](skills/development-orchestration/references/targeted-testing.md): affected evidence.
+- [Integration](skills/development-orchestration/references/integrations.md): exact revisions and authority.
+- [Security and localization](skills/development-orchestration/references/security-localization.md): scope and privacy.
+
+## Development and governance
+- [Development](docs/DEVELOPMENT.md): build, tests, extension.
+- [Versioning](docs/VERSIONING.md): package version policy and separate release gates.
+- [Review](docs/REVIEW.md): consolidated findings and open gates.
+- [Project state](docs/PROJECT_STATE.md): current checkpoint.
+- [Roadmap](ROADMAP.md): future priorities.
+- [Manifest](plugin.json): portable identity.
+- [Distribution policy](packaging/distribution-policy.json): package constraints.
+- [License](LICENSE), [Third-party notices](THIRD_PARTY_NOTICES.md): rights.
+- [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Accessibility](ACCESSIBILITY.md).
+
+Guidance does not grant tools, enforce security or authorize installation, merge or publication. Use actual capabilities, preserve rights and verify evidence.

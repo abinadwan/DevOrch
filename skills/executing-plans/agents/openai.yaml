@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implementation Execution"
+  short_description: "Execute an approved implementation plan directly within authorized scope, verified capabilities, and evidence-based recovery and acceptance gates."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

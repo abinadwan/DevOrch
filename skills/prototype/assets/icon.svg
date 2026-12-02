@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Prototype canvas</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="4,6 20,6 20,18 4,18 4,6" stroke="#11F3FF"/>
+  <polyline points="4,10 20,10" stroke="#A6FF00"/>
+  <polyline points="8,14 10,16 14,12" stroke="#A6FF00"/>
+  </g>
+</svg>

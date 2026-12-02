@@ -1,0 +1,3 @@
+# Final review
+
+Bind review to the exact candidate and verified task records. Check authorized scope, task criteria, dependency integration, unresolved findings and required gates. Use an authorized independent reviewer when available; otherwise disclose self-review. Review only necessary redacted artifacts, reuse still-valid evidence, and rerun affected tests when candidate identity or dependencies change. Do not claim independence, runtime checks or acceptance not established by evidence. VERIFIED requires applicable evidence; ACCEPTED requires the applicable approval. Record limitations, decisions and deferred nonblocking findings with readback or a sanitized handoff. Preserve evidence and user work; no automatic merge, release or cleanup.

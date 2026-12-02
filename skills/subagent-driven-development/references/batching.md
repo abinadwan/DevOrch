@@ -1,0 +1,3 @@
+# Batching and task ownership
+
+Batch only independent, ready tasks with explicit authorization, verified agent capacity, distinct owners, disjoint write scopes, and known interface dependencies. Give each lane a separate task record and evidence; keep one active task per ledger. Do not dispatch parallel work merely because a plan contains multiple tasks. Coordinate shared resources and integration explicitly. Serialize conflicting tasks. Reconcile any unknown or interrupted attempt before retrying or reassigning, and retain the same capable owner for scoped fixes where practical. Verify integration of affected lanes without re-running unrelated checks.

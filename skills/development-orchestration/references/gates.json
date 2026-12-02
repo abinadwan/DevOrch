@@ -1,0 +1,190 @@
+{
+  "version": 2,
+  "phases": [
+    "analyze",
+    "design",
+    "build",
+    "test",
+    "approve"
+  ],
+  "defaultDecision": "stay",
+  "optionalActions": [
+    "merge",
+    "release"
+  ],
+  "matchPolicy": {
+    "ruleOrder": "array-order",
+    "selection": "first-match",
+    "conditionMatch": "all-strict-equality",
+    "fallback": "defaultDecision-if-no-match"
+  },
+  "rules": [
+    {
+      "id": "G01",
+      "when": {
+        "event": "interrupt"
+      },
+      "decision": "checkpoint-and-pause"
+    },
+    {
+      "id": "G02",
+      "when": {
+        "event": "resume",
+        "checkpointVerified": true,
+        "recoveryDecision": "resume"
+      },
+      "decision": "resume-next-incomplete"
+    },
+    {
+      "id": "G03",
+      "when": {
+        "event": "resume"
+      },
+      "decision": "reconcile"
+    },
+    {
+      "id": "G04",
+      "when": {
+        "event": "release",
+        "phase": "approve",
+        "testResult": "pass",
+        "evidenceCurrent": true,
+        "approvalMatchesCandidate": true,
+        "operationAuthorized": true,
+        "operation": "release",
+        "requiredChecksPassed": true,
+        "checkpointVerified": true,
+        "releaseGatesPassed": true
+      },
+      "decision": "eligible-for-operation-preflight"
+    },
+    {
+      "id": "G05",
+      "when": {
+        "event": "release"
+      },
+      "decision": "block-release"
+    },
+    {
+      "id": "G04M",
+      "when": {
+        "event": "merge",
+        "operation": "merge",
+        "phase": "approve",
+        "testResult": "pass",
+        "evidenceCurrent": true,
+        "approvalMatchesCandidate": true,
+        "operationAuthorized": true,
+        "requiredChecksPassed": true,
+        "checkpointVerified": true,
+        "targetRevisionVerified": true,
+        "integrationGatesPassed": true
+      },
+      "decision": "eligible-for-operation-preflight"
+    },
+    {
+      "id": "G05M",
+      "when": {
+        "event": "merge"
+      },
+      "decision": "block-merge"
+    },
+    {
+      "id": "G06",
+      "when": {
+        "event": "candidate-changed"
+      },
+      "decision": "invalidate-affected-evidence-and-approval"
+    },
+    {
+      "id": "G07",
+      "when": {
+        "phase": "test",
+        "event": "result",
+        "testResult": "fail",
+        "failureCause": "unknown"
+      },
+      "decision": "analyze"
+    },
+    {
+      "id": "G08",
+      "when": {
+        "phase": "test",
+        "event": "result",
+        "testResult": "fail",
+        "failureCause": "design"
+      },
+      "decision": "design"
+    },
+    {
+      "id": "G09",
+      "when": {
+        "phase": "test",
+        "event": "result",
+        "testResult": "fail",
+        "failureCause": "implementation"
+      },
+      "decision": "build"
+    },
+    {
+      "id": "G10",
+      "when": {
+        "phase": "test",
+        "event": "result",
+        "testResult": "fail"
+      },
+      "decision": "analyze"
+    },
+    {
+      "id": "G11",
+      "when": {
+        "phase": "test",
+        "event": "result",
+        "testResult": "pass",
+        "evidenceCurrent": true,
+        "checkpointVerified": true,
+        "requiredChecksPassed": true
+      },
+      "decision": "approve"
+    },
+    {
+      "id": "G12",
+      "when": {
+        "phase": "test",
+        "event": "result"
+      },
+      "decision": "stay"
+    },
+    {
+      "id": "G13",
+      "when": {
+        "phase": "analyze",
+        "event": "advance",
+        "requirementsClear": true,
+        "checkpointVerified": true
+      },
+      "decision": "design"
+    },
+    {
+      "id": "G14",
+      "when": {
+        "phase": "design",
+        "event": "advance",
+        "designAuthorized": true,
+        "criteriaDefined": true,
+        "checkpointVerified": true
+      },
+      "decision": "build"
+    },
+    {
+      "id": "G15",
+      "when": {
+        "phase": "build",
+        "event": "advance",
+        "scopeComplete": true,
+        "checkpointVerified": true
+      },
+      "decision": "test"
+    }
+  ]
+}

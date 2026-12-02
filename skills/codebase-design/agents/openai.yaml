@@ -1,0 +1,5 @@
+interface:
+  display_name: "Module Design"
+  short_description: "Design a selected module interface or its test boundary; not architecture-wide discovery."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

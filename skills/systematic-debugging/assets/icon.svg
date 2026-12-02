@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Debugging</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="8,8 16,8 18,12 16,17 12,20 8,17 6,12 8,8" stroke="#11F3FF"/>
+  <polyline points="9,8 8,5" stroke="#A6FF00"/>
+  <polyline points="15,8 16,5" stroke="#A6FF00"/>
+  <polyline points="12,9 12,18" stroke="#A6FF00"/>
+  <polyline points="4,9 7,11" stroke="#A6FF00"/>
+  <polyline points="20,9 17,11" stroke="#A6FF00"/>
+  <polyline points="4,16 7,15" stroke="#A6FF00"/>
+  <polyline points="20,16 17,15" stroke="#A6FF00"/>
+  </g>
+</svg>

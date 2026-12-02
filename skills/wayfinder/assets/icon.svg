@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Compass</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="12,3 18,6 21,12 18,18 12,21 6,18 3,12 6,6 12,3" stroke="#11F3FF"/>
+  <polyline points="15,9 14,14 9,15 10,10 15,9" stroke="#A6FF00"/>
+  </g>
+</svg>

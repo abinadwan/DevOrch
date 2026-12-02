@@ -1,0 +1,5 @@
+interface:
+  display_name: "Systematic Debugging"
+  short_description: "Investigate the root cause of a bug, failing test or unexpected software behavior before proposing a fix."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

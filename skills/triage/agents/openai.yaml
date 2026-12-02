@@ -1,0 +1,7 @@
+interface:
+  display_name: "Issue & PR Triage"
+  short_description: "Move issues through triage roles"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+policy:
+  allow_implicit_invocation: false

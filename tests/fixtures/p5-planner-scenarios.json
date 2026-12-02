@@ -1,0 +1,3380 @@
+[
+  {
+    "id": "dependency-regression",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "codex"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "unchanged-baseline",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [],
+      "run": [],
+      "reuse": [
+        "core-test",
+        "ui-test",
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "missing-evidence",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "codex"
+        ],
+        [
+          "other-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [],
+      "blocked": []
+    }
+  },
+  {
+    "id": "fingerprint-drift",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "new-c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [],
+      "run": [
+        [
+          "other-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "core-test",
+        "ui-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "failed-evidence",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "fail",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [],
+      "run": [
+        [
+          "other-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "core-test",
+        "ui-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "unrelated-candidate",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "unrelated",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [],
+      "run": [
+        [
+          "other-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "core-test",
+        "ui-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "unknown-diff",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": false,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "unverified-impact"
+    }
+  },
+  {
+    "id": "unknown-graph",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": false,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "unverified-impact"
+    }
+  },
+  {
+    "id": "unknown-change",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "unknown"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "unknown-unit"
+    }
+  },
+  {
+    "id": "unknown-dependency",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": [
+            "missing"
+          ]
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "unknown-unit"
+    }
+  },
+  {
+    "id": "cycle",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": [
+            "ui"
+          ]
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "dependency-cycle"
+    }
+  },
+  {
+    "id": "no-executor",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "blocked",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": [
+        "ui-test"
+      ]
+    }
+  },
+  {
+    "id": "prefer-chatgpt",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js",
+          "browser"
+        ],
+        "codex": [
+          "js",
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "human-required",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "visual-judgment",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "human",
+          "needs": [
+            "visual"
+          ],
+          "fingerprint": "h"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": [
+          "visual"
+        ]
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "codex"
+        ],
+        [
+          "visual-judgment",
+          "human"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "manual-not-default",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [],
+        "human": [
+          "browser"
+        ]
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "blocked",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": [
+        "ui-test"
+      ]
+    }
+  },
+  {
+    "id": "no-locale-inventory",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "all-supported-locales",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "codex"
+        ],
+        [
+          "locale-en",
+          "codex"
+        ],
+        [
+          "locale-ar",
+          "codex"
+        ],
+        [
+          "language-switch",
+          "codex"
+        ],
+        [
+          "direction",
+          "codex"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "missing-locale",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar",
+        "fr"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "missing-switch",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "direction",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ld",
+          "coverage": "rtl-ltr"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "missing-rtl",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b",
+          "coverage": "no-hardcoded-strings"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "locale-en",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "le",
+          "locale": "en",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "locale-ar",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "la",
+          "locale": "ar",
+          "localization": [
+            "error",
+            "loading",
+            "empty",
+            "placeholders",
+            "plurals",
+            "accessibility",
+            "layout"
+          ]
+        },
+        {
+          "id": "language-switch",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "ls",
+          "coverage": "live-switch"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": true,
+      "locales": [
+        "en",
+        "ar"
+      ],
+      "rtlLocales": [
+        "ar"
+      ],
+      "uiUnits": [
+        "ui"
+      ],
+      "uiApplicability": [
+        {
+          "unit": "ui",
+          "notApplicable": {}
+        }
+      ]
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "locale-coverage"
+    }
+  },
+  {
+    "id": "uncovered-impact",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "uncovered-impact"
+    }
+  },
+  {
+    "id": "empty-required-capability",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "reconcile",
+      "reason": "invalid-check"
+    }
+  },
+  {
+    "id": "optional-unrelated-not-run",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        },
+        {
+          "id": "optional",
+          "units": [
+            "other"
+          ],
+          "required": false,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "opt"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "codex"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "current-candidate-already-verified",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        },
+        {
+          "check": "core-test",
+          "candidate": "new",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "new-log"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "ui-test",
+          "codex"
+        ]
+      ],
+      "reuse": [
+        "core-test",
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "current-candidate-fail-overrides-baseline",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        },
+        {
+          "check": "core-test",
+          "candidate": "new",
+          "fingerprint": "a",
+          "result": "fail",
+          "reference": "new-log"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ]
+      ],
+      "reuse": [
+        "ui-test",
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "current-conflicting-results",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        },
+        {
+          "check": "core-test",
+          "candidate": "new",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "new-log"
+        },
+        {
+          "check": "core-test",
+          "candidate": "new",
+          "fingerprint": "a",
+          "result": "fail",
+          "reference": "fail-log"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "core-test",
+          "chatgpt"
+        ],
+        [
+          "ui-test",
+          "codex"
+        ]
+      ],
+      "reuse": [
+        "other-test"
+      ],
+      "blocked": []
+    }
+  },
+  {
+    "id": "current-pass-overrides-old-failure",
+    "input": {
+      "candidate": "new",
+      "baseline": "old",
+      "diffVerified": true,
+      "graphComplete": true,
+      "units": [
+        {
+          "id": "core",
+          "deps": []
+        },
+        {
+          "id": "ui",
+          "deps": [
+            "core"
+          ]
+        },
+        {
+          "id": "other",
+          "deps": []
+        }
+      ],
+      "changed": [
+        "core"
+      ],
+      "checks": [
+        {
+          "id": "core-test",
+          "units": [
+            "core"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "a"
+        },
+        {
+          "id": "ui-test",
+          "units": [
+            "ui"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "browser"
+          ],
+          "fingerprint": "b"
+        },
+        {
+          "id": "other-test",
+          "units": [
+            "other"
+          ],
+          "required": true,
+          "kind": "automated",
+          "needs": [
+            "js"
+          ],
+          "fingerprint": "c"
+        }
+      ],
+      "evidence": [
+        {
+          "check": "core-test",
+          "candidate": "old",
+          "fingerprint": "a",
+          "result": "fail",
+          "reference": "log-a"
+        },
+        {
+          "check": "ui-test",
+          "candidate": "old",
+          "fingerprint": "b",
+          "result": "pass",
+          "reference": "log-b"
+        },
+        {
+          "check": "other-test",
+          "candidate": "old",
+          "fingerprint": "c",
+          "result": "pass",
+          "reference": "log-c"
+        },
+        {
+          "check": "core-test",
+          "candidate": "new",
+          "fingerprint": "a",
+          "result": "pass",
+          "reference": "new-log"
+        }
+      ],
+      "executors": {
+        "chatgpt": [
+          "js"
+        ],
+        "codex": [
+          "browser"
+        ],
+        "human": []
+      },
+      "uiChanged": false
+    },
+    "expected": {
+      "status": "ready",
+      "impacted": [
+        "core",
+        "ui"
+      ],
+      "run": [
+        [
+          "ui-test",
+          "codex"
+        ]
+      ],
+      "reuse": [
+        "core-test",
+        "other-test"
+      ],
+      "blocked": []
+    }
+  }
+]

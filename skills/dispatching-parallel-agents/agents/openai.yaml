@@ -1,0 +1,5 @@
+interface:
+  display_name: "Parallel Task Coordination"
+  short_description: "Coordinate two or more independent ready tasks using authorized native parallel agents when supported."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

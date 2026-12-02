@@ -1,0 +1,5 @@
+interface:
+  display_name: "Technology Intelligence"
+  short_description: "Use when planning or working on an approved or existing software stack and task-specific language, framework, toolchain or engineering guidance is needed; identify technologies from evidence without changing them."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

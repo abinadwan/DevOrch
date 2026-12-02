@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "devorch",
+  "version": "0.1.0",
+  "description": "Scoped software development workflows, task recovery, targeted verification and engineering guidance.",
+  "author": {
+    "name": "abinadwan"
+  },
+  "repository": "https://github.com/abinadwan/DevOrch",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DevOrch",
+        "shortDescription": "AI development workflows",
+        "longDescription": "Coordinate software development with analysis, design, build, targeted testing and approval gates. Includes 26 scoped engineering skills. Repository actions and local execution depend on actual host capabilities and authorization.",
+        "developerName": "abinadwan",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://github.com/abinadwan/DevOrch",
+        "defaultPrompt": [
+          "Analyze this development task and propose a scoped plan.",
+          "Resume the next incomplete task from verified project state.",
+          "Plan targeted tests for this code change."
+        ],
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png",
+        "brandColor": "#00B2FF",
+        "brandColorDark": "#A6FF00"
+      }
+    }
+  }
+}

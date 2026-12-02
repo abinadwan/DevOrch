@@ -1,0 +1,5 @@
+interface:
+  display_name: "Code Review Resolution"
+  short_description: "Validate and resolve code review feedback against the current candidate, approved requirements, evidence and authorized scope before claiming resolution."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

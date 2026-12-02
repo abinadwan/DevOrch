@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "scope": "P9 active candidate inventory; preceding base plus explicitly pinned revised blobs, including restored Triage references, Verification Before Completion evidence reference, Git Workspace Isolation preflight reference, Branch Integration & Cleanup integration reference, Handoff protocol reference and Retro protocol reference and consolidated Writing Skills with renderer retirement (26 skills / 159 files). Integrity only, not runtime certification. DevOrch branding adds skill interface icons and presentation metadata. R223 consolidates seven host compatibility references into one. FBR rc.5 identity migration; 26 skills / 159 files retained.",
+  "sourceCommit": "2828b0ba3f1d4b3f670c088de0444b2a8f282d6d",
+  "files": [
+    {
+      "path": "skills/brainstorming/SKILL.md",
+      "sha": "5d87f520d723c09adc0abda8b86d3f87c86d32ab",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/agents/openai.yaml",
+      "sha": "82d827bef418a6ae0ea51c82bece4393e9e31d58",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/assets/icon.png",
+      "sha": "cb8db47f51a4d542edcde199806c0ba82d6f2535",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/assets/icon.svg",
+      "sha": "3d926b22812ba8f8beb7136ec3215433263ad264",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/builder-check-prompt.md",
+      "sha": "a333b648d9ea860aa70f24bdc8f349252dc81ce4",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/scripts/frame-template.html",
+      "sha": "5a3d5450da52ea7018dbeafea084ca956cfff01a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/scripts/helper.js",
+      "sha": "0090fa305ddd4ad46ba6fc8eb54bba14d57ac4ae",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/scripts/server.cjs",
+      "sha": "1b50dff20e5ff19b27a01d8b5a390e490eca8dc9",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/brainstorming/scripts/start-server.sh",
+      "sha": "06ad11061498e851c19c8af7613283222ddc1d81",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/brainstorming/scripts/stop-server.sh",
+      "sha": "4436c1f6b28de36d87f3d3fa8bff69f5a16a547d",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/brainstorming/visual-companion.md",
+      "sha": "786aeb1a29787ffbc861ea7738e426d028973d13",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/codebase-design/SKILL.md",
+      "sha": "005a3f580da49a024e626bcc236cf369d6d7987c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/codebase-design/agents/openai.yaml",
+      "sha": "c2a5e412e4abc4b37047c8f979c6a412d5495e8f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/codebase-design/assets/icon.png",
+      "sha": "bf9052c97ec8f0a20b77f063e49d5963512bafc1",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/codebase-design/assets/icon.svg",
+      "sha": "69b693fbaa2f49fc947975f98d9c69d90b926e1c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/SKILL.md",
+      "sha": "b9efb1ae655100fd6eb16e725b77bc903c5329f7",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/agents/openai.yaml",
+      "sha": "c266262f56bf60e42641824d1b94f62da5a03fdf",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/assets/icon.png",
+      "sha": "545df26f88c3acad528b3a9219c2267a95b2b982",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/assets/icon.svg",
+      "sha": "7fd7e075bd5775546e9c3416d3da6300baf9ea60",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/approved-skill-routing.md",
+      "sha": "c02011a5b181f2fbc698ab3d5ba90d44aaa0e412",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/catalog.json",
+      "sha": "60c1b7fbdb2453e43ffddcaf31a3ce37a53dcb6f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/gates.json",
+      "sha": "9fa24e78e3955a53d4f0a8f7b4387f7aeca9505f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/integration-guard.mjs",
+      "sha": "ab276134fc5015419dcef9f49aef32ddc36a39fa",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/integrations.md",
+      "sha": "0cdaf538e6dc3c4f6ce3f576b42bfdb55078b4ed",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/privacy-guard.mjs",
+      "sha": "e4eb4dc6922cf8a9f5324f1b24c90829936eee66",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/recovery.md",
+      "sha": "d9d7c8dcdee1edae02296640897a2b990bd69347",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/recovery.mjs",
+      "sha": "c94a9909d56759e7c06a5856354aef7a0630a93c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/routing.md",
+      "sha": "b91ed58187199e90141dcaee877b294da902f92c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/security-localization.md",
+      "sha": "1a63bd1a3a4ce358f0d4de60b3f6bcfe36110a0f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/targeted-testing.md",
+      "sha": "47698521a7110a1cf2bfa029f4752db690d47adc",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/development-orchestration/references/test-planner.mjs",
+      "sha": "a16d875e1c33f54ae64e903862b2d33c64243325",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/SKILL.md",
+      "sha": "cdf2a2851b2e0363f97452dfbb0da9aea51b5c97",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/agents/openai.yaml",
+      "sha": "0b9bd5b20dbf72ab180907b7c856b277b6eb7bf0",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/assets/icon.png",
+      "sha": "6edff5823e20e866737091b389298ce9a8ece192",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/assets/icon.svg",
+      "sha": "e7073d866f8b92a9498cc7831268110f3818f19e",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/domain-modeling/SKILL.md",
+      "sha": "1cb408f76a656168cd2222d0a6327929280223fc",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/domain-modeling/agents/openai.yaml",
+      "sha": "2423dd9fabc805783bb203dec32875d8061a0a65",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/domain-modeling/assets/icon.png",
+      "sha": "474987822e2aa467edf1f581c9c594dfd6a23598",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/domain-modeling/assets/icon.svg",
+      "sha": "b1dea7f49d89b9e3e034fb801241a8bf1349fc64",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/executing-plans/SKILL.md",
+      "sha": "7ffc4f5c7c08e30b1b2a6a604c519746e67a900a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/executing-plans/agents/openai.yaml",
+      "sha": "46fb457f5b5664cde572b193dd455485fc575d72",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/executing-plans/assets/icon.png",
+      "sha": "01725fe3f4d78fc5a0346356846ac8f3283e409c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/executing-plans/assets/icon.svg",
+      "sha": "c6b89564b9df8b46636ac588e68595322fdb032a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/executing-plans/scripts/task-done",
+      "sha": "505251a819097b01e80782ec00ab92eb1c89ecb6",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/executing-plans/scripts/task-start",
+      "sha": "1c4df79da39e1e04846fbcb0f3249edd24577f7a",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/SKILL.md",
+      "sha": "69031646bcf217e9e731c4eba5ca465f8c86ee95",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/agents/openai.yaml",
+      "sha": "ffa6ff7036424a6960e971a6177c08f85db556a2",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/assets/icon.png",
+      "sha": "8d7712f5f98af3131e41edd3cdeb65823a23a22c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/assets/icon.svg",
+      "sha": "4bab4dc66ae2386ad7b3c21907ad3954be4631fa",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/references/branch-integration.md",
+      "sha": "8186dfa8ff7610c677985ea3a8b6181b9bc7c00a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/handoff/SKILL.md",
+      "sha": "92edc5b63f7dfda13aeca67e991218600e23c9ee",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/handoff/agents/openai.yaml",
+      "sha": "800348e38027a7da146a11c3236ab180c0bfdccc",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/handoff/assets/icon.png",
+      "sha": "23d99e0b05e173012067378f1c0de9dcd5a9dadd",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/handoff/assets/icon.svg",
+      "sha": "4e096b73f0f7993c49c35e98cbecdb31a2526692",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/handoff/references/handoff-protocol.md",
+      "sha": "a575f11ee4e53b06f3849ec4cde9e90a800aafc0",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/improve-codebase-architecture/SKILL.md",
+      "sha": "a556f57cf55d8a35524eb3ab0f5049f7d03e93c2",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/improve-codebase-architecture/agents/openai.yaml",
+      "sha": "c00ebe368d97688a5cfe4774a8089c71a0277c7c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/improve-codebase-architecture/assets/icon.png",
+      "sha": "80043b6569800a9720dc7a829bb0a0efb18f5414",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/improve-codebase-architecture/assets/icon.svg",
+      "sha": "909eb6ceec9bee333ca0f8fba34777bd72dce1d3",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/prototype/SKILL.md",
+      "sha": "83ac3151280922f2a06092f99fcd40b84c4cd1da",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/prototype/agents/openai.yaml",
+      "sha": "8fe49662b1a870b2398302d943adf459ab38ceb6",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/prototype/assets/icon.png",
+      "sha": "abdc8691569b5743d64353bbe1551a80810da839",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/prototype/assets/icon.svg",
+      "sha": "78b14b0c12a10a1eb6285edb6077c761ebda01b7",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/receiving-code-review/SKILL.md",
+      "sha": "2c74c1e054a89fd374b855b0b4ae86ec0753ea60",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/receiving-code-review/agents/openai.yaml",
+      "sha": "35e0f6e6e840b490b5203cf772a959dc5c1c45f9",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/receiving-code-review/assets/icon.png",
+      "sha": "47e358149766e978d9fa45a00ee1076415809f9d",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/receiving-code-review/assets/icon.svg",
+      "sha": "c0fbda6abfa7d0aaba1f2dcfa41b1c4bdbf913dc",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/requesting-code-review/SKILL.md",
+      "sha": "130896aae38c667f9883517409c3625f54c465e6",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/requesting-code-review/agents/openai.yaml",
+      "sha": "b889f5b1e57d436871bc2980e5ada761f3e60069",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/requesting-code-review/assets/icon.png",
+      "sha": "e509c56fca1640fb9b6fd64b0d7bb70507e035c3",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/requesting-code-review/assets/icon.svg",
+      "sha": "81a75b78496b108052cf51a1bab4751960c535f1",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/requesting-code-review/code-reviewer.md",
+      "sha": "56b4bcc7b354f224f531c185e991fa599d81c362",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/retro/SKILL.md",
+      "sha": "af33c2dfe7ff389e6b2c439959c8db5794a80e69",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/retro/agents/openai.yaml",
+      "sha": "70d98d0dd6873ec7989ca9c55a3e4b1aa3e93953",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/retro/assets/icon.png",
+      "sha": "c1400d6d5a3ad02acfe96d69c5655a9249976644",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/retro/assets/icon.svg",
+      "sha": "cd05b58d65e08a66c40d2a75ce7bc77adc92fc10",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/retro/references/retrospective-protocol.md",
+      "sha": "eb0d057020e5cdfd28f6206ed14e3daf216b944a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/skill-discovery/SKILL.md",
+      "sha": "a04a56d2133980da7e4842d81085c88d8a53b657",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/skill-discovery/agents/openai.yaml",
+      "sha": "72b521da6d17803acc3ad0b2fa8710a4c1619361",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/skill-discovery/assets/icon.png",
+      "sha": "2bcea6a2cd2740d4a4644dd7dad45c1712ccfa4a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/skill-discovery/assets/icon.svg",
+      "sha": "e5a252597d9dc4e8c3aea75314840bec8ec6bb2b",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/skill-discovery/references/host-compatibility.md",
+      "sha": "053e558fd1ab942fdf344fdf16e4099af09298a9",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "sha": "6fd566fbfe31726e613c114b39e675e502740247",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/agents/openai.yaml",
+      "sha": "12c79d9df715c65aaf1057c1ef50accf888c1feb",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/assets/icon.png",
+      "sha": "7addcc4527ece4fec391b90a63b2a0163e7dc434",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/assets/icon.svg",
+      "sha": "13408acba9da7ec4d9c7d3d56512f264ba9f12e6",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/implementer-prompt.md",
+      "sha": "238cf09e01bfa8bc032ca07decde108a5176ccde",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/re-review-prompt.md",
+      "sha": "084288f36024abc8f543053e66e732abb296b48b",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/batching.md",
+      "sha": "6585b9a5c6b65b626752191798422a2f8a68dfee",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/cannot-verify.md",
+      "sha": "c03fa4239c090fa95486291c02ec8c9c31a86684",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/final-review.md",
+      "sha": "0fdaffdb56825f53beaf928e563b357ef9241b62",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/fix-loop.md",
+      "sha": "5ec5ca3b5cc4bbe518384c58874494c9b6ac42ff",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/handling-reports.md",
+      "sha": "bb26ac935b69c4b24eca92426f3a6d93ec7da15f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/preflight.md",
+      "sha": "6237528242e01661fa7134d3200debfe194234c2",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/references/resuming.md",
+      "sha": "178b32d7dc4fae381d9199b535f73d5533cf06ee",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/review-package",
+      "sha": "cd4342efa30db45d1523134bc170fb4cd004e71b",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/sdd-repo",
+      "sha": "1e354aa24485cd892a1e22fdc949d574fdb11fe4",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/sdd-workspace",
+      "sha": "7227be5c2190c46bc8f769afba2a49d8b4f0bd0b",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/task-brief",
+      "sha": "8dde2eb2fb63c0d2ee09622ac750755588b5aa42",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/subagent-driven-development/scripts/workspace.py",
+      "sha": "c39d69df7afd1020b92493e830e74e9f065d0a27",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/subagent-driven-development/task-reviewer-prompt.md",
+      "sha": "585939ce01b11a3a996a5633c641f280a6f90f84",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "sha": "24610ad92eea93995bf5a003d2a209e0adac3aa9",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/agents/openai.yaml",
+      "sha": "2320c9689c816a989020f3747d8b4052c1fc513d",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/assets/icon.png",
+      "sha": "8203d0863f85b6578ebad187478d45c6d42e7a19",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/assets/icon.svg",
+      "sha": "8b70bf41c3742035de4893b52b9e018e0dd14da2",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/condition-based-waiting-example.ts",
+      "sha": "55867a151b5a234d0f3d17bf586a1cecda84a702",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/condition-based-waiting.md",
+      "sha": "63248488b9494ea13fbc7df6bfc4e75058c6eabb",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/defense-in-depth.md",
+      "sha": "77e177f4a09ac7034ea090e2d4236ee4989ce7d6",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/systematic-debugging/find-polluter.sh",
+      "sha": "4b56c609df7adb8edefa59721b1416bd2fc77cb5",
+      "mode": "100755"
+    },
+    {
+      "path": "skills/systematic-debugging/root-cause-tracing.md",
+      "sha": "3af8280b22d5b963b6947c104a1f20e3a202c226",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-intelligence/SKILL.md",
+      "sha": "adaed679e2cc4c5a305e27f4adf0f831e6119b2a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-intelligence/agents/openai.yaml",
+      "sha": "c0993f096c08b4f877d87be758b6e61ac3b5a002",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-intelligence/assets/icon.png",
+      "sha": "06ed0509e03a75aca4f5ca82d8fd9040282ca2d3",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-intelligence/assets/icon.svg",
+      "sha": "45f8c80283808568aba2b7ce963768b7c82cf0e2",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-intelligence/references/technology-profiles.md",
+      "sha": "25f5f98faf07ca433b19c019223601fdacd1a910",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-selection/SKILL.md",
+      "sha": "a200dc15c1741fdf8abb291bb5f8985afca9ccbe",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-selection/agents/openai.yaml",
+      "sha": "746de710b3d5fe269f69c55b208b47d252e6be92",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-selection/assets/icon.png",
+      "sha": "c32daa4e10405724a20658a8abe0fa0c1e512260",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/technology-selection/assets/icon.svg",
+      "sha": "045d69f7b0579715c9f69333a09abe822ba34882",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/SKILL.md",
+      "sha": "5c12d588b0e3de66a8d692278f9436df8ad50cec",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/agents/openai.yaml",
+      "sha": "6316b84ef669eeef11e4c9e09939774aafcc83ca",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/assets/icon.png",
+      "sha": "cd88c88a5293cacd4dba97c4e06038368b07918c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/assets/icon.svg",
+      "sha": "3d7c228eb937a2a17b4dbab7bc06c08fdd5feb72",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/test-driven-development/writing-good-tests.md",
+      "sha": "20ce3211c904ae4e2277166267cd17371a541a8a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/to-tickets/SKILL.md",
+      "sha": "eb526f19c7e92af91aa4b0b43f3249eedf7db41a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/to-tickets/agents/openai.yaml",
+      "sha": "9bba70da3f8a49ddcc922d0d7278f9cbaf78afa0",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/to-tickets/assets/icon.png",
+      "sha": "aff7cb40d741df986f124fbd212be17080478d8f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/to-tickets/assets/icon.svg",
+      "sha": "f5ec508aa84b4bcfc580638ef1f2e25090d00119",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/triage/AGENT-BRIEF.md",
+      "sha": "6c7f9401aced87f3918a067f609fb650cf8f867b",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/triage/OUT-OF-SCOPE.md",
+      "sha": "15eeda150d426d56597fdf6721d713cb50db7499",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/triage/SKILL.md",
+      "sha": "d16e0861276d3e405f1d7bcee5fbec49dc219778",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/triage/agents/openai.yaml",
+      "sha": "09fb2ea1fcf089ac14701f2640f85486dc81be6d",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/triage/assets/icon.png",
+      "sha": "66aa80ff58d80fdd55d8a824d9a5d4ffd7ca507a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/triage/assets/icon.svg",
+      "sha": "78fdddf4dfaa1f0c326710e098aa75143c7fd258",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "sha": "a58faf7fb443572dc602e33f98873cd96f916f8a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/using-git-worktrees/agents/openai.yaml",
+      "sha": "14a66d255d08c8b433c96a17f72bf24f865adfc7",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/using-git-worktrees/assets/icon.png",
+      "sha": "5f3dc56d53de122b9968d0b495dfec91b1a9e887",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/using-git-worktrees/assets/icon.svg",
+      "sha": "42e69c1b41023043c5020b27afbfef79026ca566",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/using-git-worktrees/references/workspace-preflight.md",
+      "sha": "a199aceadf366ed0e328e318d9811168324c30fa",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/verification-before-completion/SKILL.md",
+      "sha": "1c223502b931392d767522116d91521274a284fd",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/verification-before-completion/agents/openai.yaml",
+      "sha": "172fe16621238f518456508fd94fb4a51edee5cc",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/verification-before-completion/assets/icon.png",
+      "sha": "10f13e95a1382566fdea6b7aed0d13a255fc3dae",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/verification-before-completion/assets/icon.svg",
+      "sha": "93e91ba51b469ba37f7ab0d8488cc7879d780d12",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/verification-before-completion/references/verification-evidence.md",
+      "sha": "541be26a4374018cfa64fc6d288e3506a0b56f3c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/wayfinder/SKILL.md",
+      "sha": "a5bdfa1dcae368f2b59722900e8eb55ea49b1aa4",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/wayfinder/agents/openai.yaml",
+      "sha": "c0e5983375bf996a4b46b9eb8abdf127d52f2aa2",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/wayfinder/assets/icon.png",
+      "sha": "5a6339cccda2eea97ed3c20ebfb425c17261bd0b",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/wayfinder/assets/icon.svg",
+      "sha": "df154fb2424e438abcdb5afbff3a6d3080308a36",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-plans/SKILL.md",
+      "sha": "b7bea581b256ee70dd1dde98865911dd795b2941",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-plans/agents/openai.yaml",
+      "sha": "89feb9a8c6129d70a2197d1b76a0c00ec570996a",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-plans/assets/icon.png",
+      "sha": "9b6daa6092180a3c0e266ab80a0f20bbe77cea84",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-plans/assets/icon.svg",
+      "sha": "721ec6718844c53afbe36b140fb2ccef0505b42b",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/SKILL.md",
+      "sha": "82943666885b681907e06252bec461d72bb253c0",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/agents/openai.yaml",
+      "sha": "dbbdc3458221d9d96150eb10762c5f2e52218de7",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/assets/icon.png",
+      "sha": "156f3fb62c6cb263db9263a63152c794b7811bdc",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/assets/icon.svg",
+      "sha": "aec7f4943f0da8565a6103bbb6d51f13f58d8542",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/references/discovery.md",
+      "sha": "226b9331fcf58a61fc624417048db6f618a18099",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/references/evaluation.md",
+      "sha": "dcc89e52b7e5de95aaae77ed22aa601ac0682d8e",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/writing-skills/references/flowcharts.md",
+      "sha": "35f1cf93365ba9ebd56d94df7623714a4fc54b02",
+      "mode": "100644"
+    }
+  ]
+}

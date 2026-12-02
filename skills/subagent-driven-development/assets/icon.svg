@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Coordinated agents</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="12,4 15,7 12,10 9,7 12,4" stroke="#11F3FF"/>
+  <polyline points="12,10 12,14" stroke="#A6FF00"/>
+  <polyline points="6,16 6,14 18,14 18,16" stroke="#A6FF00"/>
+  <polyline points="6,16 9,19 6,22 3,19 6,16" stroke="#A6FF00"/>
+  <polyline points="18,16 21,19 18,22 15,19 18,16" stroke="#A6FF00"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implementation Planning"
+  short_description: "Create proportionate implementation plans for agreed multi-step work or explicit planning requests; reuse approved plans and avoid redundant planning for simple tasks."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"

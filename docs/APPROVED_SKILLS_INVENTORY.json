@@ -1,0 +1,115 @@
+{
+  "sources": {
+    "mattpocock": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+  },
+  "skills": [
+    {
+      "name": "codebase-design",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/codebase-design/SKILL.md",
+      "source_blob_sha": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/codebase-design/SKILL.md",
+      "phase": "Analyze/design"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source_blob_sha": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/improve-codebase-architecture/SKILL.md",
+      "phase": "Analyze/design"
+    },
+    {
+      "name": "domain-modeling",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/domain-modeling/SKILL.md",
+      "source_blob_sha": "a4438c6879c517d1a08e2b5fbca049b632688dfe",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/domain-modeling/SKILL.md",
+      "phase": "Analyze/design"
+    },
+    {
+      "name": "handoff",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/productivity/handoff/SKILL.md",
+      "source_blob_sha": "a224edc643a20ddb989f9bca1547440169159810",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/handoff/SKILL.md",
+      "phase": "Any/checkpoint"
+    },
+    {
+      "name": "triage",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/triage/SKILL.md",
+      "source_blob_sha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/triage/SKILL.md",
+      "phase": "Analyze"
+    },
+    {
+      "name": "to-tickets",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/to-tickets/SKILL.md",
+      "source_blob_sha": "147b9df336c95e960ea8c3b579c778114e57ce42",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/to-tickets/SKILL.md",
+      "phase": "Design"
+    },
+    {
+      "name": "wayfinder",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/wayfinder/SKILL.md",
+      "source_blob_sha": "975d6bf9c0a49d18a651f3335e0b4dcf8650fe31",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/wayfinder/SKILL.md",
+      "phase": "Analyze/design"
+    },
+    {
+      "name": "prototype",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/prototype/SKILL.md",
+      "source_blob_sha": "a0044501fe0d385b4d8575b610188ede9b236ccf",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/prototype/SKILL.md",
+      "phase": "Design"
+    },
+    {
+      "name": "retro",
+      "upstream": "mattpocock/skills",
+      "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "source": "skills/engineering/retro/SKILL.md",
+      "source_blob_sha": "12149acf2dd23b4514dec57b04a6293eaa1352fa",
+      "license": "MIT",
+      "mode": "adapted",
+      "destination": "skills/retro/SKILL.md",
+      "phase": "Analyze/after completion"
+    }
+  ],
+  "excluded": [
+    "duplicate review/debug/TDD",
+    "manufact-cloud",
+    "manufact-analytics",
+    "in-progress and deprecated skills",
+    "learn-skills.dev",
+    "P9: both mcp-use skills withdrawn"
+  ],
+  "limitations": "Adapted declarative guidance; upstream references linked, not vendored. No runtime installation. Behavioral host verification pending."
+}

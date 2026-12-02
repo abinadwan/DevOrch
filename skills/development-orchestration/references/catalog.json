@@ -1,0 +1,98 @@
+[
+  {
+    "name": "skill-discovery",
+    "phase": "any",
+    "trigger": "Discover applicable skills once; prefer pinned provenance.",
+    "path": "skills/skill-discovery/SKILL.md"
+  },
+  {
+    "name": "brainstorming",
+    "phase": "analyze/design",
+    "trigger": "Explicit ideation or material unresolved product/design choices; defer stack comparison and approval to Technology Selection; ask before optional scope expansion; skip unchanged approved designs and routine fixes.",
+    "path": "skills/brainstorming/SKILL.md"
+  },
+  {
+    "name": "technology-selection",
+    "phase": "analyze/design",
+    "trigger": "Unresolved material technology choice for a new or existing project; after requirements, compare viable options and require explicit approval before affected planning or implementation.",
+    "path": "skills/technology-selection/SKILL.md"
+  },
+  {
+    "name": "technology-intelligence",
+    "phase": "analyze/design/build/test",
+    "trigger": "Task-specific evidence and guidance for an approved or observed stack; preserve decisions and route only unresolved material technology choices to Technology Selection.",
+    "path": "skills/technology-intelligence/SKILL.md"
+  },
+  {
+    "name": "systematic-debugging",
+    "phase": "analyze/test",
+    "trigger": "Unexpected behavior, failing test or unknown root cause.",
+    "path": "skills/systematic-debugging/SKILL.md"
+  },
+  {
+    "name": "writing-plans",
+    "phase": "design",
+    "trigger": "Explicit planning requests or agreed work needing multi-step coordination; use approved requirements and evidence, reuse approved plans, and skip separate plans for clear simple tasks unless requested.",
+    "path": "skills/writing-plans/SKILL.md"
+  },
+  {
+    "name": "using-git-worktrees",
+    "phase": "build",
+    "trigger": "Isolation when supported and needed.",
+    "path": "skills/using-git-worktrees/SKILL.md"
+  },
+  {
+    "name": "test-driven-development",
+    "phase": "build",
+    "trigger": "Feature or bug fix with executable test boundary.",
+    "path": "skills/test-driven-development/SKILL.md"
+  },
+  {
+    "name": "executing-plans",
+    "phase": "build",
+    "trigger": "Sequential approved tasks.",
+    "path": "skills/executing-plans/SKILL.md"
+  },
+  {
+    "name": "subagent-driven-development",
+    "phase": "build",
+    "trigger": "Independent delegated tasks with real agent access.",
+    "path": "skills/subagent-driven-development/SKILL.md"
+  },
+  {
+    "name": "dispatching-parallel-agents",
+    "phase": "build/test",
+    "trigger": "Independent write sets or investigations.",
+    "path": "skills/dispatching-parallel-agents/SKILL.md"
+  },
+  {
+    "name": "requesting-code-review",
+    "phase": "test",
+    "trigger": "Targeted review before acceptance.",
+    "path": "skills/requesting-code-review/SKILL.md"
+  },
+  {
+    "name": "receiving-code-review",
+    "phase": "test",
+    "trigger": "Validate review claims against evidence.",
+    "path": "skills/receiving-code-review/SKILL.md"
+  },
+  {
+    "name": "verification-before-completion",
+    "phase": "test/approve",
+    "trigger": "Verify candidate and scope before success claims.",
+    "path": "skills/verification-before-completion/SKILL.md"
+  },
+  {
+    "name": "finishing-a-development-branch",
+    "phase": "approve",
+    "trigger": "Integration options after verified result; no unauthorized merge.",
+    "path": "skills/finishing-a-development-branch/SKILL.md"
+  },
+  {
+    "name": "writing-skills",
+    "phase": "design/build/test",
+    "trigger": "Author or revise skill; behavioral test gate remains required.",
+    "path": "skills/writing-skills/SKILL.md"
+  }
+]

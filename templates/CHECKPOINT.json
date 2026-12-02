@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "revision": 1,
+  "previousRevision": 0,
+  "project": "<project>",
+  "branch": "<branch>",
+  "candidate": "<verified commit or durable artifact>",
+  "worktreeFingerprint": "<observed fingerprint>",
+  "dirty": false,
+  "dirtyRecoverable": false,
+  "timestamp": "<UTC ISO timestamp>",
+  "activeTask": null,
+  "nextAction": "<exact next action>",
+  "tasks": [
+    {
+      "id": "T01",
+      "owner": "<owner>",
+      "scope": [
+        "<allowed path>"
+      ],
+      "criteria": [
+        "AC1"
+      ],
+      "dependencies": [],
+      "status": "PLANNED",
+      "effects": {
+        "state": "<clear only after verifying no unresolved effects; otherwise pending or reconciled per recovery contract>"
+      }
+    }
+  ]
+}

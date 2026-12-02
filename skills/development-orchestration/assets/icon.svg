@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <title>Orchestrator</title>
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#071228" stroke="#00B2FF" stroke-width=".55"/>
+  <g transform="translate(1.2 1.2) scale(.9)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="12,4 15,7 12,10 9,7 12,4" stroke="#11F3FF"/>
+  <polyline points="5,13 8,16 5,19 2,16 5,13" stroke="#A6FF00"/>
+  <polyline points="19,13 22,16 19,19 16,16 19,13" stroke="#A6FF00"/>
+  <polyline points="10,9 7,14" stroke="#A6FF00"/>
+  <polyline points="14,9 17,14" stroke="#A6FF00"/>
+  <polyline points="8,16 16,16" stroke="#A6FF00"/>
+  </g>
+</svg>
