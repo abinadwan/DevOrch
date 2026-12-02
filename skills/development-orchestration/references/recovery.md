@@ -21,3 +21,7 @@ PLANNED -> IN_PROGRESS -> VERIFIED -> ACCEPTED. BLOCKED may return to PLANNED af
 If no durable storage is accessible, return a sanitized handoff with last verified candidate, task IDs/status, evidence, outstanding changes and exact next action; explicitly state persistence was unavailable.
 
 Legacy schema v1 is historical input only: the v2 helper returns reconcile instead of resuming or overwriting it. Read and preserve the original, reconcile actual task/attempt ownership and prior effects with authorized observations, validate evidence and approvals, then create a separately authorized isolated v2 checkpoint with verified absence/readback and a reference to the original. No automatic migration, deletion, guessed clear state or silent overwrite. Actual storage integration, concurrency and behavioral compliance are separate tests. See the repository tests and P4 design for coverage.
+
+## Lightweight records
+
+For uninterrupted or low-risk work, an adequate current in-session record or sanitized portable handoff is sufficient for phase gates (`checkpointVerified` means verified adequacy of the applicable task/evidence record, not universal durable storage). Do not claim persistence or resume independently from memory alone. Reconcile actual identity, evidence and pending effects after interruption. Apply durable storage protocol when using or claiming durable storage. Missing optional storage blocks only storage-dependent work. Preserve unresolved ownership and prevent unsafe retries in every route.

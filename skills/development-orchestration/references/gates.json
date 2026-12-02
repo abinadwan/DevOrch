@@ -186,5 +186,10 @@
       },
       "decision": "test"
     }
-  ]
+  ],
+  "observationContract": {
+    "checkpointVerified": "Verified adequate current task/evidence record; in-session or portable record is valid for ordinary work. Durable storage is required only where the operation or actual policy needs it. Resume requires actual state and pending-effect reconciliation.",
+    "releaseGatesPassed": "Applicable package or advertised-capability release checks; not certification of unused host features.",
+    "integrationGatesPassed": "Operation-specific preflight, strict automated/high-risk guard or explicitly directed manual route; never bypass actual policy or fabricate guard allow."
+  }
 }
