@@ -35,7 +35,7 @@ python -B tests/technology-integration.test.py
 python -B tests/p9-packaging.test.py
 ```
 
-The [CI workflow](../.github/workflows/candidate-packaging.yml) uses pinned actions and read-only contents permission for Linux and Windows candidate packaging. PRs into main/develop and pushes to those branches trigger the applicable packaging workflow. Artifact uploads are restricted to private repositories; a public repository may run checks without publishing candidate ZIPs. The workflow currently checks PR source head, not the integrated tree; pair-bound integration checks and release authorization remain separate requirements. Preserve valid evidence; independent behavioral and actual host/provider checks remain separate.
+The [CI workflow](../.github/workflows/candidate-packaging.yml) uses pinned actions and read-only contents permission for Linux and Windows candidate packaging. PRs into main/develop and pushes to those branches trigger the applicable packaging workflow. Artifact uploads are restricted to private repositories; a public repository may run checks without publishing candidate ZIPs. The workflow currently checks PR source head, not the integrated tree; verify the current base and reviewed diff before integration. Preserve valid evidence; independent review and host/provider checks apply according to risk and the operation.
 
 ## Extend a skill
 
@@ -44,11 +44,11 @@ The [CI workflow](../.github/workflows/candidate-packaging.yml) uses pinned acti
 3. Add only necessary sources and host-supported metadata; keep stable technical IDs.
 4. Verify exact upstream authorship, revision, license and file-specific terms for reused material.
 5. Update routing, catalog where applicable, [skill inventory](../packaging/p9-source-inventory.json), relevant documentation and affected tests.
-6. Independently evaluate behavioral changes; record candidate, environment, result and limitations.
+6. Evaluate affected behavior and obtain independent review when risk or actual policy requires it; record candidate, environment, result and limitations.
 7. Obtain explicit integration and separate release authorization.
 
 ## Repository workflow
 
-After the new private repository is established, create coherent feature/fix/refactor/docs branches from develop; review through PRs and require applicable checks. Protect main and develop where supported. Never assume source-only revision protection proves safe target mutation. Do not bypass mandatory gates.
+After the new private repository is established, create coherent feature/fix/refactor/docs branches from develop; review through PRs and require applicable checks. Protect main and develop where supported. Follow [Proportional governance](GOVERNANCE.md) for routine manual versus automated/high-risk integration. Source-only protection is not atomic target protection; never bypass actual rules.
 
 Current source: 0.1.0 (unreleased). Historical reviewed candidate: 0.1.0-rc.6. Follow [Versioning policy](VERSIONING.md) for increment classification and prerelease stages; record breaking changes explicitly. See [Roadmap](../ROADMAP.md), [Contributing](../CONTRIBUTING.md) and [Review](REVIEW.md).

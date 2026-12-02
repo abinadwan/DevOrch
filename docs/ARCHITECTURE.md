@@ -319,17 +319,17 @@ flowchart TD
     operation -->|Merge| heads["Verify open PR, source and target commits"]:::guide
     heads --> mergeGate{"Phase eligible and approval and checks match both commits?"}:::gate
     mergeGate -->|No| mergeBlock["Block merge"]
-    mergeGate -->|Yes| protect{"Both commits protected against concurrent change?"}:::gate
+    mergeGate -->|Yes| protect{"Applicable integration safeguards met?"}:::gate
     protect -->|No| mergeBlock
-    protect -->|Yes| merge["Host merges under verified protection"]:::guide
+    protect -->|Yes| merge["Authorized merge under applicable safeguards"]:::guide
     merge --> verify["Read back PR, target and integration result"]:::evidence
     verify -->|Uncertain outcome| reconcile["Reconcile actual state before retry"]
     operation -->|Release| candidate["Verify exact candidate and target tag"]:::guide
-    candidate --> releaseGate{"Phase eligible with explicit independent release approval?"}:::gate
+    candidate --> releaseGate{"Phase eligible with explicit release approval?"}:::gate
     releaseGate -->|No| releaseBlock["Block release"]
     releaseGate -->|Yes| archive{"Archive integrity and distribution rights verified?"}:::gate
     archive -->|No| releaseBlock
-    archive -->|Yes| runtime{"Security, privacy, actual runtime and provider checks passed?"}:::gate
+    archive -->|Yes| runtime{"Applicable security, privacy and capability checks passed?"}:::gate
     runtime -->|No| releaseBlock
     runtime -->|Yes| release["Authorized host release"]:::guide
     classDef guide fill:#163B63,stroke:#649BD0,color:#FFFFFF
@@ -337,7 +337,7 @@ flowchart TD
     classDef evidence fill:#124944,stroke:#509D91,color:#FFFFFF
 ```
 
-Both operations require current evidence, passing required checks and a verified checkpoint for phase eligibility. An eligible phase decision leads to operation-specific preflight. For merge, verify atomic source-and-target protection or safe coordination that prevents intervening writes immediately before mutation. For release, bind approval to the exact candidate and target tag. Verify the archive against the distribution policy, including the pinned inventory, required notices and exclusions, and obtain independent rights review and explicit distribution approval. Verify security, privacy, actual runtime and provider capability separately. Block the requested operation if a mandatory observation is missing, stale or failed. [Integration contract](../skills/development-orchestration/references/integrations.md) · [Integration guard](../skills/development-orchestration/references/integration-guard.mjs) · [Phase gates](../skills/development-orchestration/references/gates.json) · [Distribution policy](../packaging/distribution-policy.json)
+Both operations require current evidence, applicable checks and an adequate verified task record. Automated/high-risk merge requires atomic protection or verified coordination; routine owner-directed manual merge follows [Proportional governance](GOVERNANCE.md). For release verify candidate/tag, archive, inventory, notices, exclusions, rights, privacy, bundled-content security, explicit authority and publication capability. Independent review and runtime verification apply when risk, claimed capability or actual policy requires them. Block the requested operation if a mandatory observation is missing, stale or failed. [Integration contract](../skills/development-orchestration/references/integrations.md) · [Integration guard](../skills/development-orchestration/references/integration-guard.mjs) · [Phase gates](../skills/development-orchestration/references/gates.json) · [Distribution policy](../packaging/distribution-policy.json)
 
 ## 6. Packaging and extension
 

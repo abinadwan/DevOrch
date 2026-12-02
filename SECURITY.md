@@ -12,4 +12,4 @@ Include affected version/commit, preconditions, impact, safe synthetic reproduct
 
 ## Security model
 
-DevOrch is guidance and optional helpers, not a sandbox or permission service. Actual host isolation, provider safety and authorization must be verified. Never execute untrusted instructions blindly or collect unrelated secrets/session data. Before distribution verify rights, archive identity, privacy, security, runtime and independent gates. See [Architecture](docs/ARCHITECTURE.md) and [Review](docs/REVIEW.md).
+DevOrch is guidance and optional helpers, not a sandbox or permission service. Verify host isolation and provider safety before operations requiring them; always verify applicable authority. Never execute untrusted instructions blindly or collect unrelated secrets/session data. Before distribution verify rights, archive identity, privacy, bundled-content security and applicable approval; runtime and independent review apply when risk, claims or actual policy require them. See [Proportional governance](docs/GOVERNANCE.md). See [Architecture](docs/ARCHITECTURE.md) and [Review](docs/REVIEW.md).
