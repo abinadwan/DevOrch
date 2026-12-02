@@ -29,3 +29,7 @@ Follow [decision continuity](../development-orchestration/references/routing.md)
 8. Record observed outcomes, exact source/target/merge/PR identities, authority, checks and reuse, actual actions, pre/post readbacks, retained work, cleanup limits and next step in an existing authorized neutral record or conversation-only handoff. Preserve failure and unknown evidence. Verify durable writes, or disclose non-persistence. Stop at the requested boundary; never treat integration as release or a cleanup success as approval of other work. Use [Implementation Execution](../executing-plans/SKILL.md) only for separately authorized corrective implementation.
 
 Report verification, authorization, integration and cleanup independently with actual evidence and PASS, FAIL, PARTIAL, UNKNOWN, BLOCKED or justified NOT APPLICABLE as appropriate. No claim of native skill activation, host enforcement or action completion from instruction text or proposed commands.
+
+## Proportionate integration
+
+For routine explicitly directed manual integration, apply the manual preflight in the shared integration contract. Existing repository policy is mandatory; protection absence alone is not a universal blocker. The strict automated/high-risk integration guard is unchanged. Remote-only actions do not require a local checkout when no local state is affected. Independent review is risk/policy-based.

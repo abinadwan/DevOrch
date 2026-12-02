@@ -14,7 +14,7 @@ DevOrch's own contributions are licensed under the [project MIT license](LICENSE
 - Adaptations include scope, capability-aware routing, privacy, task recovery, verification and approval boundaries. No bundled upstream hooks, SDK or cloud service activation is authorized by inclusion.
 - The historical third-party authoring reference with unresolved independent redistribution rights, its link-only replacement, and withdrawn MCP integrations are excluded from active source and packaging. Historical evidence remains privately archived. The parent repository license does not establish rights to every independent third-party component.
 
-Preserve these notices and the original license terms with every copy or substantial portion of the relevant material, including distributed archives. No promotional text needs to be inserted into a user's project. Before future reuse verify file-specific rights, source revision, authorship, modifications and applicable notices. Independent rights review and separate distribution approval remain required by the [distribution policy](packaging/distribution-policy.json).
+Preserve these notices and the original license terms with every copy or substantial portion of the relevant material, including distributed archives. No promotional text needs to be inserted into a user's project. Before future reuse verify file-specific rights, source revision, authorship, modifications and applicable notices. Verified rights and separate distribution approval remain required; independent review applies to material uncertainty or actual policy by the [distribution policy](packaging/distribution-policy.json).
 
 ## Original MIT license — Jesse Vincent
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "P9 active candidate inventory; preceding base plus explicitly pinned revised blobs, including restored Triage references, Verification Before Completion evidence reference, Git Workspace Isolation preflight reference, Branch Integration & Cleanup integration reference, Handoff protocol reference and Retro protocol reference and consolidated Writing Skills with renderer retirement (26 skills / 159 files). Integrity only, not runtime certification. DevOrch branding adds skill interface icons and presentation metadata. R223 consolidates seven host compatibility references into one. FBR rc.5 identity migration; 26 skills / 159 files retained.",
+  "scope": "P9 active candidate inventory; preceding base plus explicitly pinned revised blobs, including restored Triage references, Verification Before Completion evidence reference, Git Workspace Isolation preflight reference, Branch Integration & Cleanup integration reference, Handoff protocol reference and Retro protocol reference and consolidated Writing Skills with renderer retirement (26 skills / 159 files). Integrity only, not runtime certification. DevOrch branding adds skill interface icons and presentation metadata. R223 consolidates seven host compatibility references into one. FBR rc.5 identity migration; 26 skills / 159 files retained. RC-D01–RC-D13: repin only affected proportional-governance skill blobs.",
   "sourceCommit": "2828b0ba3f1d4b3f670c088de0444b2a8f282d6d",
   "files": [
     {
@@ -80,7 +80,7 @@
     },
     {
       "path": "skills/development-orchestration/SKILL.md",
-      "sha": "b9efb1ae655100fd6eb16e725b77bc903c5329f7",
+      "sha": "80637a89f71b084490cbf1490e01590dbb513f1f",
       "mode": "100644"
     },
     {
@@ -110,7 +110,7 @@
     },
     {
       "path": "skills/development-orchestration/references/gates.json",
-      "sha": "9fa24e78e3955a53d4f0a8f7b4387f7aeca9505f",
+      "sha": "efad20b4df5df2d71c9f32500796f91be5e8a5b6",
       "mode": "100644"
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "path": "skills/development-orchestration/references/integrations.md",
-      "sha": "0cdaf538e6dc3c4f6ce3f576b42bfdb55078b4ed",
+      "sha": "6acb9f350f2b499bba6ce7a515a382c5b1ce2707",
       "mode": "100644"
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "path": "skills/development-orchestration/references/recovery.md",
-      "sha": "d9d7c8dcdee1edae02296640897a2b990bd69347",
+      "sha": "c61a0653da811a488fd2e996c954f20fba44cf13",
       "mode": "100644"
     },
     {
@@ -140,12 +140,12 @@
     },
     {
       "path": "skills/development-orchestration/references/routing.md",
-      "sha": "b91ed58187199e90141dcaee877b294da902f92c",
+      "sha": "054bb6cdb080c1a56519c70c0cec5cf99ee65536",
       "mode": "100644"
     },
     {
       "path": "skills/development-orchestration/references/security-localization.md",
-      "sha": "1a63bd1a3a4ce358f0d4de60b3f6bcfe36110a0f",
+      "sha": "2f8ca434690ea9c9db2c36c2a01ad83f0263a416",
       "mode": "100644"
     },
     {
@@ -200,7 +200,7 @@
     },
     {
       "path": "skills/executing-plans/SKILL.md",
-      "sha": "7ffc4f5c7c08e30b1b2a6a604c519746e67a900a",
+      "sha": "ab38abfa1709b3bc0159a26a63ac45d2b316d565",
       "mode": "100644"
     },
     {
@@ -230,7 +230,7 @@
     },
     {
       "path": "skills/finishing-a-development-branch/SKILL.md",
-      "sha": "69031646bcf217e9e731c4eba5ca465f8c86ee95",
+      "sha": "9bb139e7ec317a57b9de5ac62e8caabaa2ccf1de",
       "mode": "100644"
     },
     {
@@ -250,7 +250,7 @@
     },
     {
       "path": "skills/finishing-a-development-branch/references/branch-integration.md",
-      "sha": "8186dfa8ff7610c677985ea3a8b6181b9bc7c00a",
+      "sha": "c117cd48c5ad56e6a656015497aa43361673226c",
       "mode": "100644"
     },
     {
@@ -700,7 +700,7 @@
     },
     {
       "path": "skills/verification-before-completion/SKILL.md",
-      "sha": "1c223502b931392d767522116d91521274a284fd",
+      "sha": "e5ce10d43919dcafda01d25638957782403429f6",
       "mode": "100644"
     },
     {

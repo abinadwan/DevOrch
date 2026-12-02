@@ -102,3 +102,7 @@ Prior hypothetical merge tree matched RC.6 at 350/350 tree entries, zero differe
 | Low | Improve visual presentation and local workspace naming without reopening accepted skills. |
 
 **Disposition:** 26/26 per-skill scopes closed with qualifications; RC.6 development baseline. Operational/release acceptance remains NO-GO. The preparation source is numbered 0.1.0 but is not a released version; evidence remains bound to its original tested candidate and relevant unchanged inputs. Source cleanup and a new repository do not waive outstanding gates.
+
+## 8. Owner-approved scope disposition (RC-D01–RC-D13)
+
+The owner closed the 26 historical per-skill review scopes for the initial skill pack under [Proportional governance](GOVERNANCE.md). All historical outcomes and caveats are retained, not promoted to PASS. FR02 is excluded by owner decision. FR03 and FR04 are closed for package scope, with host isolation, ZF03/04, DR05 and uncertain-write/provider limits retained. R219-IA-03 and E2E-09 F01 remain applicable to automated/high-risk integration, not universal prerequisites for routine manual PR integration. FR05 is the one-time applicable package release verification. Rights, disclosure, actual required checks and approval still apply. The earlier NO-GO describes the former wider operational scope; it does not certify package readiness or require another review round for optional host capabilities.

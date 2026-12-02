@@ -84,7 +84,7 @@ flowchart TD
     class P evidence
 ```
 
-For nontrivial work, each phase records its output and verified checkpoint. Missing evidence blocks the affected gate; a successful policy decision alone is not permission. Approval of design or implementation is not approval to merge or publish.
+For nontrivial work, each phase records its output and an adequate verified task record (in-session or durable as appropriate). Missing evidence blocks the affected gate; a successful policy decision alone is not permission. Approval of design or implementation is not approval to merge or publish.
 
 ## Architecture
 
@@ -263,3 +263,5 @@ Read [Security](SECURITY.md), [Accessibility](ACCESSIBILITY.md) and [Review](doc
 Read [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security](SECURITY.md) and [Accessibility](ACCESSIBILITY.md). Use the issue and pull request templates for scoped, evidence-based contributions.
 
 DevOrch is licensed under [MIT](LICENSE). The complete original third-party MIT licenses, copyright notices, source references and pinned provenance are consolidated in [Third-party notices](THIRD_PARTY_NOTICES.md) and the source inventories. The project MIT license does not replace upstream terms.
+
+See [Proportional governance](docs/GOVERNANCE.md) for risk-based review, release criteria and host-operation boundaries.
