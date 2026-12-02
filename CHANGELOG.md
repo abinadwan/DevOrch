@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-No additional changes recorded beyond the proposed initial release below.
+- Apply RC-D01–RC-D13: scope package publication separately from host operations, use risk-based verification and review, preserve qualified evidence and allow lightweight task records and explicitly directed manual integration.
 
 ## 0.1.0 — proposed initial release (not published)
 

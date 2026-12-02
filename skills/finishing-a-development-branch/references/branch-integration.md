@@ -63,3 +63,7 @@ Illustrations (not executed):
 - Worktree removal refused or ignored data discovered: preserve files and registration, no forced removal.
 - Detached host workspace: keep it; no implicit branch or local cleanup.
 - Confirmed discard would require prohibited force or would affect foreign work: BLOCKED, no mutation.
+
+## Routine manual route
+
+For a routine owner-directed one-shot PR merge, follow shared manual integration preflight: exact current refs, reviewed diff, applicable checks, actual rules, authority, disclosed and accepted residual target-race risk, source-head guard where available and immediate post-readback. This is not atomic source/target protection, not an automated guard allow, and not permitted for high-risk/concurrent/unattended operations. Never bypass existing protection. Local workspace checks apply only to local state affected by the operation.

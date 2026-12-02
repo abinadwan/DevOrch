@@ -11,3 +11,7 @@ Version preparation: manifest, version guard, identity test and current document
 Current repository: the private snapshot transfer and documentation corrections are complete at baseline `fb44c0e6f53abf11087379b9c33ced5408d842a8`. The D01–D06 version policy was integrated into develop in PR #1 at `fb23646dc68ec3c4767120d99d225805f509d1cc`. The integrated tree matched the tested feature candidate; GitHub Actions run 46949904869 passed the Linux and Windows packaging jobs. The owner approved integration based on the scoped source review and CI, without an external reviewer for that operation. The current manifest remains 0.1.0. First-release notes are prepared but not published. The release-preparation candidate must be verified separately before further integration. Actual host/runtime identity, independent rights review, security, privacy, release/provider capability and public disclosure gates remain open; no release or publication is represented by this record.
 
 See [REVIEW.md](REVIEW.md) for the single review ledger, [Roadmap](../ROADMAP.md) and [Architecture](ARCHITECTURE.md). No integration, installation or release authorization follows from this document.
+
+## Scope decision
+
+Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26 historical review scopes are closed for the first skill pack; host-dependent limitations remain recorded in REVIEW.md. Version 0.1.0 remains unreleased. Actual publication and current candidate checks remain separate.

@@ -50,6 +50,14 @@ function runCases({gates,skill,integrations,security,specialist,integrationDecis
  add("C11-draft-auth-missing",draft(false,true,true,false),{generic:"reconcile",specialistContract:true,draft:"blocked",merge:"blocked"});
  add("C12-draft-creation-gate-missing",draft(true,undefined,true,false),{generic:"reconcile",specialistContract:true,draft:"blocked",merge:"blocked"});
  add("C13-draft-prior-unknown",draft(true,true,undefined,false),{generic:"reconcile",specialistContract:true,draft:"blocked",merge:"blocked"});
+ // Package-only preflight: unused host runtime does not constitute a claimed capability.
+ const packagePreflight=(g,i,p,h)=>decide(g)==="eligible-for-operation-preflight"&&integrationDecision(i)==="allow"&&privacyDecision(p)==="allow"&&["privacyVerified","securityVerified","authorityVerified","providerVerified"].every(k=>h[k]===true)&&(h.runtimeClaimed===false||h.runtimeClaimed===true&&h.runtimeVerified===true)?"preflight-only":"blocked";
+ add("PG01-package-no-host-runtime",packagePreflight(release,ri,{...pi,runtimeVerified:false},{...host,runtimeClaimed:false,runtimeVerified:false}),"preflight-only");
+ add("PG02-claimed-runtime-unknown",packagePreflight(release,ri,pi,{...host,runtimeClaimed:true,runtimeVerified:undefined}),"blocked");
+ add("PG03-package-rights-unknown",packagePreflight(release,ri,{...pi,rightsVerified:undefined},{...host,runtimeClaimed:false}),"blocked");
+ add("PG04-package-privacy-unknown",packagePreflight(release,ri,pi,{...host,runtimeClaimed:false,privacyVerified:undefined}),"blocked");
+ add("PG05-record-contract",gates.observationContract?.checkpointVerified.includes("in-session")===true,true);
+ add("PG06-guard-boundary",gates.observationContract?.integrationGatesPassed.includes("never bypass")===true,true);
  return cases;
 }
 
