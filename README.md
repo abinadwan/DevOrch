@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="ROADMAP.md"><img src="https://img.shields.io/badge/Target%20version-v0.1.0-00A6FF?style=flat-square" alt="Target version v0.1.0" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Status-Unreleased-F59E0B?style=flat-square" alt="Status Unreleased" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Status-Released-22C55E?style=flat-square" alt="Status Released" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/Skills-26-6366F1?style=flat-square" alt="Skills 26" />
 </p>
@@ -32,9 +32,9 @@
 
 DevOrch is a portable collection of 26 modular engineering skills for requirements analysis, architecture, planning, implementation, testing, debugging, code review, verification and continuity. It helps developers coordinate software work without repeating approved decisions or valid checks.
 
-**Current source:** `0.1.0` (private, unreleased development version) | **License:** [MIT](LICENSE)
+**Current source:** `0.1.0` ([released v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0); public repository) | **License:** [MIT](LICENSE)
 
-> Development candidate, not a certified production release. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
+> Initial public skill-pack release, not a certification of host platforms or production environments. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
 
 ## Contents
 

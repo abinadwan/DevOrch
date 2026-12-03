@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-- Apply RC-D01–RC-D13: scope package publication separately from host operations, use risk-based verification and review, preserve qualified evidence and allow lightweight task records and explicitly directed manual integration.
+- Align repository documentation with the published v0.1.0 release without changing its tag or packaged bytes.
 
-## 0.1.0 — proposed initial release (not published)
+## [0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0) — 2026-12-02 (UTC)
+
+- Apply RC-D01–RC-D13: scope package publication separately from host operations, use risk-based verification and review, preserve qualified evidence and allow lightweight task records and explicitly directed manual integration.
 
 - Define the DevOrch SemVer 2.0.0 version profile, unified package version, numbered alpha/beta/rc stages and explicit manual release authorization. Generalize candidate naming validation without granting release rights; use plugin.json as the canonical version source and add read-only synchronization and candidate archive/tag consistency checks.
 
@@ -23,4 +25,4 @@
 - Windows packaging validates index/tree modes and blobs; POSIX checks executable modes.
 - Withdrawn integrations and unresolved third-party reference excluded from active source/package.
 
-See [Review](docs/REVIEW.md) for scoped evidence and remaining gates. Historical details are preserved privately; this is not a public release or complete runtime certification.
+See [Review](docs/REVIEW.md) for scoped evidence and remaining gates. Historical details are preserved privately; v0.1.0 is a public skill-pack release, not complete runtime certification.
