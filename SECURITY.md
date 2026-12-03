@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Current development version 0.1.0 is unreleased and based on 0.1.0-rc.6. No production support guarantee or security certification. Reports against current source are welcome.
+Current development version 0.1.0 corresponds to the published initial release, based on 0.1.0-rc.6. No production support guarantee or security certification. Reports against current source are welcome.
 
 ## Private reporting
 
