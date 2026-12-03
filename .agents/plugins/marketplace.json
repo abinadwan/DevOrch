@@ -1,0 +1,21 @@
+{
+  "name": "devorch",
+  "interface": {
+    "displayName": "DevOrch"
+  },
+  "plugins": [
+    {
+      "name": "devorch",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/abinadwan/DevOrch.git",
+        "sha": "b6051974bc55ac4387ef1a1b0df1ac05eb88bbf5"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
