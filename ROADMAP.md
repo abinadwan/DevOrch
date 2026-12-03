@@ -1,13 +1,13 @@
 # Roadmap
 
-Current source: 0.1.0 (unreleased); derived from the reviewed 0.1.0-rc.6 baseline. Distribution remains subject to applicable approval and verification.
+Current source: 0.1.0 ([released](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0)); derived from the reviewed 0.1.0-rc.6 baseline. Future releases remain subject to applicable approval and verification.
 
 | Stage | Objective |
 | --- | --- |
-| Preparation | Current source, architecture, documentation and community standards |
-| Private snapshot | Transfer vetted current tree to a new private repository without old Git history |
-| Release readiness | Version/build/test reconciliation; rights, privacy, runtime and safe integration checks |
-| Public transition | Separate authorization after disclosure checks; configure and verify branch protection |
+| Preparation (complete) | Current source, architecture, documentation and community standards |
+| Private snapshot (complete) | Transfer vetted current tree without old Git history |
+| Initial release (complete) | v0.1.0 published; applicable release checks passed |
+| Public transition (public) | Repository public; confirm effective branch protection in settings |
 | Continued development | Scoped fixes, usability and distinct new skills |
 
 Future proposals: systems analysis and requirements/BRD, Security Assessment, and Semantic Versioning guidance. Evaluate against current responsibilities before adoption; none is claimed implemented or committed. See [Review](docs/REVIEW.md) and [Architecture](docs/ARCHITECTURE.md).

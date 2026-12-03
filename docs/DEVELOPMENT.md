@@ -4,7 +4,7 @@
 
 Keep skills under `skills/<stable-id>/`; current technical documentation under `docs/`; legal texts in `LICENSE` and `THIRD_PARTY_NOTICES.md`; tests and fixtures under `tests/`; packaging inputs under `packaging/`. Use clean Git checkouts, preserving file modes and raw bytes. The repository `.gitattributes` disables automatic line-ending normalization to preserve pinned Git blobs. On Windows also set `core.autocrlf=false` and validate Git index/tree identities. If transferring a snapshot from a ZIP, restore executable Git modes from the skill inventory and verify exact blobs before accepting it; do not copy the old `.git` directory. Required build tools are Git, Python, pinned [PyYAML](../packaging/requirements.txt) and Node.js for JavaScript checks. Optional Bash/local tools require actual capability and authorization.
 
-## Build a private candidate
+## Build a candidate
 
 ```bash
 python -m pip install -r packaging/requirements.txt
@@ -49,6 +49,6 @@ The [CI workflow](../.github/workflows/candidate-packaging.yml) uses pinned acti
 
 ## Repository workflow
 
-After the new private repository is established, create coherent feature/fix/refactor/docs branches from develop; review through PRs and require applicable checks. Protect main and develop where supported. Follow [Proportional governance](GOVERNANCE.md) for routine manual versus automated/high-risk integration. Source-only protection is not atomic target protection; never bypass actual rules.
+In the public repository, create coherent feature/fix/refactor/docs branches from develop; review through PRs and require applicable checks. Protect main and develop where supported. Follow [Proportional governance](GOVERNANCE.md) for routine manual versus automated/high-risk integration. Source-only protection is not atomic target protection; never bypass actual rules.
 
-Current source: 0.1.0 (unreleased). Historical reviewed candidate: 0.1.0-rc.6. Follow [Versioning policy](VERSIONING.md) for increment classification and prerelease stages; record breaking changes explicitly. See [Roadmap](../ROADMAP.md), [Contributing](../CONTRIBUTING.md) and [Review](REVIEW.md).
+Current source: 0.1.0 (released). Historical reviewed candidate: 0.1.0-rc.6. Follow [Versioning policy](VERSIONING.md) for increment classification and prerelease stages; record breaking changes explicitly. See [Roadmap](../ROADMAP.md), [Contributing](../CONTRIBUTING.md) and [Review](REVIEW.md).

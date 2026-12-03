@@ -1,6 +1,6 @@
 # DevOrch architecture
 
-Current source: 0.1.0 (unreleased), 26 skills; architecture unchanged from the reviewed 0.1.0-rc.6 baseline. This document describes the source architecture, not a new service or verified runtime enforcement.
+Current source: 0.1.0 (released), 26 skills; architecture unchanged from the reviewed 0.1.0-rc.6 baseline. This document describes the source architecture, not a new service or verified runtime enforcement.
 
 | Structure | Workflow | Operational boundaries |
 | --- | --- | --- |
