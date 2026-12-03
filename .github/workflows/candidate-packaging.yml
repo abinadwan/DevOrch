@@ -5,6 +5,7 @@ on:
     branches: [develop, main]
     paths:
       - 'plugin.json'
+      - '.agents/plugins/marketplace.json'
       - 'packaging/**'
       - 'skills/**'
       - 'assets/**'
