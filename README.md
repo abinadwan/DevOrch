@@ -25,10 +25,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/ChatGPT-target-10A37F?style=flat-square" alt="ChatGPT target platform" />
   <img src="https://img.shields.io/badge/Codex-target-412991?style=flat-square" alt="Codex target platform" />
+  <img src="https://img.shields.io/badge/Claude-install%20%26%20update%20tested-D97757?style=flat-square" alt="Claude installation and update tested by maintainer" />
   <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub" />
 </p>
 
-**AI-assisted software engineering orchestration for ChatGPT and Codex.**
+**AI-assisted software engineering orchestration for ChatGPT and Codex, with maintainer-tested skill import and update in Claude.**
 
 DevOrch is a portable collection of 26 modular engineering skills for requirements analysis, architecture, planning, implementation, testing, debugging, code review, verification and continuity. It helps developers coordinate software work without repeating approved decisions or valid checks.
 
@@ -92,7 +93,7 @@ For nontrivial work, each phase records its output and an adequate verified task
 flowchart LR
     accTitle: DevOrch in its host
     accDescr: The host interprets bundled guidance. Its own permissions govern tool access and project writes.
-    owner["Developer"] -->|Request and scope| host["ChatGPT or Codex"]:::guide
+    owner["Developer"] -->|Request and scope| host["ChatGPT, Codex or Claude"]:::guide
     host -->|Consult| pack["DevOrch (26 skills)"]:::guide
     pack -->|Plan and checks| host
     host -->|Check authority and capability| access{"Operation permitted?"}:::gate
@@ -178,10 +179,20 @@ A skill includes `SKILL.md`, interface metadata in `agents/`, icons in `assets/`
 
 ## Getting started
 
-1. Confirm the exact candidate and supported import or installation mechanism in your version of ChatGPT or Codex. Do not infer host support from a manifest.
+1. Confirm the exact candidate and supported import or installation mechanism in your version of ChatGPT, Codex or Claude. Do not infer host support from a manifest.
 2. Use a verified archive only when installation is explicitly authorized; no automatic installer is bundled.
 3. Select DevOrch or request a relevant skill through the actual host interface. Specify the task, constraints and available evidence.
 4. Review material choices, permitted scope and verification before approving side effects.
+
+### Host compatibility
+
+| Host | Scope |
+| --- | --- |
+| ChatGPT | Target host; use the installation mechanism and capabilities available in your environment. |
+| Codex | Target host; use the installation mechanism and capabilities available in your environment. |
+| Claude | Maintainer-reported successful skill-pack ZIP import and subsequent update (2026-12-03). |
+
+For Claude, use the Skills interface available in your account to upload the verified DevOrch ZIP and update the existing installation where supported. The maintainer reported successful installation and update of the package. This is a practical compatibility observation, not a comprehensive test of all 26 skills, a claim of platform certification, or a separately verified exact installed version/hash. Host-specific tools, permissions and skill activation remain subject to the host. See [v0.1.0 release](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0) for the released source and build information.
 
 Example prompts:
 
