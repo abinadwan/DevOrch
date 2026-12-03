@@ -184,6 +184,19 @@ A skill includes `SKILL.md`, interface metadata in `agents/`, icons in `assets/`
 3. Select DevOrch or request a relevant skill through the actual host interface. Specify the task, constraints and available evidence.
 4. Review material choices, permitted scope and verification before approving side effects.
 
+### Install or update from the DevOrch marketplace
+
+On supported Codex clients, register the official repository marketplace:
+
+```bash
+codex plugin marketplace add abinadwan/DevOrch --ref main
+codex plugin marketplace list
+```
+
+Open the Plugins Directory, select the DevOrch marketplace, and install the plugin. To refresh the marketplace catalog, use `codex plugin marketplace upgrade devorch`, then follow the host's update/install interface. For eligible ChatGPT workspaces, an administrator can use **Admin Console → Plugins → Add → Import marketplace** with source `https://github.com/abinadwan/DevOrch`, an empty Path, and branch `main`. Workspace sync and access policies are controlled by ChatGPT.
+
+The [marketplace catalog](.agents/plugins/marketplace.json) pins the approved release commit rather than the moving development tree. Future release updates must advance this pin deliberately after publication; refreshing the catalog alone does not guarantee an installed plugin has updated. Keep the plugin and marketplace identities stable. Archive-installed personal plugins require their own supported update route; this catalog does not automatically migrate an existing installation. See [OpenAI marketplace setup](https://developers.openai.com/plugins/build/plugins) and [workspace import instructions](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github).
+
 ### Host compatibility
 
 | Host | Scope |
