@@ -23,3 +23,10 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - Linux and Windows packaging CI passed on that commit ([run 46970270429](https://github.com/abinadwan/DevOrch/actions/runs/46970270429)).
 - Verified plugin ZIP SHA-256: `4cb7e80c904769230256f9ed3c282aedd3f46149d251d4c65461a0bfdf9c8835` (178 files; 26 skills). See the release page for actual downloadable assets.
 - This post-release documentation update does not change the published tag, archive, skill source or manifest version. Branch protection is an administrative follow-up; see the actual repository settings for effective protection.
+
+## Distribution and upgrade documentation checkpoint
+
+- DU-01: baseline reconciled on GitHub: develop `bad174da1c1fad778b138ae322432915f5bdb910`; main `0e5ec740f25a02a63ad875a3b6ba1e8c970e03b8`; both protected, public repository. Release asset and stable Marketplace pin remain v0.1.0.
+- DU-02: approved UP-D01–UP-D10 recorded in [Upgrading](UPGRADING.md), aligned with README, versioning policy and Unreleased changelog. Acceptance: only documentation changes, no version/skill/Marketplace pin modification, host evidence scoped and deferred checks explicit.
+- DU-03: integrate the documented candidate into develop, then main, only after mandatory CI and authorized PR gates. Verify resulting files, branch heads and CI; remove the merged temporary branch. Integration evidence resides in the repository PRs and CI runs.
+- Deferred to next release: actual Marketplace version-to-version upgrade and rollback tests. No new release is authorized by this checkpoint.
