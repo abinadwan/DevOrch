@@ -45,6 +45,12 @@ Example: 0.2.0-alpha.1 → 0.2.0-beta.1 → 0.2.0-rc.1 → 0.2.0-rc.2 → 0.2.0.
 
 See [Development](DEVELOPMENT.md), [Review](REVIEW.md), [distribution policy](../packaging/distribution-policy.json), [phase gates](../skills/development-orchestration/references/gates.json) and [integration contract](../skills/development-orchestration/references/integrations.md). Apply operation-specific gates under proportional governance; never bypass actual user or host rules.
 
+## Distribution and upgrade policy
+
+The owner-approved [UP-D01–UP-D10 policy](UPGRADING.md) governs host installation, native updates, manual ZIP fallback, data preservation, migration and conditional rollback. GitHub Releases is the official published source. Keep the canonical `devorch` identity and one complete package version; stable and experimental distribution remain separate. Breaking changes require explicit migration notes. No automatic update from within skills is authorized.
+
+After a future stable release is approved, published and read back, update the [Marketplace catalog](../.agents/plugins/marketplace.json) in a separate authorized, checked integration to pin the exact published release commit. Never advance the stable catalog to unreleased development or prerelease commits. Verify catalog identity and pin, then request host-native updates or use the verified ZIP where appropriate. Catalog refresh alone is not installed-version evidence. Version-to-version Marketplace upgrade and rollback tests are deferred until the next release. The current v0.1.0 tag and marketplace pin are unchanged by documentation-only integrations.
+
 ## Implementation status
 
 The implemented policy generalizes the existing candidate syntax guard and its regression tests, and records the approved decisions. No external dependencies or upstream source code are added. D02 is approved. The read-only checker verifies version synchronization and candidate archive/tag consistency, not release authorization. Applicable CI and risk-based review are required before integration; publication requires applicable package release checks.
