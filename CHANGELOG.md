@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document UP-D01–UP-D10, stable release-pinned Marketplace distribution, host-specific installation and upgrade procedures, manual ZIP fallback, migration and conditional rollback. Record maintainer-observed ChatGPT, Codex and Claude compatibility; defer Marketplace version-to-version upgrade and rollback testing to the next release. No new package, tag or release.
+
 - Align repository documentation with the published v0.1.0 release without changing its tag or packaged bytes.
 
 ## [0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0) — 2026-12-02 (UTC)

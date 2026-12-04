@@ -45,6 +45,7 @@ DevOrch is a portable collection of 26 modular engineering skills for requiremen
 - [Skill catalog](#skill-catalog)
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
+- [Upgrade and rollback](docs/UPGRADING.md)
 - [Build and verification](#build-and-verification)
 - [Safety and privacy](#safety-and-privacy)
 - [Documentation](#documentation)
@@ -199,13 +200,13 @@ The [marketplace catalog](.agents/plugins/marketplace.json) pins the approved re
 
 ### Host compatibility
 
-| Host | Scope |
-| --- | --- |
-| ChatGPT | Target host; use the installation mechanism and capabilities available in your environment. |
-| Codex | Target host; use the installation mechanism and capabilities available in your environment. |
-| Claude | Maintainer-reported successful skill-pack ZIP import and subsequent update (2026-12-03). |
+| Host | Installation evidence | Upgrade evidence |
+| --- | --- | --- |
+| ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. | Native update available; formal upgrade test deferred. |
+| Codex | Maintainer-accepted Marketplace installation of v0.1.0; version, DevOrch identity, 26 skills and repository link checked. | Catalog refresh/update documented; version-to-version test deferred to next release. |
+| Claude | Maintainer-reported successful ZIP import. | Maintainer-reported successful update to 0.1.0 (2026-12-03). |
 
-For Claude, use the Skills interface available in your account to upload the verified DevOrch ZIP and update the existing installation where supported. The maintainer reported successful installation and update of the package. This is a practical compatibility observation, not a comprehensive test of all 26 skills, a claim of platform certification, or a separately verified exact installed version/hash. Host-specific tools, permissions and skill activation remain subject to the host. See [v0.1.0 release](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0) for the released source and build information.
+For manual installation or upgrade, use the verified built ZIP from [GitHub Releases](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0), not the generated source archive. These are scoped compatibility observations, not independent installed-byte verification or certification of every skill or host. Actual host capabilities, permissions and activation remain host-dependent. See [Installation and upgrade policy](docs/UPGRADING.md) for the approved decisions, host procedures, migration, data preservation, rollback and deferred checks.
 
 Example prompts:
 
@@ -270,6 +271,7 @@ Read [Security](SECURITY.md), [Accessibility](ACCESSIBILITY.md) and [Review](doc
 | [Architecture](docs/ARCHITECTURE.md) | Logical structure, diagrams and trust boundaries |
 | [Development](docs/DEVELOPMENT.md) | Build, tests, conventions and skill extension |
 | [Versioning](docs/VERSIONING.md) | Version classification, candidate stages and release gates |
+| [Upgrading](docs/UPGRADING.md) | Distribution, installation, upgrades, migration and rollback |
 | [Consolidated review](docs/REVIEW.md) | Qualified dispositions, findings and remaining gates |
 | [Project state](docs/PROJECT_STATE.md) | Current development direction |
 | [Branding](docs/DEVORCH_BRANDING.md) | Current identity and asset responsibilities |
