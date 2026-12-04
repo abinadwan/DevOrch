@@ -278,6 +278,7 @@ Read [Security](SECURITY.md), [Accessibility](ACCESSIBILITY.md) and [Review](doc
 | [Source selection](docs/SKILL_SOURCE_SELECTION.md) | Retained source scope and provenance |
 | [Import provenance](docs/P2_VERIFICATION.md) | Original source verification |
 | [Roadmap](ROADMAP.md) | Forward priorities |
+| [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md) | Provisionally approved future skill expansion; implementation not started |
 | [Changelog](CHANGELOG.md) | Version history and unreleased changes |
 | [Agent working agreement](AGENTS.md) | Project-specific scope and verification |
 | [Task template](templates/TASK.md) | Task definition |
