@@ -33,7 +33,7 @@
 
 DevOrch is a portable collection of 26 modular engineering skills for requirements analysis, architecture, planning, implementation, testing, debugging, code review, verification and continuity. It helps developers coordinate software work without repeating approved decisions or valid checks.
 
-**Current source:** `0.2.0` (stable release candidate; published baseline [released v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0); public repository) | **License:** [MIT](LICENSE)
+**Current source:** `0.2.0` ([stable release v0.2.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.2.0); public repository) | **License:** [MIT](LICENSE)
 
 > The stable v0.1.0 was the initial public skill-pack release, not a certification of host platforms or production environments. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
 
@@ -203,10 +203,10 @@ The [marketplace catalog](.agents/plugins/marketplace.json) pins the approved re
 | Host | Installation evidence | Upgrade evidence |
 | --- | --- | --- |
 | ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. | Native update available; formal upgrade test deferred. |
-| Codex | Maintainer-accepted Marketplace installation of v0.1.0; version, DevOrch identity, 26 skills and repository link checked. | Catalog refresh/update documented; version-to-version test deferred to next release. |
+| Codex | Maintainer-accepted Marketplace installation of v0.1.0; version, DevOrch identity, 26 skills and repository link checked. | Catalog pins v0.2.0; native installed upgrade and rollback verification remains open. |
 | Claude | Maintainer-reported successful ZIP import. | Maintainer-reported successful update to 0.1.0 (2026-12-03). |
 
-For manual installation or upgrade, use the verified built ZIP from [GitHub Releases](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0), not the generated source archive. These are scoped compatibility observations, not independent installed-byte verification or certification of every skill or host. Actual host capabilities, permissions and activation remain host-dependent. See [Installation and upgrade policy](docs/UPGRADING.md) for the approved decisions, host procedures, migration, data preservation, rollback and deferred checks.
+For manual installation or upgrade, use the verified built ZIP from [DevOrch v0.2.0 ZIP](https://github.com/abinadwan/DevOrch/releases/download/v0.2.0/devorch-0.2.0.zip), not the generated source archive. These are scoped compatibility observations, not independent installed-byte verification or certification of every skill or host. Actual host capabilities, permissions and activation remain host-dependent. See [Installation and upgrade policy](docs/UPGRADING.md) for the approved decisions, host procedures, migration, data preservation, rollback and deferred checks.
 
 Example prompts:
 

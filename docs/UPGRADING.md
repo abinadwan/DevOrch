@@ -1,6 +1,6 @@
 # DevOrch installation and upgrade policy
 
-Owner-approved decisions UP-D01–UP-D10. Current stable release: [v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0). This guide documents distribution and upgrade procedures; it does not authorize a release or installation. See [Versioning](VERSIONING.md).
+Owner-approved decisions UP-D01–UP-D10. Current stable release: [v0.2.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.2.0). This guide documents distribution and upgrade procedures; it does not authorize a release or installation. See [Versioning](VERSIONING.md).
 
 ## Approved decisions
 
@@ -83,12 +83,12 @@ Download the built ZIP from the official release, verify its digest and follow t
 
 ## Post-update verification and recovery
 
-- Confirm provider/host, version, `devorch` identity where exposed, DevOrch display name, expected skill inventory (26 for v0.1.0), and official repository link where exposed.
+- Confirm provider/host, version, `devorch` identity where exposed, DevOrch display name, expected skill inventory (26 for v0.1.0 and v0.2.0), and official repository link where exposed.
 - Check that user-owned project data and records remain intact. Verify the changed behavior with a targeted, authorized smoke check; do not repeat unaffected historical skill reviews.
 - If the host does not expose required evidence, record the limitation instead of claiming a successful upgrade. If an update has an unknown outcome, inspect actual installed state before retrying.
 - Rollback: stop using the affected changed version; identify the previously verified release and restore it through the host's supported downgrade/import mechanism if available, with explicit authorization. Verify the restored identity, version and data. If downgrade or data restoration is unsupported, report the blocker; never promise or force rollback.
-- Actual Marketplace version-to-version upgrade and rollback testing are deferred to the next release. Neither is recorded as a v0.1.0 pass.
+- The published v0.1.0 and v0.2.0 ZIPs were downloaded from their public release URLs. Both matched their recorded SHA-256 digests, passed ZIP integrity checks and contained the devorch manifest with the expected version and 26 skills. The v0.1.0 ZIP remains available as a rollback input where the host can import it. Native Marketplace upgrade from v0.1.0 to v0.2.0, rollback and installed artifact verification are tracked separately and remain open.
 
 ## Maintainer release and Marketplace sequencing
 
-Follow [Versioning](VERSIONING.md): prepare, verify and obtain approval for the next release candidate, publish the immutable tag and verified ZIP, then deliberately update the [marketplace catalog](../.agents/plugins/marketplace.json) to the exact approved **published release commit** using an authorized PR and mandatory checks. Keep the marketplace/plugin IDs stable; never pin a moving branch or publish experimental builds to the stable catalog. Confirm the new pin, release identity and catalog availability before requesting host updates. Record release notes, compatibility changes, migration and rollback limitations in the changelog. The current stable pin stays at the v0.1.0 release commit until a subsequent stable release is authorized and published.
+Follow [Versioning](VERSIONING.md): prepare, verify and obtain approval for the next release candidate, publish the immutable tag and verified ZIP, then deliberately update the [marketplace catalog](../.agents/plugins/marketplace.json) to the exact approved **published release commit** using an authorized PR and mandatory checks. Keep the marketplace/plugin IDs stable; never pin a moving branch or publish experimental builds to the stable catalog. Confirm the new pin, release identity and catalog availability before requesting host updates. Record release notes, compatibility changes, migration and rollback limitations in the changelog. The stable catalog pins v0.2.0 at `dbf1002ebf008988226162c4ff5e842e97b77345`.

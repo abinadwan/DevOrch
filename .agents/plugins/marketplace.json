@@ -9,7 +9,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/abinadwan/DevOrch.git",
-        "sha": "b6051974bc55ac4387ef1a1b0df1ac05eb88bbf5"
+        "sha": "dbf1002ebf008988226162c4ff5e842e97b77345"
       },
       "policy": {
         "installation": "AVAILABLE",

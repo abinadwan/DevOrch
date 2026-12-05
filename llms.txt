@@ -1,6 +1,6 @@
 # DevOrch
 
-> AI-assisted software engineering guidance for ChatGPT and Codex. Current source 0.2.0 (stable release candidate; published baseline v0.1.0); reviewed baseline 0.1.0-rc.6.
+> AI-assisted software engineering guidance for ChatGPT and Codex. Current source 0.2.0 (published stable v0.2.0); reviewed baseline 0.1.0-rc.6.
 
 ## Core
 - [README](README.md): overview and 26-skill catalog.
