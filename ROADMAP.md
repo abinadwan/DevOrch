@@ -1,6 +1,6 @@
 # Roadmap
 
-Current source: 0.2.0 (stable release candidate; published baseline [v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0)); derived from the reviewed 0.1.0-rc.6 baseline. Future releases remain subject to applicable approval and verification.
+Current source: 0.2.0 (published stable [v0.2.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.2.0)); derived from the reviewed 0.1.0-rc.6 baseline. Future releases remain subject to applicable approval and verification.
 
 | Stage | Objective |
 | --- | --- |
@@ -12,7 +12,7 @@ Current source: 0.2.0 (stable release candidate; published baseline [v0.1.0](htt
 
 ## P10 — Skill Expansion & Consolidation
 
-Status: PROVISIONALLY APPROVED (2026-12-04); roadmap amendment approved 2026-12-05. P10-00 integrated; P10-01 alpha integrated, behavioral tests owner-accepted and closed (18/18 acceptance IDs, 2/2 controls PASS; evidence limitations retained), release and stage closure pending; P10-02 and later phases planned. See the full [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md). The owner will discuss and finalize each applicable decision at execution time. No skill changes or new releases are authorized by recording this roadmap.
+Status: PROVISIONALLY APPROVED (2026-12-04); roadmap amendment approved 2026-12-05. P10-00 integrated; P10-01 stable v0.2.0 published, behavioral tests owner-accepted and closed (18/18 acceptance IDs, 2/2 controls PASS; evidence limitations retained), native upgrade and rollback verification and stage closure pending; P10-02 and later phases planned. See the full [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md). The owner will discuss and finalize each applicable decision at execution time. No skill changes or new releases are authorized by recording this roadmap.
 
 | Phase | Skill | Action | Target Version | Skills |
 |---|---|---|---|---:|

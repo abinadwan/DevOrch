@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Current development version 0.2.0 is a stable release candidate; the published initial release remains v0.1.0, based on 0.1.0-rc.6. No production support guarantee or security certification. Reports against current source are welcome.
+Current development version 0.2.0 is the current stable release. The initial release v0.1.0 was based on 0.1.0-rc.6. No production support guarantee or security certification. Reports against current source are welcome.
 
 ## Private reporting
 

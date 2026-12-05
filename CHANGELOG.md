@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.2.0
+## [0.2.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.2.0) — 2026-12-05 (UTC)
 
 - Extend the existing `finishing-a-development-branch` skill as Integration & Release Management with compatibility-based version recommendations, release planning/execution, monorepo and hotfix guidance. Preserve the technical ID and existing branch integration guards.
 - P10-01: complete the owner-accepted behavioral evaluation (18 cases and 2 controls). Host upgrade, rollback and exact installed artifact verification remain pending.
