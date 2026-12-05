@@ -1,6 +1,6 @@
 # Roadmap
 
-Current source: 0.2.0-alpha.1 (unreleased candidate; stable baseline [v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0)); derived from the reviewed 0.1.0-rc.6 baseline. Future releases remain subject to applicable approval and verification.
+Current source: 0.2.0 (stable release candidate; published baseline [v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0)); derived from the reviewed 0.1.0-rc.6 baseline. Future releases remain subject to applicable approval and verification.
 
 | Stage | Objective |
 | --- | --- |
