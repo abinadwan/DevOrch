@@ -12,7 +12,7 @@ Current source: 0.2.0-alpha.1 (unreleased candidate; stable baseline [v0.1.0](ht
 
 ## P10 — Skill Expansion & Consolidation
 
-Status: PROVISIONALLY APPROVED (2026-12-04); roadmap amendment approved 2026-12-05. P10-00 integrated; P10-01 alpha integrated, native verification in progress; P10-02 and later phases planned. See the full [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md). The owner will discuss and finalize each applicable decision at execution time. No skill changes or new releases are authorized by recording this roadmap.
+Status: PROVISIONALLY APPROVED (2026-12-04); roadmap amendment approved 2026-12-05. P10-00 integrated; P10-01 alpha integrated, behavioral tests owner-accepted and closed (18/18 acceptance IDs, 2/2 controls PASS; evidence limitations retained), release and stage closure pending; P10-02 and later phases planned. See the full [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md). The owner will discuss and finalize each applicable decision at execution time. No skill changes or new releases are authorized by recording this roadmap.
 
 | Phase | Skill | Action | Target Version | Skills |
 |---|---|---|---|---:|

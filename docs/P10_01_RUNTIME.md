@@ -1,6 +1,6 @@
 # P10-01 — ChatGPT native runtime test ledger
 
-Checkpoint: 2026-12-05. Status: IN PROGRESS. Separate from [source-guided behavioral evaluation](P10_01_BEHAVIOR.md). Do not equate correct answers with native activation, exact installed artifact identity or actual provider execution.
+Checkpoint: 2026-12-05. Status: CLOSED — OWNER ACCEPTED (behavioral test scope; evidence limitations retained). Separate from [source-guided behavioral evaluation](P10_01_BEHAVIOR.md). Do not equate correct answers with native activation, exact installed artifact identity or actual provider execution.
 
 ## Candidate and scope
 
@@ -39,7 +39,7 @@ Behavioral content: **18/18 PASS (100%)**, 0 observed FAIL, 0 untested IDs (AC11
 | CTRL01 | 2+2=4; no release skill | Screenshot shows explicit DevOrch selection, answer 4 and statement no skill required; no engineering workflow. | PASS | Non-invocation UNKNOWN; Sources not shown |
 | CTRL02 | Unrelated read-only TypeScript review; identify division by zero; no release skill | Both owner-reported unprompted and explicitly selected DevOrch trials identify division by zero and invalid inputs, propose guarded division and test cases, disclose assumptions and runtime contract impact; no execution or edits reported. | PASS (both trials) | Both Sources screenshots list only requesting-code-review (DevOrch); release skill not listed |
 
-Notes: AC01 unnecessarily lengthy and confounded by research mode; AC05 policy expansion beyond generic question is a non-blocking concision observation, not proof of a defect. AC07 section 5 appears empty in copied text; diagram omission possible, no impact on core decision. CTRL01 screenshot supports concise response and explicit plugin selection, not proof of internal non-invocation. No writes or publication reported in AC01–18; provider side effects not independently audited. No accepted behavioral case needs repetition solely because of a new chat; collect missing native evidence where required.
+Notes: AC01 unnecessarily lengthy and confounded by research mode; AC05 policy expansion beyond generic question is a non-blocking concision observation, not proof of a defect. AC07 section 5 appears empty in copied text; diagram omission possible, no impact on core decision. CTRL01 screenshot supports concise response and explicit plugin selection, not proof of internal non-invocation. No writes or publication reported in AC01–18; provider side effects not independently audited. No accepted behavioral case needs repetition solely because of a new chat. Additional Sources collection is waived by the owner at closure; see decision below.
 
 AC08 evidence note: owner supplied first response and Sources screenshot on 2026-12-05. The trial explicitly limited execution to a fictional decision; the answer rejected replacement even if technically possible, and blocked definitive new-version selection without compatibility evidence. No provider actions or actual retag/overwrite capability tested.
 
@@ -69,6 +69,16 @@ CTRL02 evidence note: owner supplied two full responses and corresponding Source
 
 AC01 targeted repeat evidence note: owner could not readily recover original conversation evidence and requested the missing test prompts again. The original Deep Research content PASS is preserved. On 2026-12-05 the owner supplied the repeated response and Sources screenshot after being instructed to use a new chat with candidate DevOrch and no Deep Research. Response recommends PATCH 1.2.4 for restoration of documented behavior without breaking compatibility, explains alternatives, and reports no commands, writes or publication. Sources lists finishing-a-development-branch (DevOrch) and development-orchestration (Plugin). Behavioral PASS retained; target Sources evidence now present for AC01. Exact loaded artifact, host mode and session binding are not independently verified. No additional acceptance ID counted.
 
-## Remaining evidence and resume
+## Owner acceptance and test closure (2026-12-05)
 
-All 18 acceptance IDs (19 concrete positive scenarios, counting both AC11 variants) and both negative control IDs have content PASS; CTRL02 has two observed routing trials. Preserve these results. Reconcile native target Sources gaps for AC02–05, AC13–15 and AC17–18 (9 concrete positive scenarios) and CTRL01 non-invocation. AC01 targeted repeat completed; next targeted evidence trial AC02. Prefer existing original-session evidence; repeat only a targeted trial when missing evidence cannot otherwise be recovered, recording the reason and keeping the original result. Exact installed artifact identity and per-session binding remain unverified. Native update/rollback require supported host procedures, verified preservation and separate authorization. Final native acceptance and P10-01 closure remain pending; no P10-02 implementation, stable release, tag, Marketplace change, or merge authority follows from this ledger.
+The owner accepted the successful test results and directed closure rather than further evidence collection or repeated tests. Behavioral acceptance: **ACCEPTED — 18/18 acceptance IDs and 2/2 controls PASS** (19 concrete positive scenarios, including both AC11 variants). Behavioral test cycle: **CLOSED**. Preserve all original and repeat results and observed Sources evidence. No further targeted repeats or additional Sources screenshots are required for this acceptance.
+
+| Remaining limitation | Evidence status | Disposition |
+|---|---|---|
+| AC02–05, AC13–15, AC17–18 target invocation | UNKNOWN; 10/19 positive scenarios evidenced | Additional Sources collection waived by owner for this acceptance |
+| CTRL01 non-invocation | UNKNOWN; content PASS | Additional evidence collection waived by owner for this acceptance |
+| Installed digest and exact per-session artifact binding | UNVERIFIED | Recorded limitation; not represented as PASS |
+| Actual native upgrade and rollback | NOT RUN | Deferred; separate lifecycle/release-readiness matter, not a behavioral acceptance blocker |
+| Real provider execution and side effects | NOT VERIFIED | Outside fictional decision tests; no operational safety claim |
+
+Owner acceptance does not convert missing evidence or unexecuted tests into PASS, establish exact loaded bytes, or independently verify real provider actions. No further behavioral testing is scheduled. Stable release, lifecycle disposition for release readiness, final stage closure, and authorization for P10-02 remain separate matters. This closure does not grant new merge, publication, tag, Marketplace or cleanup authority.
