@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    "brainstorming",
+    "codebase-design",
+    "development-orchestration",
+    "dispatching-parallel-agents",
+    "domain-modeling",
+    "executing-plans",
+    "finishing-a-development-branch",
+    "handoff",
+    "improve-codebase-architecture",
+    "prototype",
+    "receiving-code-review",
+    "requesting-code-review",
+    "retro",
+    "skill-discovery",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "technology-intelligence",
+    "technology-selection",
+    "test-driven-development",
+    "to-tickets",
+    "triage",
+    "using-git-worktrees",
+    "verification-before-completion",
+    "wayfinder",
+    "writing-plans",
+    "writing-skills"
+  ]
+}

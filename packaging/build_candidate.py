@@ -64,6 +64,18 @@ def is_candidate_version(version):
     ) is not None
 
 
+def validate_skill_registry(names, data):
+    registry = json.loads(data)
+    require(registry["schemaVersion"] == 1, "skill registry version")
+    approved = registry["skills"]
+    require(isinstance(approved, list) and bool(approved)
+            and all(isinstance(x, str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", x)
+                    for x in approved), "invalid skill registry")
+    require(approved == sorted(set(approved)), "registry must be sorted and unique")
+    require(len(names) == len(set(names)) and sorted(names) == approved,
+            "approved skill registry mismatch")
+
+
 def validate_manifest(files):
     m = json.loads(files["plugin.json"])
     require(m["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "schema")
@@ -98,7 +110,7 @@ def validate_manifest(files):
                 if extension == "png":
                     validate_png(icon, (128, 128), 5 * 1024 * 1024)
             names.append(meta["name"])
-    require(len(names) == len(set(names)) == 26, "expected 26 unique skills")
+    validate_skill_registry(names, files["packaging/skill-registry.json"])
     require("development-orchestration" in names and "superddeveloper" not in names, "coordinator identity")
     return m, sorted(names)
 
@@ -172,7 +184,7 @@ def collect(candidate):
             require(mode == ("100755" if executable else "100644"), "candidate mode mismatch: " + name)
         files[name] = data
         modes[name] = int(mode, 8)
-    for name in POLICY["requiredNotices"] + ["plugin.json", "assets/avatar.png", "assets/banner.png", "docs/P2_VERIFICATION.md", "docs/SKILL_SOURCE_SELECTION.md", "packaging/distribution-policy.json", "packaging/p9-source-inventory.json", "templates/TASK.md", "templates/CHECKPOINT.md", "templates/CHECKPOINT.json"]:
+    for name in POLICY["requiredNotices"] + ["plugin.json", "assets/avatar.png", "assets/banner.png", "docs/P2_VERIFICATION.md", "docs/SKILL_SOURCE_SELECTION.md", "packaging/distribution-policy.json", "packaging/p9-source-inventory.json", "packaging/skill-registry.json", "templates/TASK.md", "templates/CHECKPOINT.md", "templates/CHECKPOINT.json"]:
         files[name] = read_source(name)
     for _, path, _ in PLUGIN_ICONS:
         files[path] = read_source(path)
