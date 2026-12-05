@@ -34,6 +34,14 @@ class IntegrationReleaseStructure(unittest.TestCase):
         self.assertEqual(expected["baseline"], BASE)
         for path, sha in expected["blobs"].items():
             contents = (ROOT / path).read_bytes()
+            if path == ".agents/plugins/marketplace.json":
+                previous_pin = b"b6051974bc55ac4387ef1a1b0df1ac05eb88bbf5"
+                published_pin = b"dbf1002ebf008988226162c4ff5e842e97b77345"
+                catalog = json.loads(contents)
+                self.assertEqual(catalog["plugins"][0]["source"]["sha"], published_pin.decode())
+                self.assertEqual(contents.count(published_pin), 1)
+                # The approved release pin may advance; preserve every other baseline byte.
+                contents = contents.replace(published_pin, previous_pin, 1)
             self.assertEqual(hashlib.sha1(b"blob " + str(len(contents)).encode() +
                                          b"\0" + contents).hexdigest(), sha, path)
 

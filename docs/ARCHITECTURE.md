@@ -1,6 +1,6 @@
 # DevOrch architecture
 
-Current source: 0.2.0 (stable release candidate), 26 skills; P10-01 extends the existing integration skill without changing its technical ID or underlying guards. This document describes the source architecture, not a new service or verified runtime enforcement.
+Current source: 0.2.0 (published stable v0.2.0), 26 skills; P10-01 extends the existing integration skill without changing its technical ID or underlying guards. This document describes the source architecture, not a new service or verified runtime enforcement.
 
 | Structure | Workflow | Operational boundaries |
 | --- | --- | --- |

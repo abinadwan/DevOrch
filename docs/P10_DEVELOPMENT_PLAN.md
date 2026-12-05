@@ -1323,7 +1323,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Phase | Version | Status |
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
-| P10-01 | 0.2.0 | MERGED alpha; behavioral tests ACCEPTED / CLOSED; release and stage closure pending |
+| P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; native lifecycle verification and stage closure pending |
 | P10-02 | 0.3.0 | PLANNED — host expansion |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
@@ -1439,7 +1439,9 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ## 33. Current Checkpoint
 
-Latest execution checkpoint (2026-12-05): P10-00 and P10-01 alpha integrated into develop at `98cf1c66d2ad5181b6affaec51c1206847e74430`; see [Project state](PROJECT_STATE.md) and [native runtime ledger](P10_01_RUNTIME.md). Native behavioral content 18/18 PASS and both controls content PASS (2/2); CTRL02 observed routing PASS in both trials. Target Sources evidence 10/19 concrete positive scenarios (AC01 targeted repeat added); activation and artifact-binding gaps remain. AC11 both variants PASS (counted once). Owner accepted behavioral results and closed the test cycle on 2026-12-05; additional Sources collection and repeated tests waived. Exact installed artifact identity remains unverified; actual native upgrade/rollback NOT RUN and deferred as separate lifecycle/release-readiness matters. No further behavioral tests scheduled; release and stage closure remain separate. Stable v0.1.0 unchanged; no new merge or release authorized. The owner approved the DSH roadmap amendment (P10-D13) on 2026-12-05; P10-02 is the next planned phase after P10-01 closure, not authorized for implementation. The original planning checkpoint below is historical and superseded by this execution checkpoint.
+Pre-release execution checkpoint (2026-12-05): P10-00 and P10-01 alpha integrated into develop at `98cf1c66d2ad5181b6affaec51c1206847e74430`; see [Project state](PROJECT_STATE.md) and [native runtime ledger](P10_01_RUNTIME.md). Native behavioral content 18/18 PASS and both controls content PASS (2/2); CTRL02 observed routing PASS in both trials. Target Sources evidence 10/19 concrete positive scenarios (AC01 targeted repeat added); activation and artifact-binding gaps remain. AC11 both variants PASS (counted once). Owner accepted behavioral results and closed the test cycle on 2026-12-05; additional Sources collection and repeated tests waived. Exact installed artifact identity remains unverified; actual native upgrade/rollback NOT RUN and deferred as separate lifecycle/release-readiness matters. No further behavioral tests scheduled; release and stage closure remain separate. Stable v0.1.0 unchanged; no new merge or release authorized. The owner approved the DSH roadmap amendment (P10-D13) on 2026-12-05; P10-02 is the next planned phase after P10-01 closure, not authorized for implementation. The original planning checkpoint below is historical.
+
+Post-publication checkpoint (2026-12-05): [DevOrch v0.2.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.2.0) is the latest stable release, tagged at `dbf1002ebf008988226162c4ff5e842e97b77345`. The downloaded plugin ZIP matched the approved digest and inventory. The stable Marketplace catalog pins this release commit. Native upgrade, rollback and exact installed artifact evidence remain open; P10-01 closure remains pending. P10-02 implementation has not started.
 
 - Program: P10.
 - Plan Status: PROVISIONALLY APPROVED (2026-12-04).
