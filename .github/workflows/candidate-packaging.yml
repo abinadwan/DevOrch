@@ -69,6 +69,7 @@ jobs:
         run: |
           python3 -B tests/technology-integration.test.py
           python3 -B tests/p9-packaging.test.py
+          python3 -B tests/p10-readiness.test.py
       - name: Build twice and verify deterministic archive
         shell: bash
         run: |
@@ -91,7 +92,7 @@ jobs:
               evidence = json.loads((directory / "candidate-evidence.json").read_text())
               if not (evidence["candidate"] == head and evidence["archive"] == name
                       and evidence["sha256"] == hashlib.sha256(data).hexdigest()
-                      and evidence["bytes"] == len(data) and len(evidence["skills"]) == 26
+                      and evidence["bytes"] == len(data) and evidence["skills"] == json.loads(Path("packaging/skill-registry.json").read_text())["skills"]
                       and evidence["status"] == "archive-verified-only"
                       and evidence["runtimeVerified"] is False
                       and evidence["distributionAuthorized"] is False):
@@ -137,6 +138,8 @@ jobs:
           python -B tests/technology-integration.test.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tests/p9-packaging.test.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/p10-readiness.test.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B packaging/build_candidate.py --output "$env:RUNNER_TEMP/candidate-windows"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }

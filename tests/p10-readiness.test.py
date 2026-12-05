@@ -2,6 +2,7 @@
 import sys
 import unittest
 import json
+import subprocess
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "packaging"))
@@ -24,6 +25,26 @@ class RegistryTests(unittest.TestCase):
             with self.subTest(actual=actual, approved=approved):
                 with self.assertRaises(ValueError):
                     self.check(actual, approved)
+
+
+class InventoryTests(unittest.TestCase):
+    def test_current_tree_is_deterministic_and_matches_pinned_inventory(self):
+        root = Path(__file__).resolve().parents[1]
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+        command = [sys.executable, "-B", "packaging/generate_inventory.py", "--commit", head]
+        first = subprocess.check_output(command, cwd=root)
+        second = subprocess.check_output(command, cwd=root)
+        self.assertEqual(first, second)
+        proposed = json.loads(first)
+        pinned = json.loads((root / "packaging/p9-source-inventory.json").read_bytes())
+        self.assertEqual(proposed["sourceCommit"], head)
+        self.assertEqual(proposed["files"], sorted(pinned["files"], key=lambda entry: entry["path"]))
+
+    def test_rejects_non_commit_ref(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run([sys.executable, "-B", "packaging/generate_inventory.py",
+                                 "--commit", "HEAD"], cwd=root, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
 
 
 if __name__ == "__main__":
