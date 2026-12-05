@@ -63,6 +63,8 @@
 
 ### Baseline & Development Readiness
 
+Execution checkpoint: [P10 readiness review](P10_READINESS.md). Implementation and final checkpoint CI passed; owner accepted scope, design and implementation. Explicit exception: P10-01 is stacked on the accepted P10-00 head, with both integrations deferred. RD-D04: no independent release.
+
 النوع: مرحلة تهيئة، وليست مهارة جديدة.
 
 الهدف: تجهيز المستودع لاستقبال مراحل التطوير المتتابعة.
@@ -185,12 +187,14 @@
 | Property | Value |
 |---|---|
 | Action | Extend Existing Skill |
-| Current Skill | Branch Integration & Cleanup |
+| Current Skill | Branch Integration & Cleanup (baseline); Integration & Release Management (candidate) |
 | Technical ID | finishing-a-development-branch |
 | Branch | feature/p10-01-integration-release |
 | Target Version | 0.2.0 |
 | Dependencies | P10-00 |
 | Skill Count | 26 |
+
+Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DESIGN.md). IR-D01–IR-D08 and IR-AC01–IR-AC18 approved; implementation and candidate preparation authorized. Source implementation, independent review and sampled source-guided behavioral evaluation complete (18/18 acceptance cases and two controls PASS; see [behavioral evidence](P10_01_BEHAVIOR.md)). Linux/Windows CI passed on the implementation candidate; new documentation-head CI tracked in Draft PR #15. Owner candidate acceptance, explicit integration, native host testing and publication remain separate gates.
 
 ### الهدف
 

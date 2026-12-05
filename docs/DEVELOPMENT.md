@@ -51,4 +51,4 @@ The [CI workflow](../.github/workflows/candidate-packaging.yml) uses pinned acti
 
 In the public repository, create coherent feature/fix/refactor/docs branches from develop; review through PRs and require applicable checks. Protect main and develop where supported. Follow [Proportional governance](GOVERNANCE.md) for routine manual versus automated/high-risk integration. Source-only protection is not atomic target protection; never bypass actual rules.
 
-Current source: 0.1.0 (released). Historical reviewed candidate: 0.1.0-rc.6. Follow [Versioning policy](VERSIONING.md) for increment classification and prerelease stages; record breaking changes explicitly. See [Roadmap](../ROADMAP.md), [Contributing](../CONTRIBUTING.md) and [Review](REVIEW.md).
+Current source: 0.2.0-alpha.1 (unreleased candidate; stable release v0.1.0). Historical reviewed candidate: 0.1.0-rc.6. Follow [Versioning policy](VERSIONING.md) for increment classification and prerelease stages; record breaking changes explicitly. See [Roadmap](../ROADMAP.md), [Contributing](../CONTRIBUTING.md) and [Review](REVIEW.md).

@@ -13,7 +13,7 @@ function checkIdentity({manifest,paths,entrypoints,inventory,metadata,workflow,b
  ['B01 manifest',manifest.name==='devorch'&&typeof manifest.version==='string'&&/^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?(?![\s\S])/.test(manifest.version)&&manifest.repository==='https://github.com/abinadwan/DevOrch'],
  ['B02 display',manifest.extensions['com.openai'].interface.displayName==='DevOrch'&&metadata.includes('display_name: "Development Orchestration"')],
  ['B03 identity paths',entrypoints.length===26&&new Set(entrypoints).size===26&&entrypoints.includes(p+'SKILL.md')&&!paths.some(x=>x.startsWith('skills/superddeveloper/'))],
- ['B04 inventory',inventory.files.length===159&&new Set(inventory.files.map(e=>e.path)).size===159&&inventory.files.every(e=>paths.includes(e.path))&&paths.filter(x=>x.startsWith('skills/')).length===159],
+ ['B04 inventory',new Set(inventory.files.map(e=>e.path)).size===inventory.files.length&&JSON.stringify(inventory.files.map(e=>e.path).sort())===JSON.stringify(paths.filter(x=>x.startsWith('skills/')).sort())],
  ['B05 seven exact paths',JSON.stringify(scope)===JSON.stringify(expected)],
  ['B06 builder',builder.includes('m["name"] == "devorch"')],
  ['B07 CI',workflow.includes('tests/p9-r224.test.mjs')&&workflow.includes('tests/p9-r224-followup.test.mjs')&&workflow.includes('tests/p9-r222.test.mjs')&&workflow.includes('tests/p9-final-brand.test.mjs')&&workflow.includes('tests/**')&&workflow.includes('assets/**')&&workflow.includes('devorch-private-candidate')&&!workflow.includes('superddeveloper-0.1.0-rc.4.zip')],
