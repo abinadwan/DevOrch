@@ -14,7 +14,7 @@ const reference = existsSync(refPath) ? readFileSync(refPath, 'utf8') : '';
 const both = source + '\n' + reference;
 const checks = [
   ['S01','technical identity',source,/^name: finishing-a-development-branch$/m],
-  ['S02','approved heading',source,/^# Branch Integration & Cleanup$/m],
+  ['S02','approved heading',source,/^# Integration & Release Management$/m],
   ['S03','activation boundary',source,/Do not activate for read-only review/i],
   ['S04','independent readiness',source,/Verification Before Completion.*Code Review/s],
   ['S05','no repeated approval',source,/do not ask again/i],

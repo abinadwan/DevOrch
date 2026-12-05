@@ -1,6 +1,6 @@
 # Project state
 
-Current source version: DevOrch 0.1.0 (released, public repository), 26 skills. Reviewed baseline: 0.1.0-rc.6, source `e9595e595d74ee082eb7c2e6f97a322d7a61f472`.
+Current source version: DevOrch 0.2.0-alpha.1 (unreleased candidate; stable release v0.1.0), 26 skills. Reviewed baseline: 0.1.0-rc.6, source `e9595e595d74ee082eb7c2e6f97a322d7a61f472`.
 
 The owner chose forward development from the current integrated source. The original private audit repository preserves detailed prior records. The new repository was established privately from the vetted current tree with a fresh history. The first release was published and this repository is now public; historical audit materials remain private.
 
@@ -8,7 +8,7 @@ Current documentation and community files are consolidated. Third-party MIT noti
 
 Version preparation: manifest, version guard, identity test and current documentation synchronized. Isolated Python 3.13.5 predicate test: previous RC-only predicate rejects 0.1.0; revised predicate passed 15/15 independent cases including supported RCs and invalid values. This was not execution of the full repository packaging suite.
 
-Historical preparation: the private snapshot transfer and documentation corrections are complete at baseline `fb44c0e6f53abf11087379b9c33ced5408d842a8`. The D01–D06 version policy was integrated into develop in PR #1 at `fb23646dc68ec3c4767120d99d225805f509d1cc`. The integrated tree matched the tested feature candidate; GitHub Actions run 46949904869 passed the Linux and Windows packaging jobs. The owner approved integration based on the scoped source review and CI, without an external reviewer for that operation. The current manifest remains 0.1.0. This paragraph describes the pre-release baseline; see the release record below for the current status.
+Historical preparation: the private snapshot transfer and documentation corrections are complete at baseline `fb44c0e6f53abf11087379b9c33ced5408d842a8`. The D01–D06 version policy was integrated into develop in PR #1 at `fb23646dc68ec3c4767120d99d225805f509d1cc`. The integrated tree matched the tested feature candidate; GitHub Actions run 46949904869 passed the Linux and Windows packaging jobs. The owner approved integration based on the scoped source review and CI, without an external reviewer for that operation. The manifest at that checkpoint remained 0.1.0. This paragraph describes the pre-release baseline; see the release record below for the current status.
 
 See [REVIEW.md](REVIEW.md) for the single review ledger, [Roadmap](../ROADMAP.md) and [Architecture](ARCHITECTURE.md). No integration, installation or release authorization follows from this document.
 
@@ -22,7 +22,7 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - Immutable tag target: `b6051974bc55ac4387ef1a1b0df1ac05eb88bbf5`.
 - Linux and Windows packaging CI passed on that commit ([run 46970270429](https://github.com/abinadwan/DevOrch/actions/runs/46970270429)).
 - Verified plugin ZIP SHA-256: `4cb7e80c904769230256f9ed3c282aedd3f46149d251d4c65461a0bfdf9c8835` (178 files; 26 skills). See the release page for actual downloadable assets.
-- This post-release documentation update does not change the published tag, archive, skill source or manifest version. Branch protection is an administrative follow-up; see the actual repository settings for effective protection.
+- That post-release documentation update did not change the published tag, archive, skill source or manifest version. Branch protection is an administrative follow-up; see the actual repository settings for effective protection.
 
 ## Distribution and upgrade documentation checkpoint
 
@@ -36,9 +36,23 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - P10-DOC-01 — Record the owner-provisionally-approved [P10 development plan](P10_DEVELOPMENT_PLAN.md) in full (32 sections); maintain provisional targets and phase-specific decision confirmation for P10-D01–P10-D12.
 - P10-DOC-02 — Align [Roadmap](../ROADMAP.md), README documentation links and this checkpoint. Scope: documentation only; branch `docs/p10-development-roadmap` from develop `4525f09498f8fdf00781861c683000dab69228cc`.
 - P10-DOC-03 — Verify the four documentation files against the supplied plan and pinned baseline; review the PR into develop. Merge/release gates remain separate and require explicit authorization. The repository PR and commit are the verification record.
-- Current released baseline: v0.1.0, 26 skills; no changes to skill source, manifest, Marketplace pin, published tag or artifact are authorized.
-- Next executable phase: P10-00 — Development Readiness (PENDING; execution not started or authorized). P10-01–P10-09 and P10-FINAL remain planned. Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
+- Planning-only scope at that checkpoint: v0.1.0, 26 skills; no skill source, manifest, Marketplace pin, tag or artifact changes were then authorized.
+- At the planning checkpoint, the next executable phase was P10-00 — Development Readiness (subsequently implemented and accepted; see below). P10-01–P10-09 and P10-FINAL remain planned. Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
 
 ## P10-00 readiness execution checkpoint (2026-12-05)
 
-RD-D01–RD-D04 approved by owner. Implementation and CI verified at `88cc18e87e8791390fc6ba389d2836bda7b0c281` (run 47518216767). See [readiness review](P10_READINESS.md) for routing coverage, overlap boundaries, protection and remaining gates. P10-00 is awaiting owner acceptance and authorized integration; P10-01 remains blocked. No standalone release or version change.
+RD-D01–RD-D04 approved by owner. Implementation and CI verified at `88cc18e87e8791390fc6ba389d2836bda7b0c281` (run 47518216767). See [readiness review](P10_READINESS.md) for routing coverage, overlap boundaries, protection and remaining gates. P10-00 scope, design and implementation accepted by owner; final checkpoint commit `a1ac09f09e2eee7886d7a5027100b40a03d051c3` passed both CI jobs (run 47518400347). Owner explicitly approved stacking P10-01 on that commit and deferring integration. PR #14 remains unmerged; no standalone release.
+
+## P10-01 integration and release management checkpoint (2026-12-05)
+
+Branch: `feature/p10-01-integration-release`, stacked on accepted P10-00 `a1ac09f09e2eee7886d7a5027100b40a03d051c3`. Design and IR-D01–IR-D08 / IR-AC01–IR-AC18 accepted by owner; candidate preparation authorized. Stable release and Marketplace pin remain v0.1.0. No merge, tag, publication, installation or cleanup authorized.
+
+- IR-T01–06: approved branch, analysis, root-license research, scope boundaries, decisions and detailed design; see [design](P10_01_DESIGN.md).
+- IR-T07: extend only `finishing-a-development-branch` with five selective references, preserve original branch integration reference and shared guards.
+- IR-T08: update only affected routing and presentation metadata; 26 stable skill IDs.
+- IR-T09: synchronize named prerelease `0.2.0-alpha.1`; deterministic approved-registry inventory proposal reviewed (159 -> 164 skill paths, four modified and five new, no removals). No new runtime dependencies or copied upstream material.
+- IR-T10 local evidence: local implementation/preparation snapshot `85af61aed7c4e2e13a865df42b348e6f033068d5` (local Git identity; remote skill commit `2b056f0f3a259ae37a0ac8f2f84e9a5e7c1804a3` has identical skill tree); Linux Python 3.12.16, PyYAML 6.0.3 (CI uses pinned 6.0.2), Node v24.22.3. New structural test: expected baseline 2/4 failures, candidate 4/4 pass. `packaging/check_version.py` passed; `tests/version-policy.test.py` 4/4; `tests/p9-presentation.test.py` 2/2; `tests/p9-final-brand.test.mjs` 8/8; `node --test tests/p9-r219.test.mjs` 36/36 (30 structural, six synthetic Git facts); `tests/p10-readiness.test.py` 4/4; `tests/p9-packaging.test.py` 6 passed, one Windows-only skip; `tests/technology-integration.test.py` 2/2. Baseline and candidate test evidence are not actual skill behavior. Affected integration contract rechecks: p6-integration 34/34, p9-r224 44/44, p9-r224-followup 33/33, plus repeated readiness and new structure checks 4/4 each after inventory metadata repin.
+- Local deterministic archive: two builds byte-identical, `devorch-0.2.0-alpha.1.zip`, 4,292,961 bytes, 184 files, 26 skills, SHA-256 `d2eaba186a145200a6c9ed2a6f8fe25cc1b57212e961353568c63c54a72c94e4`; version/candidate/proposed tag/archive/evidence check passed. The initial archive used the local implementation commit in inventory metadata. Direct Git push lacked credentials; the GitHub connector produced an identical skill tree with a remote commit identity. After repinning only the inventory sourceCommit to that verified remote identity, two local builds again matched byte for byte, 4,292,959 bytes, SHA-256 `1ff6dd26ef06ea30131d527c98e44c4fc464bb1c9c1abd7913992991aae31cfe`. Archive/version/proposed tag consistency passed on local snapshot `f862549dd1da032c8e71a99b89a4774a5803d6f4`. Final remote head will be checked separately; this evidence checkpoint changes no packaged inputs. Source-only draft PR to develop and Linux/Windows CI explicitly authorized; integration and publishing not authorized.
+- Independent expected prompts/outcomes IR-AC01–IR-AC18 recorded before skill edits in `tests/fixtures/p10-integration-release-scenarios.json`; actual isolated behavioral evaluation and native host evidence remain pending, not passed.
+- IR-T11: owner authorized an independent read-only reviewer. Scoped review of skill tree `6be81cb47872c81fc1b2f5608047bf30b587f10b` and preparation through local snapshot `f862549dd1da032c8e71a99b89a4774a5803d6f4`: no Critical/High or material implementation defects identified; all 18 cases map to textual safeguards, preserved prior integration guards and tests. Reviewer explicitly confirmed actual behavioral acceptance is not established. Candidate-specific owner acceptance pending.
+- IR-T12: integration, publication and actual host upgrade/rollback tests pending. No P10-02 until applicable closure gates are reconciled.

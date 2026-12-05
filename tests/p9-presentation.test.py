@@ -14,7 +14,7 @@ APPROVED_NAMES = {
     "dispatching-parallel-agents": "Parallel Task Coordination",
     "domain-modeling": "Domain Modeling",
     "executing-plans": "Implementation Execution",
-    "finishing-a-development-branch": "Branch Integration & Cleanup",
+    "finishing-a-development-branch": "Integration & Release Management",
     "handoff": "Context Handoff & Continuity",
     "improve-codebase-architecture": "Architecture Review",
     "prototype": "Interactive Prototyping",

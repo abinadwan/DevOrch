@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "scope": "P9 active candidate inventory; preceding base plus explicitly pinned revised blobs, including restored Triage references, Verification Before Completion evidence reference, Git Workspace Isolation preflight reference, Branch Integration & Cleanup integration reference, Handoff protocol reference and Retro protocol reference and consolidated Writing Skills with renderer retirement (26 skills / 159 files). Integrity only, not runtime certification. DevOrch branding adds skill interface icons and presentation metadata. R223 consolidates seven host compatibility references into one. FBR rc.5 identity migration; 26 skills / 159 files retained. RC-D01–RC-D13: repin only affected proportional-governance skill blobs.",
-  "sourceCommit": "2828b0ba3f1d4b3f670c088de0444b2a8f282d6d",
+  "scope": "P10-01 candidate inventory; deterministic proposal from the pinned skill implementation reviewed against the prior P9 inventory (four modified blobs, five new references, no removals). Integrity only, not runtime certification or acceptance.",
+  "sourceCommit": "2b056f0f3a259ae37a0ac8f2f84e9a5e7c1804a3",
   "files": [
     {
       "path": "skills/brainstorming/SKILL.md",
@@ -105,7 +105,7 @@
     },
     {
       "path": "skills/development-orchestration/references/catalog.json",
-      "sha": "60c1b7fbdb2453e43ffddcaf31a3ce37a53dcb6f",
+      "sha": "66018ad671eff5caf09219e16e4aecb5d43b5eb0",
       "mode": "100644"
     },
     {
@@ -140,7 +140,7 @@
     },
     {
       "path": "skills/development-orchestration/references/routing.md",
-      "sha": "054bb6cdb080c1a56519c70c0cec5cf99ee65536",
+      "sha": "db5bd7a1b3a04651b8590f107786dc3eab63bf44",
       "mode": "100644"
     },
     {
@@ -230,12 +230,12 @@
     },
     {
       "path": "skills/finishing-a-development-branch/SKILL.md",
-      "sha": "9bb139e7ec317a57b9de5ac62e8caabaa2ccf1de",
+      "sha": "7ea48b3a18cba56367c51252ec2fdaa3ae1abaa4",
       "mode": "100644"
     },
     {
       "path": "skills/finishing-a-development-branch/agents/openai.yaml",
-      "sha": "ffa6ff7036424a6960e971a6177c08f85db556a2",
+      "sha": "522de5136f45106a0d2f71ba362045e2e796fce8",
       "mode": "100644"
     },
     {
@@ -251,6 +251,31 @@
     {
       "path": "skills/finishing-a-development-branch/references/branch-integration.md",
       "sha": "c117cd48c5ad56e6a656015497aa43361673226c",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/references/hotfix-management.md",
+      "sha": "79626bf036c929d9dce8879b74a52acfb040706f",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/references/monorepo-versioning.md",
+      "sha": "ef5172e1aa222ddff50b93ea8c7b4f5d10901b0b",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/references/release-execution.md",
+      "sha": "1d9054217d54922db0791cfd70e1cfa450fd5c23",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/references/release-planning.md",
+      "sha": "932eecdb4204b968f661d6ed5c180791d6d14c10",
+      "mode": "100644"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/references/semantic-versioning.md",
+      "sha": "42b68afb2d6b3a781148100c767e29d212906adf",
       "mode": "100644"
     },
     {

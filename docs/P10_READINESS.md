@@ -1,6 +1,6 @@
 # P10-00 readiness review
 
-Status: implementation and CI verified; owner acceptance and integration pending.
+Status: implementation and CI verified; owner accepted scope, design and implementation. Integration deferred by explicit stacked-branch approval.
 Baseline develop: `865d45193378d88dcd572772ef7e8f5ebb9a0ab1`.
 Tested implementation: `88cc18e87e8791390fc6ba389d2836bda7b0c281`.
 PR #14; CI run 47518216767: package and windows-packaging successful.
@@ -31,4 +31,4 @@ Ruleset 28664161 active for main/develop, strict required package and windows-pa
 Prospective boundaries require phase-specific confirmation; no future skill is accepted by this matrix.
 
 ## Remaining gates
-Owner review of implementation and plan, explicit merge authorization, and post-integration verification. No release, tag, Marketplace pin or version change. Documentation-only checkpoint changes require applicable CI on the new head. Independent external review not performed; owner acceptance remains separate from implementation. Deferred host upgrade/rollback tests remain deferred.
+Final P10-00 checkpoint a1ac09f09e2eee7886d7a5027100b40a03d051c3 passed both CI jobs (run 47518400347). Owner accepted scope, design and implementation and approved stacking P10-01 before integration. Explicit merge authorization and post-integration verification remain required. No standalone release, tag or Marketplace pin change. Independent external review not performed. Deferred host upgrade/rollback tests remain deferred.

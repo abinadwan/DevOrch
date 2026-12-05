@@ -70,6 +70,8 @@ jobs:
           python3 -B tests/technology-integration.test.py
           python3 -B tests/p9-packaging.test.py
           python3 -B tests/p10-readiness.test.py
+          python3 -B tests/p10-integration-release.test.py
+          node --test tests/p9-r219.test.mjs
       - name: Build twice and verify deterministic archive
         shell: bash
         run: |
@@ -140,6 +142,8 @@ jobs:
           python -B tests/p9-packaging.test.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tests/p10-readiness.test.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/p10-integration-release.test.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B packaging/build_candidate.py --output "$env:RUNNER_TEMP/candidate-windows"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
