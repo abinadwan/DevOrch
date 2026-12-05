@@ -30,3 +30,11 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - DU-02: approved UP-D01–UP-D10 recorded in [Upgrading](UPGRADING.md), aligned with README, versioning policy and Unreleased changelog. Acceptance: only documentation changes, no version/skill/Marketplace pin modification, host evidence scoped and deferred checks explicit.
 - DU-03: integrate the documented candidate into develop, then main, only after mandatory CI and authorized PR gates. Verify resulting files, branch heads and CI; remove the merged temporary branch. Integration evidence resides in the repository PRs and CI runs.
 - Deferred to next release: actual Marketplace version-to-version upgrade and rollback tests. No new release is authorized by this checkpoint.
+
+## P10 planning checkpoint (2026-12-04)
+
+- P10-DOC-01 — Record the owner-provisionally-approved [P10 development plan](P10_DEVELOPMENT_PLAN.md) in full (32 sections); maintain provisional targets and phase-specific decision confirmation for P10-D01–P10-D12.
+- P10-DOC-02 — Align [Roadmap](../ROADMAP.md), README documentation links and this checkpoint. Scope: documentation only; branch `docs/p10-development-roadmap` from develop `4525f09498f8fdf00781861c683000dab69228cc`.
+- P10-DOC-03 — Verify the four documentation files against the supplied plan and pinned baseline; review the PR into develop. Merge/release gates remain separate and require explicit authorization. The repository PR and commit are the verification record.
+- Current released baseline: v0.1.0, 26 skills; no changes to skill source, manifest, Marketplace pin, published tag or artifact are authorized.
+- Next executable phase: P10-00 — Development Readiness (PENDING; execution not started or authorized). P10-01–P10-09 and P10-FINAL remain planned. Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
