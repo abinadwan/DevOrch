@@ -85,8 +85,8 @@
   },
   {
     "name": "finishing-a-development-branch",
-    "phase": "approve",
-    "trigger": "Integration options after verified result; no unauthorized merge.",
+    "phase": "analyze/design/approve",
+    "trigger": "Version assessment, release planning, authorized branch integration, release execution or hotfix management; no unauthorized writes.",
     "path": "skills/finishing-a-development-branch/SKILL.md"
   },
   {

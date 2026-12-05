@@ -1,5 +1,5 @@
 interface:
-  display_name: "Branch Integration & Cleanup"
-  short_description: "Choose and carry out authorized integration and narrowly scoped cleanup after verified development work, preserving work and reconciling actual outcomes."
+  display_name: "Integration & Release Management"
+  short_description: "Assess versions and plan releases from compatibility evidence; carry out separately authorized integration, release, hotfix and cleanup operations."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.png"
