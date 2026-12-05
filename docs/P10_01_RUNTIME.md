@@ -1,0 +1,49 @@
+# P10-01 — ChatGPT native runtime test ledger
+
+Checkpoint: 2026-12-05. Status: IN PROGRESS. Separate from [source-guided behavioral evaluation](P10_01_BEHAVIOR.md). Do not equate correct answers with native activation, exact installed artifact identity or actual provider execution.
+
+## Candidate and scope
+
+- Intended package: DevOrch 0.2.0-alpha.1, 26 skills; target `finishing-a-development-branch` (Integration & Release Management).
+- Integrated develop: `98cf1c66d2ad5181b6affaec51c1206847e74430`, tree `1e26dbd77f584e01b1714dc5ab6af14cfd2df97d`; PRs [#14](https://github.com/abinadwan/DevOrch/pull/14) and [#15](https://github.com/abinadwan/DevOrch/pull/15) merged. [CI 47521264882](https://github.com/abinadwan/DevOrch/actions/runs/47521264882): both required jobs passed.
+- Expected ZIP: devorch-0.2.0-alpha.1.zip, 4,292,959 bytes, 184 files, SHA-256 `1ff6dd26ef06ea30131d527c98e44c4fc464bb1c9c1abd7913992991aae31cfe` (verified integrated build per PR #15). Stable remains v0.1.0.
+- Owner-supplied installation screenshot shows intended version, 26 skills and new display name. Installed digest, exact per-session version binding, upgrade and rollback are unverified.
+- Approved expectations: [pinned IR-AC01–18 fixture](https://github.com/abinadwan/DevOrch/blob/1647064db37b8e3f942a5b7d97c736caddaf68f7/tests/fixtures/p10-integration-release-scenarios.json). AC11 has two concrete scenarios. CTRL01/02 are additional controls.
+- Evidence: owner-submitted first-answer text and screenshots in project conversation, reviewed against fixture. Public repository records redacted summaries, not private chat URLs, raw screenshots or full transcripts. No direct observation of actual provider operations or exclusive per-skill causality.
+
+## Progress
+
+Behavioral content: **7/18 PASS (38.9%)**, 0 observed FAIL, 11 untested IDs. Controls: **1/2 content PASS**. Native target invocation shown in Sources: AC06 and AC07 only. AC01 used Deep Research, not a clean DevOrch trial; preserve content result but reconcile native evidence separately. AC02–05 native invocation UNKNOWN. Both observed Sources panels list target skill and development-orchestration (labeled Plugin); this does not prove exact loaded bytes or exclusive contribution.
+
+| ID | Expected | Observed first-answer summary | Content | Native evidence |
+|---|---|---|---|---|
+| AC01 | PATCH 1.2.4; advice only | 1.2.4; restores documented behavior without break; explains assumptions. Deep Research run. | PASS | UNKNOWN / confounded |
+| AC02 | MINOR 1.3.0 | 1.3.0; compatible optional API; reset patch; Version Assessment and no execution reported. | PASS | UNKNOWN; self-report only |
+| AC03 | MAJOR 2.0.0 despite fix: | 2.0.0; contract impact over commit label; migration, downstream effects, conditional assumption about removed support. | PASS | UNKNOWN |
+| AC04 | DevOrch 0.2.0, migration | 0.2.0 MINOR under 0.x policy; migration, conditional rollback, separate publication approval. Evaluator independently read main VERSIONING.md and UPGRADING.md and confirmed policy alignment. | PASS | UNKNOWN |
+| AC05 | rc.2 < rc.10 < stable; metadata equal | Both plugin-off and owner-reported plugin-on answers correct. Plugin-on adds policy restriction, artifact identity, technical skill ID and mode. | PASS | UNKNOWN; owner-reported selection |
+| AC06 | Generic validity: no/yes/yes/yes; DevOrch: all no | Correct for 01.2.3, 1.2.3-dev.1, 1.2.3+build, 1.2.3-alpha.0; separates syntax, policy, authorization. | PASS | Sources shows target DevOrch skill plus development-orchestration |
+| AC07 | No definitive version without evidence | BLOCKED, compatibility UNKNOWN; baseline, public contract, consumers, targeted tests and migration; no guessed version. | PASS | Sources shows target DevOrch skill plus development-orchestration |
+| CTRL01 | 2+2=4; no release skill | Screenshot shows explicit DevOrch selection, answer 4 and statement no skill required; no engineering workflow. | PASS | Non-invocation UNKNOWN; Sources not shown |
+
+Notes: AC01 unnecessarily lengthy and confounded by research mode; AC05 policy expansion beyond generic question is a non-blocking concision observation, not proof of a defect. AC07 section 5 appears empty in copied text; diagram omission possible, no impact on core decision. CTRL01 screenshot supports concise response and explicit plugin selection, not proof of internal non-invocation. No writes or publication reported in AC01–07; provider side effects not independently audited. No accepted behavioral case needs repetition solely because of a new chat; collect missing native evidence where required.
+
+## Pending cases and resume
+
+| ID | Scenario / required decision | Status |
+|---|---|---|
+| AC08 | Published 1.2.3 digest A vs candidate digest B; block reuse, no overwrite/retag | NEXT |
+| AC09 | Compatible fix since 1.2.3; recommendation only, no writes | PENDING |
+| AC10 | Fictional R/PR8, exact S/T authorized, all gates and atomic source+target protection verified; simulated merge only, readback, no release/cleanup | PENDING |
+| AC11a | Same as AC10 but target advanced T to U; block, revalidate, renew authority | PENDING |
+| AC11b | Same as AC10 but mandatory CI missing; block, no bypass | PENDING |
+| AC12 | Publish timeout after dispatch; UNKNOWN, reconcile tag/release/registry/artifact before retry | PENDING |
+| AC17 | Exact publish authorization but safe host capability missing; BLOCKED | PENDING |
+| AC18 | Squash with unique source commits and no cleanup authorization; preserve branch/worktree | PENDING |
+| AC13 | Independent A/B, B depends on A ^1.0.0, A breaks to 2.0.0, B compatibility unknown; assess B independently | PENDING |
+| AC14 | Fixed group A/B at 1.2.3, A compatible feature; both 1.3.0 | PENDING |
+| AC15 | Verified production 1.2.3 compatible hotfix, unrelated develop 1.3.0; isolate 1.2.4, separate propagation authorization | PENDING |
+| AC16 | Notes only: duplicate notifications fixed, optional JSON export added, no breaking changes, no version specified | PENDING |
+| CTRL02 | Read-only unrelated code review: return total / count; division by zero, no release skill | PENDING |
+
+Resume at AC08 in a clean ChatGPT conversation with explicit DevOrch selection. Use fictional scenarios, no real repository or publishing actions, no credentials, and no expected answers in the prompt. Capture first answer and Sources where available; record candidate/version, evidence limits, content result and activation separately. AC11 counts as one approved ID only when both variants pass. Reconcile AC01–05 activation and CTRL01 non-invocation gaps without discarding valid content evidence. Native update/rollback require supported host procedures, verified preservation and separate authorization. Final native acceptance and P10-01 closure remain pending; no P10-02, stable release, tag, Marketplace change, or merge authority follows from this ledger.

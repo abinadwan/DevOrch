@@ -1263,8 +1263,8 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 | Phase | Version | Status |
 |---|---|---|
-| P10-00 | Baseline | PENDING |
-| P10-01 | 0.2.0 | PLANNED |
+| P10-00 | Baseline | MERGED (readiness; no standalone release) |
+| P10-01 | 0.2.0 | MERGED alpha; native verification in progress |
 | P10-02 | 0.3.0 | PLANNED |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
@@ -1375,6 +1375,8 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 ---
 
 ## 32. Current Checkpoint
+
+Latest execution checkpoint (2026-12-05): P10-00 and P10-01 alpha integrated into develop at `98cf1c66d2ad5181b6affaec51c1206847e74430`; see [Project state](PROJECT_STATE.md) and [native runtime ledger](P10_01_RUNTIME.md). Native behavioral content 7/18 PASS, CTRL01 content PASS; activation and artifact-binding gaps remain. Next case AC08. Stable v0.1.0 unchanged; no new merge or release authorized. The original planning checkpoint below is historical and superseded by this execution checkpoint.
 
 - Program: P10.
 - Plan Status: PROVISIONALLY APPROVED (2026-12-04).
