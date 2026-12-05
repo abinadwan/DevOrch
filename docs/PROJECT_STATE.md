@@ -37,7 +37,7 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - P10-DOC-02 — Align [Roadmap](../ROADMAP.md), README documentation links and this checkpoint. Scope: documentation only; branch `docs/p10-development-roadmap` from develop `4525f09498f8fdf00781861c683000dab69228cc`.
 - P10-DOC-03 — Verify the four documentation files against the supplied plan and pinned baseline; review the PR into develop. Merge/release gates remain separate and require explicit authorization. The repository PR and commit are the verification record.
 - Planning-only scope at that checkpoint: v0.1.0, 26 skills; no skill source, manifest, Marketplace pin, tag or artifact changes were then authorized.
-- At the planning checkpoint, the next executable phase was P10-00 — Development Readiness (subsequently implemented and accepted; see below). P10-01–P10-09 and P10-FINAL remain planned. Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
+- At the planning checkpoint, the next executable phase was P10-00 — Development Readiness (subsequently implemented and accepted; see below). P10-01–P10-09 and P10-FINAL were planned under the original roadmap (historical numbering; see amendment below). Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
 
 ## P10-00 readiness execution checkpoint (2026-12-05)
 
@@ -70,3 +70,12 @@ Branch: `feature/p10-01-integration-release`, stacked on accepted P10-00 `a1ac09
 This supersedes earlier pending-integration statements above. Owner accepted the alpha candidate and authorized cumulative integration of P10-00 and P10-01 into develop. PRs #14 and #15 merged at `98cf1c66d2ad5181b6affaec51c1206847e74430`; [post-merge CI 47521264882](https://github.com/abinadwan/DevOrch/actions/runs/47521264882) passed package and windows-packaging. The integrated ZIP reproduced the approved SHA-256. Stable v0.1.0 remains unchanged. P10-00 integrated; P10-01 integrated alpha, not released or closed.
 
 See [native runtime ledger](P10_01_RUNTIME.md): 17/18 behavioral cases PASS, CTRL01 content PASS (1/2 controls), native target invocation evidenced for AC06/07/08/09/10/11a/11b/12; AC11 both variants PASS; AC01 confounded by Deep Research, AC02–05, AC13–15, AC17 and AC18 invocation UNKNOWN, CTRL01 non-invocation UNKNOWN. Installed artifact digest and exact session binding unverified. Resume at AC16, preserve previous evidence and reconcile gaps. Upgrade/rollback, final runtime acceptance and stable release remain pending. No new merge, publication, Marketplace change or P10-02 authorization.
+
+
+## P10 roadmap amendment — DSH integration (2026-12-05)
+
+The owner approved the roadmap amendment on 2026-12-05: insert P10-02 (DSH integration) after P10-01; former P10-02–P10-09 become P10-03–P10-10, with target releases shifted by one minor version. Existing skill technical IDs and historical evidence IDs remain unchanged. This is a planning decision only; execution, candidate acceptance, integration and publication require separate authorization.
+
+- P10-02: DSH Integration & Distribution, planned `feature/p10-02-dsh-integration`, proposed `0.3.0-alpha.1`, target `0.3.0`, 26 skills, high priority. DSH-01–DSH-12 and acceptance gates are recorded in [P10 development plan](P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution).
+- Planned end state: 32 skills (six new, three extended), nine skill development stages plus one host expansion stage; target `0.11.0`. DSH is a planned target, not an installed or verified host. The existing OpenAI distribution and stable v0.1.0 remain unchanged.
+- Documentation-only amendment authorized on `docs/p10-01-runtime-evidence`; preserve the native ledger and all previous evidence. Current executable checkpoint remains P10-01 AC16, then CTRL02 and outstanding native acceptance/closure gates; no P10-02 implementation, new merge, release, tag, Marketplace change or cleanup authorized by this amendment.

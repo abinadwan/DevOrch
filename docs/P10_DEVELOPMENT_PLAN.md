@@ -10,12 +10,13 @@
 | Baseline Version | 0.1.0 |
 | Versioning Standard | Semantic Versioning 2.0.0 |
 | License | MIT |
-| Target Platforms | ChatGPT & Codex |
+| Target Platforms | ChatGPT & Codex; DSH planned (P10-02), not yet verified |
 | Baseline Skills | 26 |
 | Proposed New Skills | 6 |
 | Proposed Extended Skills | 3 |
+| Host Expansion Stages | 1 (DSH; no added skill) |
 | Target Skills | 32 |
-| Plan Status | PROVISIONALLY APPROVED — 2026-12-04; phase decisions remain subject to confirmation |
+| Plan Status | PROVISIONALLY APPROVED — 2026-12-04; roadmap amendment approved 2026-12-05; phase decisions remain subject to confirmation |
 
 ---
 
@@ -30,18 +31,18 @@
 - دراسة أفضل المهارات والمصادر مفتوحة المصدر.
 - بناء مزيج هندسي متكامل من القدرات المناسبة للمشروع.
 - المحافظة على استقلالية المراجعة والتحقق.
-- دعم ChatGPT وCodex وفق الإمكانات الفعلية لكل منصة.
+- دعم ChatGPT وCodex وتوسيع التوافق إلى DSH وفق الإمكانات الفعلية المثبتة لكل منصة.
 - المحافظة على سياسة Zero Footprint.
 - توثيق حقوق الملكية والتراخيص والمصادر.
 - تطبيق سياسة الإصدارات المعتمدة.
-- تطوير مهارة واحدة فقط في كل مرحلة.
+- تطوير مهارة واحدة فقط في كل مرحلة مهارية؛ P10-02 مرحلة تكامل مضيف مستقلة ذات نطاق محدد.
 - عدم الانتقال إلى المرحلة التالية قبل إغلاق المرحلة الحالية.
 
 ## 3. المبادئ الحاكمة
 
 | ID | Principle | Requirement |
 |---|---|---|
-| P10-P01 | Single Skill Scope | مهارة رئيسية واحدة لكل مرحلة |
+| P10-P01 | Single Skill Scope | مهارة رئيسية واحدة لكل مرحلة مهارية؛ استثناء P10-02 للتكامل الضروري مع DSH دون مهارات جديدة |
 | P10-P02 | Single Development Branch | فرع تطوير مستقل لكل مرحلة |
 | P10-P03 | Semantic Versioning | إصدار مستقل لكل مرحلة وفق السياسة |
 | P10-P04 | No Duplication | منع ازدواجية المسؤوليات |
@@ -52,7 +53,7 @@
 | P10-P09 | Host Compatibility | التحقق من توافق المنصات |
 | P10-P10 | Explicit Authorization | عدم الدمج أو النشر دون تصريح |
 | P10-P11 | Decision Continuity | المحافظة على القرارات المعتمدة |
-| P10-P12 | Stable Technical IDs | المحافظة على المعرّفات الحالية |
+| P10-P12 | Stable Technical IDs | المحافظة على معرّفات المهارات والأدلة الحالية؛ ترحيل معرّفات المراحل المخططة فقط وفق القرار المعتمد |
 | P10-P13 | Evidence Integrity | ربط الأدلة بالمرشح الفعلي |
 | P10-P14 | No Automatic Dependencies | عدم فرض تثبيت أدوات أو خدمات خارجية |
 | P10-P15 | Privacy & Security | حماية البيانات وعدم إضافة Telemetry غير مصرح بها |
@@ -163,22 +164,25 @@ Execution checkpoint: [P10 readiness review](P10_READINESS.md). Implementation a
 
 ## 6. خارطة مراحل التطوير
 
+The owner approved the roadmap amendment on 2026-12-05: insert P10-02 (DSH integration) after P10-01; former P10-02–P10-09 become P10-03–P10-10, with target releases shifted by one minor version. Existing skill technical IDs and historical evidence IDs remain unchanged. This is a planning decision only; execution, candidate acceptance, integration and publication require separate authorization.
+
 الأرقام التالية مستهدفة مبدئيًا، بافتراض اعتماد 0.1.0 خط أساس منشورًا، وعدم وجود إصدار وسيط يغير التسلسل.
 
 | Phase | Skill | Action | Target Version | Skills |
 |---|---|---|---|---:|
 | P10-00 | Development Readiness | Preparation | Baseline | 26 |
 | P10-01 | Integration & Release Management | Extend | 0.2.0 | 26 |
-| P10-02 | Business & Requirements Analysis | Create & Consolidate | 0.3.0 | 27 |
-| P10-03 | Systems Analysis | Create | 0.4.0 | 28 |
-| P10-04 | Design Exploration | Extend | 0.5.0 | 28 |
-| P10-05 | Design System | Create | 0.6.0 | 29 |
-| P10-06 | Interactive Prototyping | Extend | 0.7.0 | 29 |
-| P10-07 | Visual Design Review | Create | 0.8.0 | 30 |
-| P10-08 | Technical Diagram Design | Create | 0.9.0 | 31 |
-| P10-09 | Security Assessment | Create | 0.10.0 | 32 |
+| P10-02 | DSH Integration & Distribution | Host Expansion | 0.3.0 | 26 |
+| P10-03 | Business & Requirements Analysis | Create & Consolidate | 0.4.0 | 27 |
+| P10-04 | Systems Analysis | Create | 0.5.0 | 28 |
+| P10-05 | Design Exploration | Extend | 0.6.0 | 28 |
+| P10-06 | Design System | Create | 0.7.0 | 29 |
+| P10-07 | Interactive Prototyping | Extend | 0.8.0 | 29 |
+| P10-08 | Visual Design Review | Create | 0.9.0 | 30 |
+| P10-09 | Technical Diagram Design | Create | 0.10.0 | 31 |
+| P10-10 | Security Assessment | Create | 0.11.0 | 32 |
 
-لا يعني الوصول إلى 0.10.0 ضرورة الانتقال إلى 1.0.0؛ إعلان استقرار الواجهة العامة قرار مستقل.
+لا يعني الوصول إلى 0.11.0 ضرورة الانتقال إلى 1.0.0؛ إعلان استقرار الواجهة العامة قرار مستقل.
 
 ---
 
@@ -250,15 +254,69 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 8. P10-02 — Business & Requirements Analysis
+## 8. P10-02 — DSH Integration & Distribution
+
+| Property | Value |
+|---|---|
+| Action | Host Expansion (cross-cutting integration; no new skill) |
+| Primary Skill | development-orchestration |
+| Related Skill | skill-discovery |
+| Branch | feature/p10-02-dsh-integration |
+| Initial Candidate | 0.3.0-alpha.1 (proposed) |
+| Target Version | 0.3.0 |
+| Dependencies | P10-01 (closure or separately approved exception) |
+| Skill Count | 26 |
+| Priority | High |
+| Status | PLANNED |
+
+### الهدف
+
+توسيع الوصول إلى DevOrch ومشاركة مجتمع DSH، مع توفير مسار تثبيت وتحديث واضح للمستخدمين الجدد. تبقى شجرة المهارات ومراجعها وأصولها مصدرًا موحدًا؛ لا تُنشأ مهارة جديدة ولا تُعاد كتابة المهارات الـ26 لمجرد اختلاف المضيف. دعم DSH هدف مخطط وليس توافقًا مثبتًا. تقرير التوافق الأولي على DSH 0.2.2-rc.5 وDevOrch v0.1.0 فرضية دراسة تُعاد على خط الأساس المقبول عند بدء المرحلة.
+
+### نطاق العمل
+
+| ID | Task | Required output / acceptance |
+|---|---|---|
+| DSH-01 | Research & licensing | تثبيت إصدار DSH ومصدره وCommit SHA، مراجعة توافق صيغة SKILL.md، مواصفات الحزمة والتراخيص على مستوى المواد؛ عدم نسخ أو تشغيل مواد غير معتمدة. |
+| DSH-02 | Host capability matrix | مصفوفة ChatGPT/Codex/DSH للتحميل والتنفيذ والتفويض والعزل والاستعادة وضمانات Git؛ التحقق من قدرات الجلسة الفعلية بدل افتراضها من أسماء الأدوات. |
+| DSH-03 | Skill compatibility audit | فحص المهارات الـ26 ومراجعها ومساراتها والاعتماديات والتعليمات الخاصة بالمضيف؛ KEEP/ADAPT/BLOCKED لكل مهارة مع تحديد الاختبارات المتأثرة. |
+| DSH-04 | Skill discovery | تحديث host-compatibility.md واختبار skill-filesystem وcustomSkillDirs أو .dsh/skills/ بموافقة صريحة؛ اكتشاف مستوى واحد وشجرة كاملة، وتحميل development-orchestration وskill-discovery من المسار الصحيح وحل المراجع بينهما، مع كشف تعارض الأسماء والنسخ. |
+| DSH-05 | Orchestration adaptation | تكييف development-orchestration/SKILL.md وreferences/integrations.md لتوجيه التنفيذ بحسب القدرات المتاحة: skill، subagent، pwsh على Windows، create_worktree عند الحاجة؛ Codex اختياري عند توفره وليس شرطًا للاختبارات المحلية. تحقق من أسماء الأدوات وعقودها قبل الاعتماد. |
+| DSH-06 | Execution, delegation & isolation | تشغيل اختبار محلي حقيقي، تفويض مراجعة مستقلة وفحص العزل في مشروع اصطناعي مصرح به؛ لا ادعاء بعزل أو استقلالية غير مثبتة. |
+| DSH-07 | Recovery & operation safeguards | اختبار الاستعادة بعد الانقطاع، حفظ ملكية المهمة، التحقق من الآثار قبل إعادة المحاولة، وضمانات المصدر/الهدف والعمليات الذرية عند توفرها؛ منع العمليات غير الآمنة عند غياب الضمانات. |
+| DSH-08 | Independent distribution package | بناء حزمة DSH مستقلة من شجرة المهارات المشتركة، مع package.json وdsh.bundle.patch وcordis.patch.yml إذا أكد البحث مواصفاتها؛ تضمين المراجع والأصول اللازمة والإشعارات القانونية والمخزون والبصمات. لا تحويل plugin.json إلى Manifest خاص بـ DSH، ولا تغيير صيغة توزيعة OpenAI لأجل التحميل. |
+| DSH-09 | Native lifecycle tests | اختبار التثبيت النظيف والتحميل والتفعيل والتحديث والرجوع والإزالة، حفظ إعدادات وبيانات المستخدم، والتحقق من الهوية الفعلية للحزمة وإزالة آثارها المملوكة فقط. |
+| DSH-10 | Regression & platform verification | فحوصات بنيوية وتوجيه وتكامل وسلوك مستهدفة عبر ChatGPT وCodex وDSH، وفحوصات التغليف الإلزامية Windows/Linux؛ المحافظة على مسارات الاستيراد الحالية الموثقة (بما فيها Claude ضمن حدود التحقق السابق). |
+| DSH-11 | Documentation & discoverability | دليل تثبيت واستخدام وتحديث وإزالة، مصفوفة القدرات والقيود والإصدارات المختبرة، تحديث README وقنوات اكتشاف DSH المتاحة وشارة توافق بعد إثبات الدعم؛ لا نشر أو ادعاء اعتماد قبل الموافقة. |
+| DSH-12 | Independent acceptance & closure | مراجعة مستقلة للأدلة والتراخيص والحزم والضمانات؛ اعتماد المرشح ثم الدمج والنشر والتحقق والإغلاق عبر البوابات المعتمدة، بتصاريح منفصلة. |
+
+### حدود المسؤولية والضوابط
+
+- هذه مرحلة تكامل مضيف، واستثناء محدد من نطاق مهارة واحدة (P10-P01)؛ يسمح فقط بالتغييرات المشتركة الضرورية لتوافق DSH، لا بإضافة قدرات هندسية جديدة أو تغيير المعرّفات التقنية.
+- لا تُفرض ملفات .dsh أو تعديلات إعدادات المستخدم أو تثبيت أدوات أو خدمات دون تصريح؛ يفضّل المسار المحلي الخارجي المصرح به عند توفره. Zero Footprint وسياسات الخصوصية والصلاحيات والمراجعة المستقلة تسري على كل المضيفين.
+- حالة skill-filesystem غير النشطة على مستوى Host لا تثبت عدم اكتشاف المهارات داخل الجلسة؛ ظهور أسماء المهارات أو إجابة صحيحة لا يثبت تحميل النسخة الصحيحة أو تنفيذ الأدوات فعليًا.
+- حزمة توزيع DSH ضمن نطاق المرحلة الأساسي؛ لا يلزم خادم أو واجهة مستقلة ما لم يتبين خلاف ذلك ويعتمد تغيير النطاق. لا نشر تلقائي أو تغيير Marketplace دون موافقة.
+- توثيق الحقوق والإسناد ونصوص التراخيص والتعديلات لكل مادة خارجية مع تثبيت المرجع؛ استبعاد أي مادة غير متوافقة أو غير واضحة الترخيص.
+
+### بوابة القبول
+
+- التحقق من اكتشاف المعرفات الـ26 بالضبط وحل مراجعها من الحزمة الصحيحة؛ مصفوفة توافق تغطي كل مهارة مع سلوك مستهدف للمهارات المتأثرة ومسار متكامل فعلي.
+- تسجيل دليل منفصل للتحميل والتفعيل وهوية الحزمة (الإصدار، SHA، بصمة الملف) والسلوك والتنفيذ الفعلي وآثار العمليات والقيود. لا تحويل UNKNOWN أو BLOCKED إلى PASS لمجرد صحة النص أو ظهور الاسم.
+- نجاح حالات التنفيذ والتفويض والعزل والاستعادة والتثبيت والترقية والرجوع والإزالة اللازمة؛ اختبار الحالات السلبية (مزوّد غير متاح، تعارض اسم/نسخة، غياب صلاحية أو ضمان آمن، فشل جزئي) مع منع الكتابة غير المصرح بها.
+- سلامة الحزمتين، اتساق المصدر والتراخيص والبصمات، عدم تراجع التوافق الموثق للمضيفين الحاليين، ونجاح الفحوصات الإلزامية. لا تتكرر أدلة مقبولة إلا عند تغير المرشح أو تبعية مؤثرة.
+- إغلاق المتطلبات الإلزامية ومراجعة مستقلة واعتماد المالك، ثم دمج ونشر والتحقق منهما بتصاريح منفصلة قبل الانتقال إلى P10-03 أو اعتماد استثناء صريح محدد.
+
+---
+
+## 9. P10-03 — Business & Requirements Analysis
 
 | Property | Value |
 |---|---|
 | Action | Create & Consolidate |
 | Technical ID | business-requirements-analysis |
-| Branch | feature/p10-02-business-requirements |
-| Target Version | 0.3.0 |
-| Dependencies | P10-01 |
+| Branch | feature/p10-03-business-requirements |
+| Target Version | 0.4.0 |
+| Dependencies | P10-02 |
 | Skill Count | 27 |
 
 ### الهدف
@@ -326,15 +384,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 9. P10-03 — Systems Analysis
+## 10. P10-04 — Systems Analysis
 
 | Property | Value |
 |---|---|
 | Action | Create |
 | Technical ID | systems-analysis |
-| Branch | feature/p10-03-systems-analysis |
-| Target Version | 0.4.0 |
-| Dependencies | P10-02 |
+| Branch | feature/p10-04-systems-analysis |
+| Target Version | 0.5.0 |
+| Dependencies | P10-03 |
 | Skill Count | 28 |
 
 ### الهدف
@@ -396,15 +454,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 10. P10-04 — Design Exploration
+## 11. P10-05 — Design Exploration
 
 | Property | Value |
 |---|---|
 | Action | Extend Existing Skill |
 | Technical ID | brainstorming |
-| Branch | feature/p10-04-design-exploration |
-| Target Version | 0.5.0 |
-| Dependencies | P10-02, P10-03 |
+| Branch | feature/p10-05-design-exploration |
+| Target Version | 0.6.0 |
+| Dependencies | P10-03, P10-04 |
 | Skill Count | 28 |
 
 ### الهدف
@@ -466,15 +524,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 11. P10-05 — Design System
+## 12. P10-06 — Design System
 
 | Property | Value |
 |---|---|
 | Action | Create |
 | Technical ID | design-system |
-| Branch | feature/p10-05-design-system |
-| Target Version | 0.6.0 |
-| Dependencies | P10-04 |
+| Branch | feature/p10-06-design-system |
+| Target Version | 0.7.0 |
+| Dependencies | P10-05 |
 | Skill Count | 29 |
 
 ### الهدف
@@ -534,15 +592,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 12. P10-06 — Interactive Prototyping
+## 13. P10-07 — Interactive Prototyping
 
 | Property | Value |
 |---|---|
 | Action | Extend Existing Skill |
 | Technical ID | prototype |
-| Branch | feature/p10-06-interactive-prototyping |
-| Target Version | 0.7.0 |
-| Dependencies | P10-04, P10-05 |
+| Branch | feature/p10-07-interactive-prototyping |
+| Target Version | 0.8.0 |
+| Dependencies | P10-05, P10-06 |
 | Skill Count | 29 |
 
 ### الهدف
@@ -596,15 +654,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 13. P10-07 — Visual Design Review
+## 14. P10-08 — Visual Design Review
 
 | Property | Value |
 |---|---|
 | Action | Create |
 | Technical ID | visual-design-review |
-| Branch | feature/p10-07-visual-design-review |
-| Target Version | 0.8.0 |
-| Dependencies | P10-04, P10-05, P10-06 |
+| Branch | feature/p10-08-visual-design-review |
+| Target Version | 0.9.0 |
+| Dependencies | P10-05, P10-06, P10-07 |
 | Skill Count | 30 |
 
 ### الهدف
@@ -666,15 +724,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 14. P10-08 — Technical Diagram Design
+## 15. P10-09 — Technical Diagram Design
 
 | Property | Value |
 |---|---|
 | Action | Create |
 | Technical ID | technical-diagram-design |
-| Branch | feature/p10-08-technical-diagrams |
-| Target Version | 0.9.0 |
-| Dependencies | P10-03, P10-05 |
+| Branch | feature/p10-09-technical-diagrams |
+| Target Version | 0.10.0 |
+| Dependencies | P10-04, P10-06 |
 | Skill Count | 31 |
 
 ### الهدف
@@ -749,15 +807,15 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 15. P10-09 — Security Assessment
+## 16. P10-10 — Security Assessment
 
 | Property | Value |
 |---|---|
 | Action | Create |
 | Technical ID | security-assessment |
-| Branch | feature/p10-09-security-assessment |
-| Target Version | 0.10.0 |
-| Dependencies | P10-01, P10-03 |
+| Branch | feature/p10-10-security-assessment |
+| Target Version | 0.11.0 |
+| Dependencies | P10-01, P10-04 |
 | Skill Count | 32 |
 
 ### الهدف
@@ -858,9 +916,9 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 16. دورة تطوير كل مهارة
+## 17. دورة تطوير كل مهارة
 
-تطبق الدورة التالية على جميع مراحل تطوير المهارات.
+تطبق الدورة التالية على جميع مراحل تطوير المهارات وعلى P10-02 بحسب نطاق تكامل المضيف؛ توثق أي بوابة غير منطبقة مع السبب ولا تسقط البوابات الإلزامية.
 
 | Gate | Phase | Required Output |
 |---|---|---|
@@ -888,7 +946,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 17. منهجية دراسة المصادر الخارجية
+## 18. منهجية دراسة المصادر الخارجية
 
 لا يتم نسخ مهارة خارجية كاملة واعتمادها مباشرة.
 
@@ -904,7 +962,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 - تحليل المدخلات والمخرجات.
 - تحليل تعارض التعليمات.
 - تحليل صلاحيات التنفيذ.
-- التحقق من توافق ChatGPT وCodex.
+- التحقق من توافق ChatGPT وCodex وDSH حسب القدرات المثبتة ونطاق المرحلة.
 - التحقق من الترخيص لكل مادة مستخدمة.
 - تحديد القدرات المناسبة للمزيج.
 - تحديد القدرات المستبعدة وأسباب الاستبعاد.
@@ -922,7 +980,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 18. إدارة التراخيص والملكية الفكرية
+## 19. إدارة التراخيص والملكية الفكرية
 
 يجب المحافظة على ترخيص المشروع MIT، مع احترام التراخيص الخاصة بأي مواد خارجية يتم تضمينها.
 
@@ -975,7 +1033,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 19. منع ازدواجية المهارات
+## 20. منع ازدواجية المهارات
 
 تتم مراجعة جميع المهارات الحالية والمتأثرة قبل اعتماد تصميم المهارة الجديدة.
 
@@ -1010,7 +1068,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 20. مصفوفة المسؤوليات المستهدفة
+## 21. مصفوفة المسؤوليات المستهدفة
 
 | Skill | Primary Responsibility |
 |---|---|
@@ -1041,7 +1099,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 21. البنية القياسية للمهارات
+## 22. البنية القياسية للمهارات
 
 تلتزم كل مهارة بالبنية الفعلية المعتمدة في DevOrch.
 
@@ -1072,7 +1130,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 22. تحديث التكامل والتوثيق
+## 23. تحديث التكامل والتوثيق
 
 تتضمن كل مرحلة تحديث الملفات المتأثرة فقط.
 
@@ -1098,7 +1156,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 23. استراتيجية الاختبارات
+## 24. استراتيجية الاختبارات
 
 ### 23.1 Structural Tests
 
@@ -1141,6 +1199,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 - ChatGPT.
 - Codex.
+- DSH (P10-02 and subsequent applicable regression tests; verify host version and native capabilities).
 - Windows.
 - Linux.
 
@@ -1165,7 +1224,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 24. المراجعة المستقلة
+## 25. المراجعة المستقلة
 
 لا تستخدم المهارة الخاضعة للتقييم بوصفها سلطة لقبول نفسها.
 
@@ -1194,7 +1253,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 25. بوابات الدمج والنشر
+## 26. بوابات الدمج والنشر
 
 ### Merge Gate
 
@@ -1237,7 +1296,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 26. إدارة المخاطر
+## 27. إدارة المخاطر
 
 | Risk ID | Risk | Mitigation |
 |---|---|---|
@@ -1254,18 +1313,18 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | P10-R11 | دمج غير آمن | Source/Target Protection |
 | P10-R12 | نشر حزمة غير مطابقة | Candidate & Artifact Verification |
 | P10-R13 | فقدان حالة التنفيذ | Verified Checkpoints |
-| P10-R14 | توسع غير منضبط | Single Skill Scope |
+| P10-R14 | توسع غير منضبط | Single Skill Scope; P10-02 limited host integration |
 | P10-R15 | تثبيت أدوات غير آمنة | Dependency Review & Authorization |
 
 ---
 
-## 27. سجل متابعة المراحل
+## 28. سجل متابعة المراحل
 
 | Phase | Version | Status |
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
 | P10-01 | 0.2.0 | MERGED alpha; native verification in progress |
-| P10-02 | 0.3.0 | PLANNED |
+| P10-02 | 0.3.0 | PLANNED — host expansion |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
 | P10-05 | 0.6.0 | PLANNED |
@@ -1273,6 +1332,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | P10-07 | 0.8.0 | PLANNED |
 | P10-08 | 0.9.0 | PLANNED |
 | P10-09 | 0.10.0 | PLANNED |
+| P10-10 | 0.11.0 | PLANNED |
 
 ### حالات المرحلة
 
@@ -1293,32 +1353,33 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 28. القرارات المطلوبة قبل التنفيذ
+## 29. القرارات المطلوبة قبل التنفيذ
 
 | ID | Decision | Recommendation |
 |---|---|---|
-| P10-D01 | نطاق التوسع | 6 مهارات جديدة و3 مهارات مطورة |
+| P10-D01 | نطاق التوسع | 6 مهارات جديدة و3 مهارات مطورة ومرحلة تكامل DSH مستقلة |
 | P10-D02 | عدد المهارات المستهدف | 32 |
 | P10-D03 | دمج Business Analysis وRequirements Engineering | مهارة موحدة |
 | P10-D04 | دمج SemVer مع إدارة التكامل | تطوير المهارة القائمة |
 | P10-D05 | دمج UI/UX والهوية البصرية | Design Exploration |
 | P10-D06 | دمج Motion & Interaction | Interactive Prototyping |
-| P10-D07 | ترتيب المراحل | التسلسل المحدد في الخطة |
+| P10-D07 | ترتيب المراحل | التسلسل المعدل المعتمد: DSH في P10-02 وترحيل المراحل التالية |
 | P10-D08 | استراتيجية الإصدارات | إصدار Minor مستهدف لكل مرحلة وظيفية |
 | P10-D09 | استراتيجية الفروع | فرع مستقل من develop لكل مرحلة |
 | P10-D10 | استراتيجية النشر | إصدار مستقر لكل مرحلة بعد الاعتماد |
 | P10-D11 | منهجية المصادر | دراسة ومقارنة ومزيج انتقائي |
 | P10-D12 | استراتيجية التحقق | اختبارات مستهدفة وقبول مستقل |
+| P10-D13 | توسيع المضيفين والتوزيع | DSH في P10-02؛ حزمة مستقلة ومصدر مهارات موحد، مع اعتماد التصميم والتنفيذ لاحقًا |
 
 اعتمد مالك المشروع الخطة وتوجه القرارات P10-D01–P10-D12 مبدئيًا بتاريخ 2026-12-04؛ تناقش التفاصيل ويعتمد القرار النهائي عند تنفيذ المرحلة ذات العلاقة. لا يعد الاعتماد المبدئي تصريحًا بالتنفيذ أو الدمج أو النشر.
 
 ---
 
-## 29. Definition of Done
+## 30. Definition of Done
 
 تعتبر المرحلة مكتملة عند تحقق جميع الشروط التالية:
 
-- تنفيذ المهارة ضمن النطاق المعتمد.
+- تنفيذ المهارة أو تكامل المضيف ضمن النطاق المعتمد.
 - عدم وجود ازدواجية غير معالجة.
 - اكتمال توثيق المصادر والتراخيص.
 - نجاح الاختبارات الإلزامية.
@@ -1335,7 +1396,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 30. Final Program Closure — P10-FINAL
+## 31. Final Program Closure — P10-FINAL
 
 مرحلة إغلاق البرنامج وليست مهارة إضافية.
 
@@ -1348,7 +1409,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 - [ ] التحقق من التراخيص والمصادر المضافة.
 - [ ] التحقق من المخططات والتوثيق.
 - [ ] التحقق من الحزمة النهائية.
-- [ ] التحقق من التوافق مع ChatGPT وCodex.
+- [ ] التحقق من التوافق مع ChatGPT وCodex وDSH ضمن الإصدارات والقدرات المثبتة.
 - [ ] التحقق من Zero Footprint.
 - [ ] مراجعة نتائج الإصدارات السابقة.
 - [ ] توثيق القيود والمخاطر المتبقية.
@@ -1359,7 +1420,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ---
 
-## 31. Target Outcome
+## 32. Target Outcome
 
 | Metric | Baseline | Target |
 |---|---:|---:|
@@ -1367,16 +1428,18 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | New Skills | 0 | 6 |
 | Extended Skills | 0 | 3 |
 | Skill Development Stages | 0 | 9 |
+| Host Expansion Stages | 0 | 1 |
+| Total Functional Stages | 0 | 10 |
 | Duplicate Responsibilities | To be assessed | No unresolved duplication |
 | License Compliance | Existing baseline | All adopted sources verified |
 | Independent Acceptance | Existing baseline | All affected skills evaluated |
-| Target Version | 0.1.0 | 0.10.0 |
+| Target Version | 0.1.0 | 0.11.0 |
 
 ---
 
-## 32. Current Checkpoint
+## 33. Current Checkpoint
 
-Latest execution checkpoint (2026-12-05): P10-00 and P10-01 alpha integrated into develop at `98cf1c66d2ad5181b6affaec51c1206847e74430`; see [Project state](PROJECT_STATE.md) and [native runtime ledger](P10_01_RUNTIME.md). Native behavioral content 17/18 PASS, CTRL01 content PASS; activation and artifact-binding gaps remain. AC11 both variants PASS (counted once); next case AC16. Stable v0.1.0 unchanged; no new merge or release authorized. The original planning checkpoint below is historical and superseded by this execution checkpoint.
+Latest execution checkpoint (2026-12-05): P10-00 and P10-01 alpha integrated into develop at `98cf1c66d2ad5181b6affaec51c1206847e74430`; see [Project state](PROJECT_STATE.md) and [native runtime ledger](P10_01_RUNTIME.md). Native behavioral content 17/18 PASS, CTRL01 content PASS; activation and artifact-binding gaps remain. AC11 both variants PASS (counted once); next case AC16. Stable v0.1.0 unchanged; no new merge or release authorized. The owner approved the DSH roadmap amendment (P10-D13) on 2026-12-05; P10-02 is the next planned phase after P10-01 closure, not authorized for implementation. The original planning checkpoint below is historical and superseded by this execution checkpoint.
 
 - Program: P10.
 - Plan Status: PROVISIONALLY APPROVED (2026-12-04).
