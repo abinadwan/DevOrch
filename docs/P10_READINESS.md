@@ -16,17 +16,20 @@ Ruleset 28664161 active for main/develop, strict required package and windows-pa
 16 core catalog routes + 9 supplemental routes + coordinator = 26 distinct IDs; exact set equality with approved registry verified. No skill source changes.
 
 ## Prospective overlap matrix
+
+Updated 2026-12-05 for the owner-approved roadmap amendment only; historical P10-00 readiness decisions, test and CI evidence remain unchanged. Former planned P10-02–P10-09 are now P10-03–P10-10.
 | Phase | Existing adjacent responsibilities | Boundary to preserve |
 |---|---|---|
 | P10-01 | finishing-a-development-branch, verification-before-completion | Extend existing ID; version/release recommendation separate from evidence and authorization. |
-| P10-02 | brainstorming, domain-modeling, writing-plans | Requirements ownership, not ideation, domain semantics or implementation plans. |
-| P10-03 | domain-modeling, codebase-design, improve-codebase-architecture | System analysis, not domain decisions, module API design or refactor ranking. |
-| P10-04 | brainstorming, technology-selection, prototype | Extend ideation; no duplicate stack selection or prototype execution. |
-| P10-05 | brainstorming, prototype, codebase-design | Design tokens/components and consistency, not exploration or module APIs. |
-| P10-06 | prototype, brainstorming | Extend existing prototype ID; disposable validation, not production implementation. |
-| P10-07 | prototype, requesting-code-review, receiving-code-review | Visual assessment, not code review or prototype creation. |
-| P10-08 | systems-analysis (planned), domain-modeling, codebase-design | Diagram communication, not ownership of underlying technical decisions. |
-| P10-09 | systematic-debugging, verification-before-completion, code review | Authorized security assessment, not general debugging or blanket release certification. |
+| P10-02 | development-orchestration, skill-discovery, using-git-worktrees, verification-before-completion, finishing-a-development-branch | Host compatibility and distribution only; preserve skill IDs, responsibilities, Zero Footprint, independent verification and separate merge/release authority. No added skill. |
+| P10-03 | brainstorming, domain-modeling, writing-plans | Requirements ownership, not ideation, domain semantics or implementation plans. |
+| P10-04 | domain-modeling, codebase-design, improve-codebase-architecture | System analysis, not domain decisions, module API design or refactor ranking. |
+| P10-05 | brainstorming, technology-selection, prototype | Extend ideation; no duplicate stack selection or prototype execution. |
+| P10-06 | brainstorming, prototype, codebase-design | Design tokens/components and consistency, not exploration or module APIs. |
+| P10-07 | prototype, brainstorming | Extend existing prototype ID; disposable validation, not production implementation. |
+| P10-08 | prototype, requesting-code-review, receiving-code-review | Visual assessment, not code review or prototype creation. |
+| P10-09 | systems-analysis (planned), domain-modeling, codebase-design | Diagram communication, not ownership of underlying technical decisions. |
+| P10-10 | systematic-debugging, verification-before-completion, code review | Authorized security assessment, not general debugging or blanket release certification. |
 
 Prospective boundaries require phase-specific confirmation; no future skill is accepted by this matrix.
 
