@@ -1,6 +1,6 @@
 # Project state
 
-Current source version: DevOrch 0.2.0-alpha.1 (unreleased candidate; stable release v0.1.0), 26 skills. Reviewed baseline: 0.1.0-rc.6, source `e9595e595d74ee082eb7c2e6f97a322d7a61f472`.
+Current source version: DevOrch 0.2.0 (stable release candidate; published baseline v0.1.0), 26 skills. Reviewed baseline: 0.1.0-rc.6, source `e9595e595d74ee082eb7c2e6f97a322d7a61f472`.
 
 The owner chose forward development from the current integrated source. The original private audit repository preserves detailed prior records. The new repository was established privately from the vetted current tree with a fresh history. The first release was published and this repository is now public; historical audit materials remain private.
 
@@ -23,6 +23,12 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - Linux and Windows packaging CI passed on that commit ([run 46970270429](https://github.com/abinadwan/DevOrch/actions/runs/46970270429)).
 - Verified plugin ZIP SHA-256: `4cb7e80c904769230256f9ed3c282aedd3f46149d251d4c65461a0bfdf9c8835` (178 files; 26 skills). See the release page for actual downloadable assets.
 - That post-release documentation update did not change the published tag, archive, skill source or manifest version. Branch protection is an administrative follow-up; see the actual repository settings for effective protection.
+
+## P10-01 stable release preparation
+
+- Prepare 0.2.0 on `release/0.2.0` from develop `e6882dfd44d564cd91e398162d62e26dbd4c7b03`; synchronize the manifest, current-version documentation and changelog.
+- Reuse owner-accepted P10-01 behavioral evidence. Verify the stable package and required CI, integrate into develop and then main, and obtain maintainer approval for the exact release commit, package digest, tag, notes and public destination before publication.
+- Stage closure, Marketplace upgrade and rollback verification remain pending. Keep the stable Marketplace pin at v0.1.0 until a separate post-publication integration.
 
 ## Distribution and upgrade documentation checkpoint
 

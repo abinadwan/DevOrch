@@ -4,7 +4,7 @@
 <p align="center"><img src="assets/logo.png" alt="DevOrch mascot" width="128" /></p>
 
 <p align="center">
-  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/Target%20version-v0.2.0--alpha.1-00A6FF?style=flat-square" alt="Target version v0.2.0-alpha.1" /></a>
+  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/Target%20version-v0.2.0-00A6FF?style=flat-square" alt="Target version v0.2.0" /></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Status-Alpha%20candidate-EAB308?style=flat-square" alt="Status Alpha candidate" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/Skills-26-6366F1?style=flat-square" alt="Skills 26" />
@@ -33,7 +33,7 @@
 
 DevOrch is a portable collection of 26 modular engineering skills for requirements analysis, architecture, planning, implementation, testing, debugging, code review, verification and continuity. It helps developers coordinate software work without repeating approved decisions or valid checks.
 
-**Current source:** `0.2.0-alpha.1` (unreleased candidate; stable baseline [released v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0); public repository) | **License:** [MIT](LICENSE)
+**Current source:** `0.2.0` (stable release candidate; published baseline [released v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0); public repository) | **License:** [MIT](LICENSE)
 
 > The stable v0.1.0 was the initial public skill-pack release, not a certification of host platforms or production environments. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
 
