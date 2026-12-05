@@ -63,6 +63,8 @@
 
 ### Baseline & Development Readiness
 
+Execution checkpoint: [P10 readiness review](P10_READINESS.md). Implementation CI passed; owner acceptance and integration pending.
+
 النوع: مرحلة تهيئة، وليست مهارة جديدة.
 
 الهدف: تجهيز المستودع لاستقبال مراحل التطوير المتتابعة.

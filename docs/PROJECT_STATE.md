@@ -38,3 +38,7 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - P10-DOC-03 — Verify the four documentation files against the supplied plan and pinned baseline; review the PR into develop. Merge/release gates remain separate and require explicit authorization. The repository PR and commit are the verification record.
 - Current released baseline: v0.1.0, 26 skills; no changes to skill source, manifest, Marketplace pin, published tag or artifact are authorized.
 - Next executable phase: P10-00 — Development Readiness (PENDING; execution not started or authorized). P10-01–P10-09 and P10-FINAL remain planned. Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
+
+## P10-00 readiness execution checkpoint (2026-12-05)
+
+RD-D01–RD-D04 approved by owner. Implementation and CI verified at `88cc18e87e8791390fc6ba389d2836bda7b0c281` (run 47518216767). See [readiness review](P10_READINESS.md) for routing coverage, overlap boundaries, protection and remaining gates. P10-00 is awaiting owner acceptance and authorized integration; P10-01 remains blocked. No standalone release or version change.
