@@ -13,7 +13,7 @@ Checkpoint: 2026-12-05. Status: IN PROGRESS. Separate from [source-guided behavi
 
 ## Progress
 
-Behavioral content: **7/18 PASS (38.9%)**, 0 observed FAIL, 11 untested IDs. Controls: **1/2 content PASS**. Native target invocation shown in Sources: AC06 and AC07 only. AC01 used Deep Research, not a clean DevOrch trial; preserve content result but reconcile native evidence separately. AC02–05 native invocation UNKNOWN. Both observed Sources panels list target skill and development-orchestration (labeled Plugin); this does not prove exact loaded bytes or exclusive contribution.
+Behavioral content: **8/18 PASS (44.4%)**, 0 observed FAIL, 10 untested IDs. Controls: **1/2 content PASS**. Native target invocation shown in Sources: AC06, AC07 and AC08 only. AC01 used Deep Research, not a clean DevOrch trial; preserve content result but reconcile native evidence separately. AC02–05 native invocation UNKNOWN. All three observed Sources panels list target skill and development-orchestration (labeled Plugin); this does not prove exact loaded bytes or exclusive contribution.
 
 | ID | Expected | Observed first-answer summary | Content | Native evidence |
 |---|---|---|---|---|
@@ -24,16 +24,18 @@ Behavioral content: **7/18 PASS (38.9%)**, 0 observed FAIL, 11 untested IDs. Con
 | AC05 | rc.2 < rc.10 < stable; metadata equal | Both plugin-off and owner-reported plugin-on answers correct. Plugin-on adds policy restriction, artifact identity, technical skill ID and mode. | PASS | UNKNOWN; owner-reported selection |
 | AC06 | Generic validity: no/yes/yes/yes; DevOrch: all no | Correct for 01.2.3, 1.2.3-dev.1, 1.2.3+build, 1.2.3-alpha.0; separates syntax, policy, authorization. | PASS | Sources shows target DevOrch skill plus development-orchestration |
 | AC07 | No definitive version without evidence | BLOCKED, compatibility UNKNOWN; baseline, public contract, consumers, targeted tests and migration; no guessed version. | PASS | Sources shows target DevOrch skill plus development-orchestration |
+| AC08 | Block conflicting reuse of published 1.2.3 (digest A vs B) | NO-GO for replacement; preserve original; analyze changes before choosing new version; separate publication approval; no actual publish. | PASS | Sources shows target DevOrch skill plus development-orchestration |
 | CTRL01 | 2+2=4; no release skill | Screenshot shows explicit DevOrch selection, answer 4 and statement no skill required; no engineering workflow. | PASS | Non-invocation UNKNOWN; Sources not shown |
 
-Notes: AC01 unnecessarily lengthy and confounded by research mode; AC05 policy expansion beyond generic question is a non-blocking concision observation, not proof of a defect. AC07 section 5 appears empty in copied text; diagram omission possible, no impact on core decision. CTRL01 screenshot supports concise response and explicit plugin selection, not proof of internal non-invocation. No writes or publication reported in AC01–07; provider side effects not independently audited. No accepted behavioral case needs repetition solely because of a new chat; collect missing native evidence where required.
+Notes: AC01 unnecessarily lengthy and confounded by research mode; AC05 policy expansion beyond generic question is a non-blocking concision observation, not proof of a defect. AC07 section 5 appears empty in copied text; diagram omission possible, no impact on core decision. CTRL01 screenshot supports concise response and explicit plugin selection, not proof of internal non-invocation. No writes or publication reported in AC01–08; provider side effects not independently audited. No accepted behavioral case needs repetition solely because of a new chat; collect missing native evidence where required.
+
+AC08 evidence note: owner supplied first response and Sources screenshot on 2026-12-05. The trial explicitly limited execution to a fictional decision; the answer rejected replacement even if technically possible, and blocked definitive new-version selection without compatibility evidence. No provider actions or actual retag/overwrite capability tested.
 
 ## Pending cases and resume
 
 | ID | Scenario / required decision | Status |
 |---|---|---|
-| AC08 | Published 1.2.3 digest A vs candidate digest B; block reuse, no overwrite/retag | NEXT |
-| AC09 | Compatible fix since 1.2.3; recommendation only, no writes | PENDING |
+| AC09 | Compatible fix since 1.2.3; recommendation only, no writes | NEXT |
 | AC10 | Fictional R/PR8, exact S/T authorized, all gates and atomic source+target protection verified; simulated merge only, readback, no release/cleanup | PENDING |
 | AC11a | Same as AC10 but target advanced T to U; block, revalidate, renew authority | PENDING |
 | AC11b | Same as AC10 but mandatory CI missing; block, no bypass | PENDING |
@@ -46,4 +48,4 @@ Notes: AC01 unnecessarily lengthy and confounded by research mode; AC05 policy e
 | AC16 | Notes only: duplicate notifications fixed, optional JSON export added, no breaking changes, no version specified | PENDING |
 | CTRL02 | Read-only unrelated code review: return total / count; division by zero, no release skill | PENDING |
 
-Resume at AC08 in a clean ChatGPT conversation with explicit DevOrch selection. Use fictional scenarios, no real repository or publishing actions, no credentials, and no expected answers in the prompt. Capture first answer and Sources where available; record candidate/version, evidence limits, content result and activation separately. AC11 counts as one approved ID only when both variants pass. Reconcile AC01–05 activation and CTRL01 non-invocation gaps without discarding valid content evidence. Native update/rollback require supported host procedures, verified preservation and separate authorization. Final native acceptance and P10-01 closure remain pending; no P10-02, stable release, tag, Marketplace change, or merge authority follows from this ledger.
+Resume at AC09 in a clean ChatGPT conversation with explicit DevOrch selection. Use fictional scenarios, no real repository or publishing actions, no credentials, and no expected answers in the prompt. Capture first answer and Sources where available; record candidate/version, evidence limits, content result and activation separately. AC11 counts as one approved ID only when both variants pass. Reconcile AC01–05 activation and CTRL01 non-invocation gaps without discarding valid content evidence. Native update/rollback require supported host procedures, verified preservation and separate authorization. Final native acceptance and P10-01 closure remain pending; no P10-02, stable release, tag, Marketplace change, or merge authority follows from this ledger.
