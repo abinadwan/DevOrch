@@ -194,7 +194,7 @@ Execution checkpoint: [P10 readiness review](P10_READINESS.md). Implementation a
 | Dependencies | P10-00 |
 | Skill Count | 26 |
 
-Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DESIGN.md). IR-D01–IR-D08 and IR-AC01–IR-AC18 approved; implementation and candidate preparation authorized. Integration and publication deferred; candidate acceptance, independent review, behavioral and applicable CI evidence remain separate gates.
+Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DESIGN.md). IR-D01–IR-D08 and IR-AC01–IR-AC18 approved; implementation and candidate preparation authorized. Source implementation, independent review and sampled source-guided behavioral evaluation complete (18/18 acceptance cases and two controls PASS; see [behavioral evidence](P10_01_BEHAVIOR.md)). Linux/Windows CI passed on the implementation candidate; new documentation-head CI tracked in Draft PR #15. Owner candidate acceptance, explicit integration, native host testing and publication remain separate gates.
 
 ### الهدف
 

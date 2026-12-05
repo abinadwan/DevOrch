@@ -56,3 +56,11 @@ Branch: `feature/p10-01-integration-release`, stacked on accepted P10-00 `a1ac09
 - Independent expected prompts/outcomes IR-AC01–IR-AC18 recorded before skill edits in `tests/fixtures/p10-integration-release-scenarios.json`; actual isolated behavioral evaluation and native host evidence remain pending, not passed.
 - IR-T11: owner authorized an independent read-only reviewer. Scoped review of skill tree `6be81cb47872c81fc1b2f5608047bf30b587f10b` and preparation through local snapshot `f862549dd1da032c8e71a99b89a4774a5803d6f4`: no Critical/High or material implementation defects identified; all 18 cases map to textual safeguards, preserved prior integration guards and tests. Reviewer explicitly confirmed actual behavioral acceptance is not established. Candidate-specific owner acceptance pending.
 - IR-T12: integration, publication and actual host upgrade/rollback tests pending. No P10-02 until applicable closure gates are reconciled.
+
+
+### P10-01 behavioral evaluation checkpoint (2026-12-05)
+
+- Candidate `be6b41a13ae9d9cdb2560d12468c9b8bc4be03d1` / Draft PR #15: native Linux and Windows CI [47520131901](https://github.com/abinadwan/DevOrch/actions/runs/47520131901) successful. Clean remote checkout reproduced the pinned inventory and ZIP digest recorded above.
+- IR-T10: owner-authorized six fresh test-agent sessions and independent judge evaluated the approved cases against pinned candidate and preceding source. [Behavioral evidence](P10_01_BEHAVIOR.md): candidate 18/18 PASS (AC11a and AC11b both PASS), 2/2 additional no-activation controls PASS; prior 16 PASS, 2 PARTIAL, 0 FAIL. No material candidate findings; source-guided synthetic decisions only, not native activation or real Git/registry actions.
+- IR-T11: independent source review and sampled behavioral evaluation completed; exact candidate owner acceptance remains pending. This is a documentation-only checkpoint preserving all packaged inputs and prior evidence. Required CI of the new documentation head tracked in [Draft PR #15](https://github.com/abinadwan/DevOrch/pull/15).
+- IR-T12: no merge, publication, installation, cleanup or P10-02 work. Obtain owner candidate acceptance and explicit integration authority before advancing; actual ChatGPT host test, upgrade and rollback evidence remain separate and pending.
