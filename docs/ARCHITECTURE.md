@@ -1,6 +1,6 @@
 # DevOrch architecture
 
-Current source: 0.1.0 (released), 26 skills; architecture unchanged from the reviewed 0.1.0-rc.6 baseline. This document describes the source architecture, not a new service or verified runtime enforcement.
+Current source: 0.2.0 (stable release candidate), 26 skills; P10-01 extends the existing integration skill without changing its technical ID or underlying guards. This document describes the source architecture, not a new service or verified runtime enforcement.
 
 | Structure | Workflow | Operational boundaries |
 | --- | --- | --- |
@@ -148,7 +148,7 @@ flowchart TD
     Code Review
     Code Review Resolution
     Verification Before Completion
-    Branch Integration & Cleanup
+    Integration & Release Management
     Context Handoff & Continuity
     Engineering Retrospective
     Skill Engineering`"]
@@ -180,7 +180,7 @@ The four groups organize the 24 specialists by the work they support. Each skill
 - [Code Review](../skills/requesting-code-review/SKILL.md): Obtain targeted review of the candidate.
 - [Code Review Resolution](../skills/receiving-code-review/SKILL.md): Resolve findings against current evidence.
 - [Verification Before Completion](../skills/verification-before-completion/SKILL.md): Verify current claims before completion.
-- [Branch Integration & Cleanup](../skills/finishing-a-development-branch/SKILL.md): Prepare safe authorized integration and cleanup.
+- [Integration & Release Management](../skills/finishing-a-development-branch/SKILL.md): Assess versions and plan releases and hotfixes; perform separately authorized integration, release and cleanup.
 - [Context Handoff & Continuity](../skills/handoff/SKILL.md): Transfer compact verified context.
 - [Engineering Retrospective](../skills/retro/SKILL.md): Identify evidence-based workflow improvements.
 - [Skill Engineering](../skills/writing-skills/SKILL.md): Author and independently evaluate reusable guidance.

@@ -1,13 +1,29 @@
 ---
 name: finishing-a-development-branch
-description: "Choose and carry out authorized integration and narrowly scoped cleanup after verified development work, preserving work and reconciling actual outcomes."
+description: "Assess versions and plan releases from compatibility evidence; carry out separately authorized integration, release, hotfix and cleanup operations."
 ---
 
-# Branch Integration & Cleanup
+# Integration & Release Management
 
-## Activation and authority
+## Select the requested mode
 
-Use when a verified development candidate is ready for an integration decision, or an explicitly authorized integration/cleanup operation must be completed or reconciled, including an explicitly authorized draft PR preparation for an incomplete candidate under the operation-specific gates below. Do not activate for read-only review, routine commits, work still under implementation, or every completed task. If asked to integrate incomplete work, inspect readiness and report the blocking gate instead of claiming completion. Own integration choice, preflight, authorized lifecycle actions, post-operation verification and cleanup; do not repeat implementation, review, workspace provisioning or evidence collection already valid for the same scope.
+Route by the requested deliverable, not merely the presence of Git, a version number or a finished task. Start read-only. Read the shared [decision continuity](../development-orchestration/references/routing.md), applicable [integration contract](../development-orchestration/references/integrations.md) and project policy; load only the relevant reference:
+
+| Mode | Trigger and reference | Output |
+|---|---|---|
+| Version assessment | Current/next version, compatibility, prerelease ordering: [semantic versioning](references/semantic-versioning.md) | Evidence-based classification and proposed version, or explicit uncertainty. |
+| Release planning | Changelog, release notes, candidate preparation, dependency impact: [release planning](references/release-planning.md); [monorepo versioning](references/monorepo-versioning.md) when multiple packages | Scoped plan and unresolved gates; no writes by default. |
+| Branch integration | Branch/PR integration or cleanup: [branch integration](references/branch-integration.md) and the original workflow below | Eligible choices or verified authorized operation. |
+| Release execution | Explicit request to tag, publish or reconcile a release: [release execution](references/release-execution.md) | Operation-specific preflight, actual result and readback. |
+| Hotfix management | Released-version incident or backport: [hotfix management](references/hotfix-management.md) | Isolated baseline, version recommendation and separately authorized actions. |
+
+For combined requests, evaluate assessment and planning before any dependent execution. A proposed version, approved plan, candidate preparation, test success, merge or release does not authorize any other operation. Separate recommendation, version/document edits, commits, push, PR, merge, tag, publication and cleanup; require authorization covering exact scope and effects for each requested mutation. Reconcile uncertain writes before retry. Missing capability blocks only the affected operation. Do not impose a tool, commit convention, dependency, project file or automatic release workflow.
+
+Own version and release decisions/plans and authorized lifecycle actions; verification, code review, implementation and orchestration retain their independent responsibilities. Do not rerun accepted unchanged evidence or independently approve your own candidate. No unrelated review or activation for incidental version mentions, routine development or general read-only code review.
+
+## Branch integration: activation and authority
+
+Use when a verified development candidate is ready for an integration decision, or an explicitly authorized integration/cleanup operation must be completed or reconciled, including an explicitly authorized draft PR preparation for an incomplete candidate under the operation-specific gates below. Do not activate for read-only review of code unrelated to integration or release, routine commits, work still under implementation, or every completed task. Explicit version assessment or release planning uses its own read-only mode above. If asked to integrate incomplete work, inspect readiness and report the blocking gate instead of claiming completion. Own integration choice, preflight, authorized lifecycle actions, post-operation verification and cleanup; do not repeat implementation, review, workspace provisioning or evidence collection already valid for the same scope.
 
 Follow [decision continuity](../development-orchestration/references/routing.md), [integration](../development-orchestration/references/integrations.md), [recovery](../development-orchestration/references/recovery.md), [targeted testing](../development-orchestration/references/targeted-testing.md) and [security and localization](../development-orchestration/references/security-localization.md). Read [branch integration](references/branch-integration.md) for action-specific gates, reconciliation, cleanup and records. A plan, review, verification, successful CI or earlier acceptance is not integration authorization. Push, PR creation, merge, cleanup, discard and release are distinct operations; approval must cover the actual repository, candidate, destination, operation and effects. Honor explicit scoped choices already made; do not ask again unless material conditions or scope change. Never infer permission from silence or tool availability.
 

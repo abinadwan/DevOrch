@@ -1,0 +1,11 @@
+{
+  "baseline": "d687659d50a26f53d79134ab886627081fa5688d",
+  "blobs": {
+    "skills/finishing-a-development-branch/references/branch-integration.md": "c117cd48c5ad56e6a656015497aa43361673226c",
+    "skills/development-orchestration/references/integration-guard.mjs": "ab276134fc5015419dcef9f49aef32ddc36a39fa",
+    "skills/development-orchestration/references/integrations.md": "6acb9f350f2b499bba6ce7a515a382c5b1ce2707",
+    "skills/development-orchestration/references/gates.json": "efad20b4df5df2d71c9f32500796f91be5e8a5b6",
+    ".agents/plugins/marketplace.json": "5ff219f1c4ae68c595ca2e082ac76c59a08fc6ff",
+    "packaging/skill-registry.json": "2c8c19f00c14e3a911b2aacd73c40133de7d9a08"
+  }
+}

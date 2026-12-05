@@ -1,0 +1,15 @@
+# Release execution and reconciliation
+
+Use only for an explicitly requested release operation or read-only reconciliation. Read [release planning](release-planning.md) and the shared [integration](../../development-orchestration/references/integrations.md), [recovery](../../development-orchestration/references/recovery.md) and [security/privacy](../../development-orchestration/references/security-localization.md) contracts. All applicable project and provider gates remain mandatory. A helper allow is not authorization.
+
+## Preflight each operation
+
+- Verify actual repository/registry, package identity, destination/channel, exact candidate and approved version, artifact filename, digest and bytes, required checks, independent review where required, rights/notices, disclosure scope, privacy and relevant security/runtime evidence. Reuse only valid evidence. Verify tag and release/registry state via actual provider reads; unavailable or conflicting observations block dependent writes.
+- Tag and publication are separately authorized actions, even when a provider combines them. Approval must cover every actual side effect, exact source, version, artifact and destination. Merge authorization, candidate acceptance, release notes or CI do not supply publication permission. No auto-publish, forced retag, replacement or deletion.
+- If a published version exists, verify its immutable identity. Different bytes or source for the same published version block the operation; propose a fresh approved version. If exactly the intended publication already exists, report readback rather than replaying it. A tag without a release does not prove publication; inspect both and reconcile without overwriting.
+- Check provider capability and safe conditional controls immediately before each write; use trusted explicit arguments, respect protections and required checks. Block absent capability, authorization or required gate. Do not invent a local runner, registry credential, or enforcement.
+- After an authorized write, read back the actual remote tag target, release/registry version, channel, artifact bytes/digest and any affected refs. Verify approved identity and intended effects. Report separately what was proposed, authorized, attempted, applied, verified and accepted. Distinguish publication from installation, upgrade and rollback.
+
+## Unknown or partial outcomes
+
+If a timeout, conflict, uncertain provider response or partial publication occurs, retain all artifacts and source. Mark result UNKNOWN until readback; retries BLOCKED until reconciled. Inspect actual tag, release, registry and artifact state before deciding what remains. Do not blindly repeat, overwrite a tag, delete a release, rollback or clean up. Seek separately authorized remediation of concrete effects; if a conflicting version was distributed, preserve it and plan a new corrective release. Record evidence and limitations in an authorized record. Cleanup has its own separate authorization and the [branch integration](branch-integration.md) gates.

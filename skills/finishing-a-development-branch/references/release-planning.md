@@ -1,0 +1,11 @@
+# Release planning
+
+Produce a plan, changelog or release notes from verified facts. For version selection read [semantic versioning](semantic-versioning.md); for multiple independently versioned packages read [monorepo versioning](monorepo-versioning.md). Do not change the source or Git state for a notes-only request.
+
+1. Identify the exact release baseline, candidate, public compatibility surface, approved target/stage and affected consumers. Record breaking changes, deprecations, fixes, features, migrations, dependency/host requirements and known limitations. Separate verified facts from planned changes. Do not infer compatibility from commit conventions or generic test success.
+2. Record the canonical version fields, synchronized derived metadata, proposed tag and artifact name, target registry/repository/channel, changelog entry, required tests and risk-based review, rights, privacy, security and rollback/migration evidence. Use project-native version and changelog conventions; do not install tooling or introduce new conventions without authorization.
+3. Draft release notes grouped by actual consumer impact, with migration steps and known limits; retain historical release entries and actual verified identities. Never claim publication, testing or upgrade success from a draft.
+4. For authorized candidate preparation, update only the canonical and affected derived files, inspect the diff and run applicable version, packaging and regression checks. Record exact commit, artifact digest, size, scope, test results and proposed tag; distinguish archive verification from runtime verification. Do not generate a public tag or publish as part of candidate preparation.
+5. Maintain an operation-by-operation authority ledger: proposed version, authorized edits, commit/push, PR/integration, tag, publish, cleanup. An approval for one does not authorize another. Document each required gate, evidence owner, result and blocker. If target, candidate or material scope changes, invalidate affected evidence/approval and recheck.
+
+Example: a compatible optional API added to 1.2.3 suggests 1.3.0. When the owner requests notes only, describe the addition and proposed version with no Git writes. If asked to prepare a candidate, obtain the applicable stage approval and verify exact source/archive identity; publication remains a separate decision.

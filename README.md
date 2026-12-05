@@ -4,8 +4,8 @@
 <p align="center"><img src="assets/logo.png" alt="DevOrch mascot" width="128" /></p>
 
 <p align="center">
-  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/Target%20version-v0.1.0-00A6FF?style=flat-square" alt="Target version v0.1.0" /></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Status-Released-22C55E?style=flat-square" alt="Status Released" /></a>
+  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/Target%20version-v0.2.0-00A6FF?style=flat-square" alt="Target version v0.2.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Status-Alpha%20candidate-EAB308?style=flat-square" alt="Status Alpha candidate" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/Skills-26-6366F1?style=flat-square" alt="Skills 26" />
 </p>
@@ -33,9 +33,9 @@
 
 DevOrch is a portable collection of 26 modular engineering skills for requirements analysis, architecture, planning, implementation, testing, debugging, code review, verification and continuity. It helps developers coordinate software work without repeating approved decisions or valid checks.
 
-**Current source:** `0.1.0` ([released v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0); public repository) | **License:** [MIT](LICENSE)
+**Current source:** `0.2.0` (stable release candidate; published baseline [released v0.1.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.1.0); public repository) | **License:** [MIT](LICENSE)
 
-> Initial public skill-pack release, not a certification of host platforms or production environments. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
+> The stable v0.1.0 was the initial public skill-pack release, not a certification of host platforms or production environments. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
 
 ## Contents
 
@@ -151,7 +151,7 @@ See the [map of all 26 skills](docs/ARCHITECTURE.md#map-of-all-26-skills) and th
 | [Code Review](skills/requesting-code-review/SKILL.md) | `requesting-code-review` | Obtain targeted review of the candidate. |
 | [Code Review Resolution](skills/receiving-code-review/SKILL.md) | `receiving-code-review` | Resolve findings against current evidence. |
 | [Verification Before Completion](skills/verification-before-completion/SKILL.md) | `verification-before-completion` | Verify current claims before completion. |
-| [Branch Integration & Cleanup](skills/finishing-a-development-branch/SKILL.md) | `finishing-a-development-branch` | Prepare safe authorized integration and cleanup. |
+| [Integration & Release Management](skills/finishing-a-development-branch/SKILL.md) | `finishing-a-development-branch` | Assess versions, plan releases and hotfixes, and perform separately authorized integration, release and cleanup. |
 | [Context Handoff & Continuity](skills/handoff/SKILL.md) | `handoff` | Transfer compact verified context. |
 | [Engineering Retrospective](skills/retro/SKILL.md) | `retro` | Identify evidence-based workflow improvements. |
 | [Skill Engineering](skills/writing-skills/SKILL.md) | `writing-skills` | Author and independently evaluate reusable guidance. |
@@ -278,6 +278,7 @@ Read [Security](SECURITY.md), [Accessibility](ACCESSIBILITY.md) and [Review](doc
 | [Source selection](docs/SKILL_SOURCE_SELECTION.md) | Retained source scope and provenance |
 | [Import provenance](docs/P2_VERIFICATION.md) | Original source verification |
 | [Roadmap](ROADMAP.md) | Forward priorities |
+| [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md) | Provisionally approved skill expansion and planned DSH host integration; see current phase status |
 | [Changelog](CHANGELOG.md) | Version history and unreleased changes |
 | [Agent working agreement](AGENTS.md) | Project-specific scope and verification |
 | [Task template](templates/TASK.md) | Task definition |

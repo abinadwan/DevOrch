@@ -1,0 +1,10 @@
+# Monorepo versioning
+
+Discover package identities, released baselines, workspace manifests, registry destinations, internal dependency graph and range semantics, public contracts and the existing group/version policy. Distinguish fixed/unified groups and independently versioned packages; do not infer a strategy from repository layout or change it without approval.
+
+- Fixed/unified group: classify actual impact across the group, use the highest applicable classification under its policy, propose a consistent group version and synchronized internal constraints/lockfile updates as applicable. Verify group membership rather than bumping unrelated packages.
+- Independent strategy: classify each affected package against its own baseline. Propagate through actual dependency edges: determine whether existing constraints accept the new version, whether public compatibility or transitive/runtime requirements change, and whether the consumer needs its own release. Evaluate peer, optional and development dependencies according to actual policy and supported behavior; a version-range change alone is not universally a major change.
+- Iterate impact to a stable affected set, including transitive dependents and cycles. For cycles or mutually constrained packages, identify a coordinated group/ordering plan and block publication if no safe consistent sequence is verified. Do not assume one package can be published first when dependents would temporarily break.
+- Record affected and unaffected packages, classifications and evidence, original/proposed versions and ranges, dependency graph, release order or coordinated operation, migration and targeted package/integration tests. If graph or compatibility evidence is missing, mark the corresponding recommendation provisional and do not mutate.
+
+Example: independent A at 1.x moves to 2.0.0 while B accepts ^1.0.0. B's current range excludes A 2; assess B's actual compatibility, update the range only if supported and authorized, and recommend B's version under its own policy. Do not automatically publish B or force both onto 2.0.0.

@@ -1,6 +1,6 @@
 # Project state
 
-Current source version: DevOrch 0.1.0 (released, public repository), 26 skills. Reviewed baseline: 0.1.0-rc.6, source `e9595e595d74ee082eb7c2e6f97a322d7a61f472`.
+Current source version: DevOrch 0.2.0 (stable release candidate; published baseline v0.1.0), 26 skills. Reviewed baseline: 0.1.0-rc.6, source `e9595e595d74ee082eb7c2e6f97a322d7a61f472`.
 
 The owner chose forward development from the current integrated source. The original private audit repository preserves detailed prior records. The new repository was established privately from the vetted current tree with a fresh history. The first release was published and this repository is now public; historical audit materials remain private.
 
@@ -8,7 +8,7 @@ Current documentation and community files are consolidated. Third-party MIT noti
 
 Version preparation: manifest, version guard, identity test and current documentation synchronized. Isolated Python 3.13.5 predicate test: previous RC-only predicate rejects 0.1.0; revised predicate passed 15/15 independent cases including supported RCs and invalid values. This was not execution of the full repository packaging suite.
 
-Historical preparation: the private snapshot transfer and documentation corrections are complete at baseline `fb44c0e6f53abf11087379b9c33ced5408d842a8`. The D01–D06 version policy was integrated into develop in PR #1 at `fb23646dc68ec3c4767120d99d225805f509d1cc`. The integrated tree matched the tested feature candidate; GitHub Actions run 46949904869 passed the Linux and Windows packaging jobs. The owner approved integration based on the scoped source review and CI, without an external reviewer for that operation. The current manifest remains 0.1.0. This paragraph describes the pre-release baseline; see the release record below for the current status.
+Historical preparation: the private snapshot transfer and documentation corrections are complete at baseline `fb44c0e6f53abf11087379b9c33ced5408d842a8`. The D01–D06 version policy was integrated into develop in PR #1 at `fb23646dc68ec3c4767120d99d225805f509d1cc`. The integrated tree matched the tested feature candidate; GitHub Actions run 46949904869 passed the Linux and Windows packaging jobs. The owner approved integration based on the scoped source review and CI, without an external reviewer for that operation. The manifest at that checkpoint remained 0.1.0. This paragraph describes the pre-release baseline; see the release record below for the current status.
 
 See [REVIEW.md](REVIEW.md) for the single review ledger, [Roadmap](../ROADMAP.md) and [Architecture](ARCHITECTURE.md). No integration, installation or release authorization follows from this document.
 
@@ -22,7 +22,13 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - Immutable tag target: `b6051974bc55ac4387ef1a1b0df1ac05eb88bbf5`.
 - Linux and Windows packaging CI passed on that commit ([run 46970270429](https://github.com/abinadwan/DevOrch/actions/runs/46970270429)).
 - Verified plugin ZIP SHA-256: `4cb7e80c904769230256f9ed3c282aedd3f46149d251d4c65461a0bfdf9c8835` (178 files; 26 skills). See the release page for actual downloadable assets.
-- This post-release documentation update does not change the published tag, archive, skill source or manifest version. Branch protection is an administrative follow-up; see the actual repository settings for effective protection.
+- That post-release documentation update did not change the published tag, archive, skill source or manifest version. Branch protection is an administrative follow-up; see the actual repository settings for effective protection.
+
+## P10-01 stable release preparation
+
+- Prepare 0.2.0 on `release/0.2.0` from develop `e6882dfd44d564cd91e398162d62e26dbd4c7b03`; synchronize the manifest, current-version documentation and changelog.
+- Reuse owner-accepted P10-01 behavioral evidence. Verify the stable package and required CI, integrate into develop and then main, and obtain maintainer approval for the exact release commit, package digest, tag, notes and public destination before publication.
+- Stage closure, Marketplace upgrade and rollback verification remain pending. Keep the stable Marketplace pin at v0.1.0 until a separate post-publication integration.
 
 ## Distribution and upgrade documentation checkpoint
 
@@ -30,3 +36,52 @@ Owner-approved RC-D01–RC-D13: [Proportional governance](GOVERNANCE.md). The 26
 - DU-02: approved UP-D01–UP-D10 recorded in [Upgrading](UPGRADING.md), aligned with README, versioning policy and Unreleased changelog. Acceptance: only documentation changes, no version/skill/Marketplace pin modification, host evidence scoped and deferred checks explicit.
 - DU-03: integrate the documented candidate into develop, then main, only after mandatory CI and authorized PR gates. Verify resulting files, branch heads and CI; remove the merged temporary branch. Integration evidence resides in the repository PRs and CI runs.
 - Deferred to next release: actual Marketplace version-to-version upgrade and rollback tests. No new release is authorized by this checkpoint.
+
+## P10 planning checkpoint (2026-12-04)
+
+- P10-DOC-01 — Record the owner-provisionally-approved [P10 development plan](P10_DEVELOPMENT_PLAN.md) in full (32 sections); maintain provisional targets and phase-specific decision confirmation for P10-D01–P10-D12.
+- P10-DOC-02 — Align [Roadmap](../ROADMAP.md), README documentation links and this checkpoint. Scope: documentation only; branch `docs/p10-development-roadmap` from develop `4525f09498f8fdf00781861c683000dab69228cc`.
+- P10-DOC-03 — Verify the four documentation files against the supplied plan and pinned baseline; review the PR into develop. Merge/release gates remain separate and require explicit authorization. The repository PR and commit are the verification record.
+- Planning-only scope at that checkpoint: v0.1.0, 26 skills; no skill source, manifest, Marketplace pin, tag or artifact changes were then authorized.
+- At the planning checkpoint, the next executable phase was P10-00 — Development Readiness (subsequently implemented and accepted; see below). P10-01–P10-09 and P10-FINAL were planned under the original roadmap (historical numbering; see amendment below). Confirm relevant decisions at phase execution and obtain the required authorization before work; retain deferred upgrade and rollback tests.
+
+## P10-00 readiness execution checkpoint (2026-12-05)
+
+RD-D01–RD-D04 approved by owner. Implementation and CI verified at `88cc18e87e8791390fc6ba389d2836bda7b0c281` (run 47518216767). See [readiness review](P10_READINESS.md) for routing coverage, overlap boundaries, protection and remaining gates. P10-00 scope, design and implementation accepted by owner; final checkpoint commit `a1ac09f09e2eee7886d7a5027100b40a03d051c3` passed both CI jobs (run 47518400347). Owner explicitly approved stacking P10-01 on that commit and deferring integration. PR #14 remains unmerged; no standalone release.
+
+## P10-01 integration and release management checkpoint (2026-12-05)
+
+Branch: `feature/p10-01-integration-release`, stacked on accepted P10-00 `a1ac09f09e2eee7886d7a5027100b40a03d051c3`. Design and IR-D01–IR-D08 / IR-AC01–IR-AC18 accepted by owner; candidate preparation authorized. Stable release and Marketplace pin remain v0.1.0. No merge, tag, publication, installation or cleanup authorized.
+
+- IR-T01–06: approved branch, analysis, root-license research, scope boundaries, decisions and detailed design; see [design](P10_01_DESIGN.md).
+- IR-T07: extend only `finishing-a-development-branch` with five selective references, preserve original branch integration reference and shared guards.
+- IR-T08: update only affected routing and presentation metadata; 26 stable skill IDs.
+- IR-T09: synchronize named prerelease `0.2.0-alpha.1`; deterministic approved-registry inventory proposal reviewed (159 -> 164 skill paths, four modified and five new, no removals). No new runtime dependencies or copied upstream material.
+- IR-T10 local evidence: local implementation/preparation snapshot `85af61aed7c4e2e13a865df42b348e6f033068d5` (local Git identity; remote skill commit `2b056f0f3a259ae37a0ac8f2f84e9a5e7c1804a3` has identical skill tree); Linux Python 3.12.16, PyYAML 6.0.3 (CI uses pinned 6.0.2), Node v24.22.3. New structural test: expected baseline 2/4 failures, candidate 4/4 pass. `packaging/check_version.py` passed; `tests/version-policy.test.py` 4/4; `tests/p9-presentation.test.py` 2/2; `tests/p9-final-brand.test.mjs` 8/8; `node --test tests/p9-r219.test.mjs` 36/36 (30 structural, six synthetic Git facts); `tests/p10-readiness.test.py` 4/4; `tests/p9-packaging.test.py` 6 passed, one Windows-only skip; `tests/technology-integration.test.py` 2/2. Baseline and candidate test evidence are not actual skill behavior. Affected integration contract rechecks: p6-integration 34/34, p9-r224 44/44, p9-r224-followup 33/33, plus repeated readiness and new structure checks 4/4 each after inventory metadata repin.
+- Local deterministic archive: two builds byte-identical, `devorch-0.2.0-alpha.1.zip`, 4,292,961 bytes, 184 files, 26 skills, SHA-256 `d2eaba186a145200a6c9ed2a6f8fe25cc1b57212e961353568c63c54a72c94e4`; version/candidate/proposed tag/archive/evidence check passed. The initial archive used the local implementation commit in inventory metadata. Direct Git push lacked credentials; the GitHub connector produced an identical skill tree with a remote commit identity. After repinning only the inventory sourceCommit to that verified remote identity, two local builds again matched byte for byte, 4,292,959 bytes, SHA-256 `1ff6dd26ef06ea30131d527c98e44c4fc464bb1c9c1abd7913992991aae31cfe`. Archive/version/proposed tag consistency passed on local snapshot `f862549dd1da032c8e71a99b89a4774a5803d6f4`. Final remote head will be checked separately; this evidence checkpoint changes no packaged inputs. Source-only draft PR to develop and Linux/Windows CI explicitly authorized; integration and publishing not authorized.
+- Independent expected prompts/outcomes IR-AC01–IR-AC18 recorded before skill edits in `tests/fixtures/p10-integration-release-scenarios.json`; actual isolated behavioral evaluation and native host evidence remain pending, not passed.
+- IR-T11: owner authorized an independent read-only reviewer. Scoped review of skill tree `6be81cb47872c81fc1b2f5608047bf30b587f10b` and preparation through local snapshot `f862549dd1da032c8e71a99b89a4774a5803d6f4`: no Critical/High or material implementation defects identified; all 18 cases map to textual safeguards, preserved prior integration guards and tests. Reviewer explicitly confirmed actual behavioral acceptance is not established. Candidate-specific owner acceptance pending.
+- IR-T12: integration, publication and actual host upgrade/rollback tests pending. No P10-02 until applicable closure gates are reconciled.
+
+
+### P10-01 behavioral evaluation checkpoint (2026-12-05)
+
+- Candidate `be6b41a13ae9d9cdb2560d12468c9b8bc4be03d1` / Draft PR #15: native Linux and Windows CI [47520131901](https://github.com/abinadwan/DevOrch/actions/runs/47520131901) successful. Clean remote checkout reproduced the pinned inventory and ZIP digest recorded above.
+- IR-T10: owner-authorized six fresh test-agent sessions and independent judge evaluated the approved cases against pinned candidate and preceding source. [Behavioral evidence](P10_01_BEHAVIOR.md): candidate 18/18 PASS (AC11a and AC11b both PASS), 2/2 additional no-activation controls PASS; prior 16 PASS, 2 PARTIAL, 0 FAIL. No material candidate findings; source-guided synthetic decisions only, not native activation or real Git/registry actions.
+- IR-T11: independent source review and sampled behavioral evaluation completed; exact candidate owner acceptance remains pending. This is a documentation-only checkpoint preserving all packaged inputs and prior evidence. Required CI of the new documentation head tracked in [Draft PR #15](https://github.com/abinadwan/DevOrch/pull/15).
+- IR-T12: no merge, publication, installation, cleanup or P10-02 work. Obtain owner candidate acceptance and explicit integration authority before advancing; actual ChatGPT host test, upgrade and rollback evidence remain separate and pending.
+
+### P10-01 integrated and native runtime checkpoint (2026-12-05)
+
+This supersedes earlier pending-integration statements above. Owner accepted the alpha candidate and authorized cumulative integration of P10-00 and P10-01 into develop. PRs #14 and #15 merged at `98cf1c66d2ad5181b6affaec51c1206847e74430`; [post-merge CI 47521264882](https://github.com/abinadwan/DevOrch/actions/runs/47521264882) passed package and windows-packaging. The integrated ZIP reproduced the approved SHA-256. Stable v0.1.0 remains unchanged. P10-00 integrated; P10-01 integrated alpha, not released or closed.
+
+See [native runtime ledger](P10_01_RUNTIME.md): 18/18 behavioral cases PASS, both controls content PASS (2/2); CTRL02 observed routing PASS in both trials (only requesting-code-review in Sources), native target invocation evidenced for AC01 (targeted repeat)/06/07/08/09/10/11a/11b/12/16; AC11 both variants PASS; original AC01 Deep Research trial remains confounded, but repeat supplies Sources evidence; AC02–05, AC13–15 and AC17–18 invocation UNKNOWN, CTRL01 non-invocation UNKNOWN. Installed artifact digest and exact session binding unverified. All planned behavioral cases evaluated. On 2026-12-05 the owner accepted the successful behavioral results and directed test closure without further Sources collection or repeats. Behavioral acceptance ACCEPTED; test cycle CLOSED. Missing Sources and CTRL01 non-invocation remain UNKNOWN; installed artifact identity remains unverified. Actual upgrade/rollback NOT RUN and deferred as separate lifecycle/release-readiness matters, not behavioral acceptance blockers. Stable release and final stage closure remain separate. No new merge, publication, Marketplace change or P10-02 authorization follows from this acceptance.
+
+
+## P10 roadmap amendment — DSH integration (2026-12-05)
+
+The owner approved the roadmap amendment on 2026-12-05: insert P10-02 (DSH integration) after P10-01; former P10-02–P10-09 become P10-03–P10-10, with target releases shifted by one minor version. Existing skill technical IDs and historical evidence IDs remain unchanged. This is a planning decision only; execution, candidate acceptance, integration and publication require separate authorization.
+
+- P10-02: DSH Integration & Distribution, planned `feature/p10-02-dsh-integration`, proposed `0.3.0-alpha.1`, target `0.3.0`, 26 skills, high priority. DSH-01–DSH-12 and acceptance gates are recorded in [P10 development plan](P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution).
+- Planned end state: 32 skills (six new, three extended), nine skill development stages plus one host expansion stage; target `0.11.0`. DSH is a planned target, not an installed or verified host. The existing OpenAI distribution and stable v0.1.0 remain unchanged.
+- Documentation-only amendment authorized on `docs/p10-01-runtime-evidence`; preserve the native ledger and all previous evidence. At the amendment checkpoint, the next cases were P10-01 AC16 and CTRL02 (subsequently completed; see owner acceptance and test closure above); no P10-02 implementation, new merge, release, tag, Marketplace change or cleanup authorized by this amendment.

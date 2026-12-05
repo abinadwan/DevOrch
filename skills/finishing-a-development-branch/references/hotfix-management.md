@@ -1,0 +1,9 @@
+# Hotfix management
+
+Establish the affected deployed/released version, immutable tag/commit and artifact evidence; a current development branch may include unrelated changes. Verify actual supported release branches, maintenance policy, incident scope, compatibility contract and authority. If the released baseline cannot be verified, block definitive hotfix execution.
+
+Plan a narrowly scoped change from the affected released baseline (or verified equivalent maintenance ref); keep unrelated development changes and user work intact. Propose an isolated hotfix branch/workspace only within authorized scope. Do not reset, discard, silently cherry-pick or change branch targets. Route diagnosis and implementation to the relevant skills, and independent review/verification to their owners.
+
+Classify the actual change under [semantic versioning](semantic-versioning.md); urgency does not make incompatible behavior a patch. Record candidate version, migration, tests against the affected release, deployment risk and release notes. Example: a compatible correction for production 1.2.3 with ongoing 1.3.0 work may target 1.2.4 on the verified release line, not pull unrelated 1.3.0 features into production.
+
+Plan separately any backport/forward-port to supported maintenance branches and develop. Inspect target refs, dependency differences, conflict risk and applicable checks; get distinct integration authorization for each operation. Do not assume the hotfix has propagated from its publication. Follow [release execution](release-execution.md) and [branch integration](branch-integration.md) for authorized actions and readback. Record actual release and propagation outcomes separately. Rollback, emergency bypass and cleanup are not implicit; follow approved recovery procedures and obtain required authority.
