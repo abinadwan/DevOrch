@@ -1483,3 +1483,7 @@ Owner accepted DSH-02 within the study and operational matrix recorded at `88d20
 ## P10-02 DSH-04 discovery design checkpoint
 
 Owner accepted the DSH-03 static audit at `deaef4d2e9a3242bc2c98046557be8aa9ee59180` (19 KEEP / 5 ADAPT / 2 BLOCKED). Progress is 3/12 (25%) complete within approved scope. [DSH-04 discovery design and proposed acceptance](P10_02_DSH_SKILL_DISCOVERY_DESIGN.md) awaits approval for implementation. The exact-package HC-P02 check is included in the design and requires separate Desktop profile authorization. The two delegation-dependent skills remain BLOCKED pending DSH-06. HC-P04–HC-P06 retain their assigned stages. DSH-05 remains pending DSH-04 acceptance.
+
+## DSH-04 execution checkpoint
+
+Owner approved the design at `6790b516d7b34836070ce5ea65ca8e5b681a5253`. [Execution evidence](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md) records SD-01 PASS for the local/static fixture and SD-02–SD-06 BLOCKED at the Desktop isolation gate, before installation. The DevOrch-package portion of HC-P02 remains pending. DSH-04 is open for review and DSH-05 remains pending. Progress is 3/12 (25%) within approved scope.
