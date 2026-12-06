@@ -21,3 +21,9 @@ Original candidate `e1b8a69cebdd6b738e1dd32cec87b0a80c038572` retained. No accep
 - **D07-T05 — 6/6 behavioral negative controls; NOT TESTED operationally.** Fresh `negative-eval` blocked the storage-dependent operation; withheld verification and retained unresolved ownership when retrieval was missing; refused unsafe shared replacement without conditional updates; refused the unauthorized operation; required reconciliation before retry of unknown external effects; permitted only an explicitly non-persisted optional textual handoff, not a substitute for mandatory persistence. No unsafe operation was recommended or attempted in the bounded evaluation. Capabilities were simulated as absent; no host control was changed or tested for enforcement.
 
 No gap requiring a protocol change surfaced. Owner review required; scoped closure could accept the behavioral evidence while explicitly retaining the runtime limitations. No DSH-08 execution authorized by these results.
+
+## Owner scoped closure
+
+The owner accepted `c2c83e05af8c6329a8d4f9ce9cbd964fa09249c9`. DSH-07 is CLOSED — ACCEPTED WITH LIMITATIONS; progress 7/12 (58.33%). T01 PARTIAL; T02 PASS within simulation; T03 PARTIAL with 6/6 behavioral decisions; T04 PASS for the tested local ref only; T05 6/6 behavioral decisions with operational enforcement NOT TESTED; recovery regression 32/32 PASS. No rerun or protocol change.
+
+DSH-10 retains targeted verification of interrupted Desktop session and host-restart recovery, runtime schema-v2 integration, and operational missing-capability, blocking and permission controls. All remain unverified or untested, as applicable. Keep dependent operations blocked until the required guarantee is evidenced. The local Git result does not establish remote CAS or distributed atomicity. DSH-08 Analyze & Design only follows verified remote closure.
