@@ -23,12 +23,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ChatGPT-target-10A37F?style=flat-square" alt="ChatGPT target platform" />
-  <img src="https://img.shields.io/badge/Codex-target-412991?style=flat-square" alt="Codex target platform" />
-  <img src="https://img.shields.io/badge/Claude-install%20%26%20update%20tested-D97757?style=flat-square" alt="Claude installation and update tested by maintainer" />
-  <img src="https://img.shields.io/badge/DSH-in%20development-EAB308?style=flat-square" alt="DSH integration in development" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub" />
+  <img src="assets/badges/openai.svg" alt="ChatGPT and Codex target platforms" />
+  <img src="assets/badges/claude.svg" alt="Claude installation and update tested by maintainer" />
+  <img src="assets/badges/dsh.svg" alt="DSH integration in development" />
 </p>
+
+<p align="center"><sub>Platform marks belong to their respective owners. <a href="assets/badges/PROVENANCE.md">Artwork sources and notices</a>.</sub></p>
 
 **AI-assisted software engineering orchestration for ChatGPT and Codex, with maintainer-tested skill import and update in Claude.**
 
