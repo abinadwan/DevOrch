@@ -93,3 +93,7 @@ Owner accepted the qualified lifecycle evidence and closed P10-01. The latest st
 ## P10-02 DSH-01 research checkpoint (2026-12-06)
 
 Owner approved preliminary DSH-D01–D10 architecture. DSH-01 pinned-source research and limited 26/26 frontmatter checks recorded in [P10_02_DSH_RESEARCH.md](P10_02_DSH_RESEARCH.md). Exact DSH reference dsh-v0.2.2-rc.5 at `9c2670d3bce5275e0d1610272958121af87787bb`; triage model invocation is disabled by existing metadata. DSH-01 research complete within scope, owner review pending. DSH-02 capability matrix and DSH-03 full skill audit next; adapter, dependency and runtime verification remain open. No implementation, candidate bump, merge, publication or Marketplace change authorized. Stable v0.2.0 and 26 skills unchanged.
+
+## P10-02 DSH-02 capability checkpoint (2026-12-06)
+
+Owner directed research continuation. [Host capability matrix](P10_02_DSH_CAPABILITY_MATRIX.md) covers 14 capabilities across ChatGPT/Codex/DSH, with pinned source contracts and separate runtime limitations. DSH-01 research progression authorized, final material/dependency rights audit deferred; DSH-02 source/design matrix complete, PARTIAL pending actual DSH session preflight HC-P01–P03. No DSH runtime tests executed. Next: obtain qualified owner review and actual session observations; static DSH-03 audit may proceed on the qualified checkpoint, carrying runtime uncertainty. DSH-04+ implementation requires separate approval. No version, skill, release, Marketplace or host configuration changes.
