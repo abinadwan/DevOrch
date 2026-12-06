@@ -107,3 +107,7 @@ Windows DSH Desktop `0.2.2-rc.5` was tested in a fresh session against evidence 
 Owner accepted DSH-02 within the study and operational matrix recorded at `88d2058074a8404fab3e01ca788e6637e98187f4`, including its partial outcomes and limitations. The canonical DevOrch-package portion of HC-P02 moves to DSH-04. HC-P04 stays in DSH-06, HC-P05 in DSH-07 and HC-P06 in DSH-08/09/10.
 
 [DSH-03 skill compatibility audit](P10_02_DSH_SKILL_AUDIT.md) covers all 26 skills at the approved source tree. **19 KEEP / 5 ADAPT / 2 BLOCKED.** Scope progress is 3/12 deliverables complete (25%), with DSH-03 awaiting owner acceptance and the first two tasks scoped complete (2/12, 16.67%). DSH-04–DSH-12 are pending. The next gate is owner acceptance of DSH-03 before DSH-04 design. Stable v0.2.0 remains the project baseline.
+
+## P10-02 DSH-04 discovery design checkpoint
+
+Owner accepted the DSH-03 static audit at `deaef4d2e9a3242bc2c98046557be8aa9ee59180` (19 KEEP / 5 ADAPT / 2 BLOCKED). Progress is 3/12 (25%) complete within approved scope. [DSH-04 discovery design and proposed acceptance](P10_02_DSH_SKILL_DISCOVERY_DESIGN.md) awaits approval for implementation. The exact-package HC-P02 check is included in the design and requires separate Desktop profile authorization. The two delegation-dependent skills remain BLOCKED pending DSH-06. HC-P04–HC-P06 retain their assigned stages. DSH-05 remains pending DSH-04 acceptance.
