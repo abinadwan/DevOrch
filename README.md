@@ -26,6 +26,7 @@
   <img src="https://img.shields.io/badge/ChatGPT-target-10A37F?style=flat-square" alt="ChatGPT target platform" />
   <img src="https://img.shields.io/badge/Codex-target-412991?style=flat-square" alt="Codex target platform" />
   <img src="https://img.shields.io/badge/Claude-install%20%26%20update%20tested-D97757?style=flat-square" alt="Claude installation and update tested by maintainer" />
+  <img src="https://img.shields.io/badge/DSH-in%20development-EAB308?style=flat-square" alt="DSH integration in development" />
   <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub" />
 </p>
 
@@ -37,8 +38,25 @@ DevOrch is a portable collection of 26 modular engineering skills for requiremen
 
 > The stable v0.1.0 was the initial public skill-pack release, not a certification of host platforms or production environments. All 26 per-skill review dispositions were completed within qualified scopes. Source verification, package integrity, actual host behavior and distribution authorization are separate. See [Review](docs/REVIEW.md).
 
+## DSH integration — in development
+
+[![DSH development progress](https://img.shields.io/badge/DSH%20progress-5%2F12%20%2841.67%25%29-EAB308?style=flat-square)](docs/P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution)
+
+**5 of 12 stages accepted within scope (41.67%)** · Target release: `0.3.0` (planned)
+
+`█████░░░░░░░`
+
+- DSH-01–DSH-05: accepted within documented scopes and limitations.
+- DSH-06 — Execution & Isolation: next.
+- DSH-07–DSH-12: pending.
+
+DSH support is experimental and under active development, not part of the stable v0.2.0 distribution. Final package, lifecycle, regression and acceptance checks remain open.
+
+See [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution) and [current project state](docs/PROJECT_STATE.md).
+
 ## Contents
 
+- [DSH integration status](#dsh-integration--in-development)
 - [Features](#features)
 - [Development workflow](#development-workflow)
 - [Architecture](#architecture)
@@ -205,6 +223,7 @@ The [marketplace catalog](.agents/plugins/marketplace.json) pins the approved re
 | ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. | Maintainer-tested native archive update 0.2.0-alpha.1 to 0.2.0; in-place downgrade rejected by host. |
 | Codex | Maintainer-accepted v0.1.0 installation and fresh v0.2.0 Marketplace installation with exact published source pin. | Stable-to-stable installed upgrade and rollback not tested. |
 | Claude | Maintainer-reported successful ZIP import. | Maintainer-reported successful update to 0.1.0 (2026-12-03). |
+| DSH (in development) | Experimental fixture tested on DSH Desktop `0.2.2-rc.5` (Windows), with scoped limitations. | Final distribution lifecycle and upgrade/rollback verification pending. |
 
 For manual installation or upgrade, use the verified built ZIP from [DevOrch v0.2.0 ZIP](https://github.com/abinadwan/DevOrch/releases/download/v0.2.0/devorch-0.2.0.zip), not the generated source archive. These are scoped compatibility observations, not independent installed-byte verification or certification of every skill or host. Actual host capabilities, permissions and activation remain host-dependent. See [Installation and upgrade policy](docs/UPGRADING.md) for the approved decisions, host procedures, migration, data preservation, rollback and deferred checks.
 
