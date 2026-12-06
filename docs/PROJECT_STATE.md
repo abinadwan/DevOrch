@@ -89,3 +89,7 @@ The owner approved the roadmap amendment on 2026-12-05: insert P10-02 (DSH integ
 ## P10-01 closure / P10-02 entry (2026-12-06)
 
 Owner accepted the qualified lifecycle evidence and closed P10-01. The latest stable release and Marketplace pin remain v0.2.0; no new version or skill changes. Earlier pending-stage statements are historical. Next eligible work: P10-02 DSH-01 research and licensing, then capability and compatibility analysis and design decisions under the approved [plan](P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution). No DSH implementation, installation, candidate bump, publication or new Marketplace change authorized by closure. Documentation integration requires the normal PR gates.
+
+## P10-02 DSH-01 research checkpoint (2026-12-06)
+
+Owner approved preliminary DSH-D01–D10 architecture. DSH-01 pinned-source research and limited 26/26 frontmatter checks recorded in [P10_02_DSH_RESEARCH.md](P10_02_DSH_RESEARCH.md). Exact DSH reference dsh-v0.2.2-rc.5 at `9c2670d3bce5275e0d1610272958121af87787bb`; triage model invocation is disabled by existing metadata. DSH-01 research complete within scope, owner review pending. DSH-02 capability matrix and DSH-03 full skill audit next; adapter, dependency and runtime verification remain open. No implementation, candidate bump, merge, publication or Marketplace change authorized. Stable v0.2.0 and 26 skills unchanged.

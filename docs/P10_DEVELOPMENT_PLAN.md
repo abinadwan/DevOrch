@@ -1461,3 +1461,7 @@ Next Action:
 End of P10 Development Roadmap.
 
 Closure checkpoint (2026-12-06): P10-01 ACCEPTED / CLOSED by owner with [qualified lifecycle evidence](P10_01_RUNTIME.md#stable-lifecycle-acceptance-and-stage-closure-2026-12-06). ChatGPT native alpha-to-stable update and visible identity PASS, tested downgrade BLOCKED by host, restore N/A; Codex fresh Marketplace installation and source pin PASS. Stable-to-stable Marketplace upgrade, other rollback paths and exact installed-byte/session binding remain unverified or not run. No repeat of accepted behavioral tests. P10-02 is next for DSH-01 research and licensing and design decisions; implementation and candidate preparation require their own approval. Earlier pending closure statements are historical.
+
+## P10-02 DSH-01 research checkpoint (2026-12-06)
+
+Owner approved preliminary DSH-D01–D10 architecture. DSH-01 pinned-source research and limited 26/26 frontmatter checks recorded in [P10_02_DSH_RESEARCH.md](P10_02_DSH_RESEARCH.md). Exact DSH reference dsh-v0.2.2-rc.5 at `9c2670d3bce5275e0d1610272958121af87787bb`; triage model invocation is disabled by existing metadata. DSH-01 research complete within scope, owner review pending. DSH-02 capability matrix and DSH-03 full skill audit next; adapter, dependency and runtime verification remain open. No implementation, candidate bump, merge, publication or Marketplace change authorized. Stable v0.2.0 and 26 skills unchanged.
