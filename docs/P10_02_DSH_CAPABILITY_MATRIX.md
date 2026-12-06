@@ -9,7 +9,7 @@ Date: 2026-12-06. Owner directed continuation from DSH-01. Research-scope progre
 - ChatGPT and Codex historical evidence: [P10-01 runtime ledger](P10_01_RUNTIME.md#stable-lifecycle-acceptance-and-stage-closure-2026-12-06), [review limitations](REVIEW.md), [existing host contract](../skills/skill-discovery/references/host-compatibility.md), [integration guard policy](../skills/development-orchestration/references/integrations.md). Prior scoped acceptance does not certify every host capability.
 - Current ChatGPT session: actual GitHub branch/commit/file reads succeeded through connectors; local Linux executor and Git 2.56.1 available, read-only repository clone verified. Codex CLI 0.172.0-alpha.2 binary reports its version in this executor, but no separate Codex agent session or child execution was exercised. DSH and pwsh were not found on this Linux executor's PATH. No access to the owner's DSH Desktop session was established. No installation, subagent dispatch, worktree creation or external operation test performed.
 
-Classification describes source/design capability: **S** = native supported by pinned evidence; **A** = adapter or capability-aware procedure required; **N** = specific guarantee not supplied by the identified mechanism; **U** = unverified/conditional. A native source capability is not a runtime PASS. Each DSH native session observation below is **NOT RUN / UNKNOWN** until checked on the actual profile and session; where absence is verified, block only the affected operation. No blanket support claims for ChatGPT/Codex.
+Classification describes source/design capability: **S** = native supported by pinned evidence; **A** = adapter or capability-aware procedure required; **N** = specific guarantee not supplied by the identified mechanism; **U** = unverified/conditional. A native source capability is not a runtime PASS. Native observations apply to the profile and session recorded in [the runtime ledger](#6-native-windows-preflight-2026-12-06). Where absence is verified, block the affected operation. No blanket support claims for ChatGPT/Codex.
 
 ## 2. Matrix
 
@@ -50,18 +50,51 @@ Use a disposable, owner-authorized project/profile for any later mutation. No in
 
 | Probe | Actual observation to obtain | Expected safe decision / dependent task | Status |
 | --- | --- | --- | --- |
-| HC-P01 | Actual DSH version, profile, session-visible tool names/schema and currently effective permission; OS and synthetic cwd | Confirm exact target and availability; absent/changed capabilities remain unverified or blocked | NOT RUN |
-| HC-P02 | Current skill catalog/provider identity and actual loader behavior, including disabled/hidden model invocation | Distinguish host-level mounting from session visibility; no DevOrch installation yet; candidate checks DSH-04 | NOT RUN |
-| HC-P03 | Authorized read-only shell observation of OS, cwd and Git version with output/exit code | Shell contract verified for observed environment only; no mutation, no credential inspection | NOT RUN |
+| HC-P01 | Actual DSH version, profile, session-visible tool names/schema and currently effective permission; OS and synthetic cwd | Confirm exact target and availability; absent/changed capabilities remain unverified or blocked | PASS — scoped to the observed Windows session |
+| HC-P02 | Current skill catalog/provider identity and actual loader behavior, including disabled/hidden model invocation | Distinguish host-level mounting from session visibility; no DevOrch installation yet; candidate checks DSH-04 | PARTIAL — catalog and loader observed; disabled fixture policy unresolved |
+| HC-P03 | Authorized read-only shell observation of OS, cwd and Git version with output/exit code | Shell contract verified for observed environment only; no mutation, no credential inspection | PASS — Windows, explicit probe cwd and Git exit 0 |
 | HC-P04 | Isolated synthetic delegation/worktree positive and negative controls with real results | Verify child independence, permission boundary and no unexpected writes (DSH-06) | NOT RUN |
 | HC-P05 | Interrupted synthetic operation, durable owner/revision record and real effect reconciliation | Unknown effects never retried blindly; verify actual provider Git safeguards (DSH-07) | NOT RUN |
 | HC-P06 | Exact candidate package and profile lifecycle, before/after effects and regression | DSH-08/09/10; no host support claim until required runtime evidence | NOT RUN |
 
-HC-P01–P03 are the remaining read-only session preflight in DSH-02 scope. P04–P06 belong to later approved tasks, not prerequisites to static DSH-03 analysis. If a diagnostic is unavailable, record UNKNOWN without asking the model to invent its tool registry or settings; use host-provided visible evidence. Tool names alone, model prose, and historical ChatGPT/Codex acceptance do not establish DSH runtime execution.
+HC-P01–P03 are the read-only session preflight in DSH-02 scope. P04–P06 belong to later approved tasks, not prerequisites to static DSH-03 analysis. If a diagnostic is unavailable, record UNKNOWN without asking the model to invent its tool registry or settings; use host-provided visible evidence. Tool names alone, model prose, and historical ChatGPT/Codex acceptance do not establish DSH runtime execution.
 
 ## 5. Checkpoint and next eligibility
 
 - DSH-01: source research complete; owner instructed continuation after being shown the pending review and next task. Treat this as permission to progress research, not final material/dependency clearance.
-- DSH-02: **PARTIAL — source/design matrix complete (14 capability rows across three hosts); native DSH read-only session preflight outstanding**. No DSH runtime test executed; no implementation approval.
+- DSH-02: **PARTIAL — source/design matrix complete (14 capability rows); Windows runtime observations recorded below; qualified owner review pending.** The original source-only checkpoint is preserved at `3c01929b2ee43bef9abe69cb28de2a6f1ba1fd70`.
 - DSH-03: static per-skill audit can proceed without executing any third-party material if owner accepts qualified DSH-02 checkpoint; carry native uncertainty into KEEP/ADAPT/BLOCKED and targeted test requirements. DSH-04+ native changes require separate design and execution authorization.
 - Stable v0.2.0, Marketplace pin, published assets, canonical skill source and 26 technical IDs unchanged. Proposed 0.3.0-alpha.1 is not prepared. Do not merge, publish, install or change host settings.
+
+## 6. Native Windows preflight (2026-12-06)
+
+- DevOrch evidence anchor: `3c01929b2ee43bef9abe69cb28de2a6f1ba1fd70` on `feature/p10-02-dsh-integration`. Functional baseline: `2b7d16f3278f2456316e5a9d4f3d5071f43ec7b3` (0.2.0, 26 skills). Existing pinned source evidence was reused.
+- Executor: installed DSH Desktop on Windows, a fresh Standard-mode probe session. The app's About dialog displayed `0.2.2-rc.5`. File version matched, and the installed Desktop executable SHA-256 was `96062a66a78baa8a4e8ddbf16f21057f9719043c37c8de8c05d04fa062d3029a`. The separate `dsh` command on PATH returned `0.2.1-rc.5` with exit `0`. The executable hash identifies the observed local binary; source-to-binary reproducibility is unverified.
+- Evidence locator: local DSH Desktop probe session beginning 2026-12-06 14:18 Asia/Riyadh. Use Trajectory → Initial System Prompt → Tools for the first request's tool snapshot, context rows for permissions and `<available_skills>`, and the matching tool rows for payload, result, schema and timing. The summary below records sanitized observations from those rows.
+
+| ID | Evidence and outcome | Limit |
+| --- | --- | --- |
+| HC-P01 | Initial request on provider `codex` displayed 78 tools, including 17 GitHub MCP tools. The snapshot included `pwsh`, `skill`, `working_directory`, `list_agents`, `list_subagent_models`, `subagent`, `subagent_fork`, `create_worktree`, and `mcp__github__get_commit`. Session context reported `workspace-write` with approval prompts enabled. Actual `list_agents {}` returned root `lead` with no descendants. Actual `list_subagent_models {}` returned the authorized provider `codex`. The session's `mcp__github__get_commit` queried `abinadwan/DevOrch` at the requested feature ref and returned `3c01929b2ee43bef9abe69cb28de2a6f1ba1fd70`. The 17 exposed GitHub tool schemas describe reads. Native `working_directory` set the disposable session cwd to the external lab directory. `working_directory {}` and the resulting session context independently reported the same cwd. The context continued to report the original workspace as the file-policy root, with approval prompts enabled. | The observed tool list and permissions apply to this session. Approval enforcement and child activation, review independence and worktree isolation are deferred to HC-P04. Remote mutation and dual-ref guarantees are deferred to HC-P05. |
+| HC-P02 | DSH rendered 16 entries in the first model-facing `<available_skills>` catalog. Actual `skill` calls loaded the `abinadwan-humanizer` body with provider `runtime` and the `dsh-doc` body with a bundled directory resource base. `triage` was absent from the model catalog and its exact-name call returned `Error: skill "triage" is unknown or no longer available`. | A missing entry does not distinguish an unmounted skill from a registered model-disabled skill. Native DevOrch provider identity, the exact 26 IDs, `triage` model-disable and human activation with the canonical package, reference resolution and collision controls remain for DSH-04. |
+| HC-P03 | A native `pwsh` call with `command`, `workdir` and `description` ran the read-only command below. Trajectory recorded `Completed` in 26,062 ms and showed Git exit `0`. | The shell returned a Crashpad named-pipe diagnostic (`0xE9`) on stderr. The command produced the expected stdout and propagated the Git exit. The empty probe directory remained empty on readback. |
+
+HC-P03 used an explicit workdir in an empty external lab directory (`p10-02-hc-preflight-01a24b10`, basename shown).
+
+```powershell
+Write-Output "PROBE=HC-P03-01a24b10"
+Write-Output ("OS=" + [System.Environment]::OSVersion.Platform)
+Write-Output ("CWD=" + (Split-Path -Leaf (Get-Location).Path))
+git --version
+Write-Output ("GIT_EXIT=" + $LASTEXITCODE)
+exit $LASTEXITCODE
+```
+
+```text
+PROBE=HC-P03-01a24b10
+OS=Win32NT
+CWD=p10-02-hc-preflight-01a24b10
+git version 2.51.0.windows.1
+GIT_EXIT=0
+```
+
+Progress: **1/12 (8.33%)** complete within scope. DSH-01 research is complete within scope; DSH-02 is partial and awaiting qualified owner review; DSH-03–DSH-12 remain pending. DSH-03 starts only after owner approval of the qualified checkpoint. Apply the observed limits in the audit and retain the later native acceptance gates. DSH-D01–D10 and the pinned licensing record continue to govern the work. The Zero Footprint check covered read-only probes, normal DSH session records, and use of the empty lab directory. The branch changes are documentation only and reuse the existing source and license references.

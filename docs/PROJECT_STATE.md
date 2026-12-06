@@ -97,3 +97,7 @@ Owner approved preliminary DSH-D01–D10 architecture. DSH-01 pinned-source rese
 ## P10-02 DSH-02 capability checkpoint (2026-12-06)
 
 Owner directed research continuation. [Host capability matrix](P10_02_DSH_CAPABILITY_MATRIX.md) covers 14 capabilities across ChatGPT/Codex/DSH, with pinned source contracts and separate runtime limitations. DSH-01 research progression authorized, final material/dependency rights audit deferred; DSH-02 source/design matrix complete, PARTIAL pending actual DSH session preflight HC-P01–P03. No DSH runtime tests executed. Next: obtain qualified owner review and actual session observations; static DSH-03 audit may proceed on the qualified checkpoint, carrying runtime uncertainty. DSH-04+ implementation requires separate approval. No version, skill, release, Marketplace or host configuration changes.
+
+## P10-02 DSH-02 native preflight checkpoint (2026-12-06)
+
+Windows DSH Desktop `0.2.2-rc.5` was tested in a fresh session against evidence anchor `3c01929b2ee43bef9abe69cb28de2a6f1ba1fd70`. [native DSH-02 runtime evidence](P10_02_DSH_CAPABILITY_MATRIX.md#6-native-windows-preflight-2026-12-06) records HC-P01 (PASS), HC-P02 (PARTIAL) and HC-P03 (PASS). Progress: 1/12 (8.33%) complete within scope. DSH-02 awaits qualified owner review; DSH-03–DSH-12 remain pending. Next eligible action after approval: static KEEP / ADAPT / BLOCKED audit of 26 canonical skills, carrying forward the open native checks. Stable v0.2.0 and DSH-D01–D10 remain the governing baseline.
