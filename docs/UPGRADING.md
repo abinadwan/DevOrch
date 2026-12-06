@@ -21,8 +21,8 @@ Owner-approved decisions UP-D01–UP-D10. Current stable release: [v0.2.0](https
 
 | Host | Installation | Upgrade |
 | --- | --- | --- |
-| ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. Eligible workspace marketplace import is a separate administrator-controlled route. | Native update available in the tested context; formal upgrade acceptance deferred. |
-| Codex | Marketplace installation of v0.1.0 accepted by maintainer; displayed version, DevOrch identity, 26 skills and repository link checked. | Marketplace refresh/update procedure documented; actual version-to-version upgrade deferred until a subsequent release. |
+| ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. Eligible workspace marketplace import is a separate administrator-controlled route. | Maintainer-tested personal plugin update 0.2.0-alpha.1 to 0.2.0 via Upload new version; in-place downgrade rejected by the host. |
+| Codex | Marketplace installation of v0.1.0 previously accepted; fresh v0.2.0 installation displayed version, catalog devorch and exact published source commit. | Stable-to-stable installed upgrade and rollback not tested; fresh installation is not upgrade evidence. |
 | Claude | Maintainer-reported successful ZIP import. | Maintainer-reported successful update to 0.1.0 on 2026-12-03. |
 
 These are scoped maintainer observations, not independent verification of installed file hashes, universal host availability, or functional certification of every skill. Runtime permissions and actual activation remain host-dependent. No new installation tests are performed for this documentation update.
@@ -53,6 +53,8 @@ Compare the complete digest to the official release record; a mismatch blocks in
 ### ChatGPT
 
 For a personal archive-based installation, use the plugin import/update interface available in the account, selecting the complete verified package and the existing DevOrch identity where supported. Do not assume a marketplace listing will migrate a personal installation. If the native update option is unavailable, use the supported manual route only after checking data preservation and obtaining authorization.
+
+Maintainer-tested personal plugin update (2026-12-06): Plugins > DevOrch > Edit > ellipsis beside Save and publish > Upload new version; select the verified complete ZIP. The existing 0.2.0-alpha.1 installation was updated to 0.2.0 and the UI displayed 26 skills and Integration & Release Management. The attempted older archive upload was rejected with a manifest version bump requirement (current version 0.2.0). Do not spoof a version to bypass the host. Reinstallation as a rollback alternative is untested and may change host identity or lose settings/associations; do not delete an existing installation without explicit approval and verified preservation/recovery options.
 
 For an eligible managed workspace, an administrator can use **Admin Console → Plugins → Add → Import marketplace** with repository `https://github.com/abinadwan/DevOrch`, empty Path and branch `main`. Use the workspace's native sync and deployment controls; eligibility, access policies and availability vary. Workspace sync does not establish that each user's installed instance has changed.
 
@@ -87,7 +89,7 @@ Download the built ZIP from the official release, verify its digest and follow t
 - Check that user-owned project data and records remain intact. Verify the changed behavior with a targeted, authorized smoke check; do not repeat unaffected historical skill reviews.
 - If the host does not expose required evidence, record the limitation instead of claiming a successful upgrade. If an update has an unknown outcome, inspect actual installed state before retrying.
 - Rollback: stop using the affected changed version; identify the previously verified release and restore it through the host's supported downgrade/import mechanism if available, with explicit authorization. Verify the restored identity, version and data. If downgrade or data restoration is unsupported, report the blocker; never promise or force rollback.
-- The published v0.1.0 and v0.2.0 ZIPs were downloaded from their public release URLs. Both matched their recorded SHA-256 digests, passed ZIP integrity checks and contained the devorch manifest with the expected version and 26 skills. The v0.1.0 ZIP remains available as a rollback input where the host can import it. Native Marketplace upgrade from v0.1.0 to v0.2.0, rollback and installed artifact verification are tracked separately and remain open.
+- The published v0.1.0 and v0.2.0 ZIPs were downloaded from their public release URLs. Both matched their recorded SHA-256 digests, passed ZIP integrity checks and contained the devorch manifest with the expected version and 26 skills. The v0.1.0 ZIP remains available as a rollback input where the host can import it. Native stable-to-stable Marketplace upgrade, rollback by reinstallation and exact installed-byte verification remain untested or unverified. The tested ChatGPT in-place downgrade route is blocked by the host. The owner accepted P10-01 closure with these limitations on 2026-12-06; see [runtime ledger](P10_01_RUNTIME.md#stable-lifecycle-acceptance-and-stage-closure-2026-12-06).
 
 ## Maintainer release and Marketplace sequencing
 

@@ -82,3 +82,17 @@ The owner accepted the successful test results and directed closure rather than 
 | Real provider execution and side effects | NOT VERIFIED | Outside fictional decision tests; no operational safety claim |
 
 Owner acceptance does not convert missing evidence or unexecuted tests into PASS, establish exact loaded bytes, or independently verify real provider actions. No further behavioral testing is scheduled. Stable release, lifecycle disposition for release readiness, final stage closure, and authorization for P10-02 remain separate matters. This closure does not grant new merge, publication, tag, Marketplace or cleanup authority.
+
+## Stable lifecycle acceptance and stage closure (2026-12-06)
+
+Release: [v0.2.0](https://github.com/abinadwan/DevOrch/releases/tag/v0.2.0), commit `dbf1002ebf008988226162c4ff5e842e97b77345`, official ZIP SHA-256 `41777d108503f875bb5d92f1627ad011621df13212ade927b6a688193e8e0968`. The stable catalog pins this commit. The maintainer supplied UI observations and reported the update procedure; raw screenshots and private conversation details are not published.
+
+| ID | Scope and observed evidence | Disposition |
+| --- | --- | --- |
+| RT-01 | ChatGPT displayed DevOrch, 0.2.0, 26 skills, Integration & Release Management, developer and Developer Tools category. | PASS — visible identity only |
+| RT-02 | Maintainer reported updating the existing personal plugin from 0.2.0-alpha.1 to 0.2.0 via Plugins > DevOrch > Edit > ellipsis beside Save and publish > Upload new version; resulting version and skill count visible. | PASS — reported native archive update, not stable-to-stable Marketplace upgrade |
+| RT-03 | Attempted older archive upload; host rejected it with a manifest version bump requirement and current version 0.2.0. | BLOCKED — tested in-place downgrade route; not a DevOrch failure |
+| RT-04 | No successful downgrade; restoration unnecessary. | N/A — no downgrade to restore |
+| RT-05 | Maintainer reported fresh Codex Marketplace installation; UI displayed version 0.2.0, catalog devorch, developer abinadwan, category Developer Tools, official repository and exact published source SHA. | PASS — fresh installation and visible source pin; not upgrade from 0.1.0 |
+
+Owner accepted P10-01 closure on 2026-12-06 with these qualified results. Stable-to-stable Marketplace upgrade, downgrade by reinstallation, other host rollback paths and exact installed-byte/session binding remain NOT RUN or UNVERIFIED as applicable; user data preservation across destructive reinstallation is not established. No deletion, reinstall, version spoofing or repeated behavioral tests required for this closure. This is acceptance of scoped evidence and limitations, not universal host certification. P10-01 ACCEPTED / CLOSED; P10-02 is next for research and design decisions, not implementation approval. Integration of this documentation remains subject to repository gates.

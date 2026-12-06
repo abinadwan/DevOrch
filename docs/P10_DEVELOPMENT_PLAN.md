@@ -1323,8 +1323,8 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Phase | Version | Status |
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
-| P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; native lifecycle verification and stage closure pending |
-| P10-02 | 0.3.0 | PLANNED — host expansion |
+| P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; qualified lifecycle evidence ACCEPTED; stage CLOSED |
+| P10-02 | 0.3.0 | NEXT — research and design; implementation not started |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
 | P10-05 | 0.6.0 | PLANNED |
@@ -1459,3 +1459,5 @@ Next Action:
 ---
 
 End of P10 Development Roadmap.
+
+Closure checkpoint (2026-12-06): P10-01 ACCEPTED / CLOSED by owner with [qualified lifecycle evidence](P10_01_RUNTIME.md#stable-lifecycle-acceptance-and-stage-closure-2026-12-06). ChatGPT native alpha-to-stable update and visible identity PASS, tested downgrade BLOCKED by host, restore N/A; Codex fresh Marketplace installation and source pin PASS. Stable-to-stable Marketplace upgrade, other rollback paths and exact installed-byte/session binding remain unverified or not run. No repeat of accepted behavioral tests. P10-02 is next for DSH-01 research and licensing and design decisions; implementation and candidate preparation require their own approval. Earlier pending closure statements are historical.
