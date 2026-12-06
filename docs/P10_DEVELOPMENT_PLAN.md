@@ -1487,3 +1487,5 @@ Owner accepted the DSH-03 static audit at `deaef4d2e9a3242bc2c98046557be8aa9ee59
 ## DSH-04 execution checkpoint
 
 Owner approved the design at `6790b516d7b34836070ce5ea65ca8e5b681a5253`. [Execution evidence](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md) records SD-01 PASS for the local/static fixture and SD-02–SD-06 BLOCKED at the Desktop isolation gate, before installation. The DevOrch-package portion of HC-P02 remains pending. DSH-04 is open for review and DSH-05 remains pending. Progress is 3/12 (25%) within approved scope.
+
+The owner subsequently authorized DSH-04 execution on the current shared Desktop `desktop` profile and waived independent isolation and pre-test backup/restore, accepting the residual risk of hidden collisions. See the [execution ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#superseding-execution-authorization). No clean-install, independent isolation, upgrade or rollback claim follows; DSH-05 remains gated on owner acceptance.

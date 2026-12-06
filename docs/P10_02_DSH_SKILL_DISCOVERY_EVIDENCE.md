@@ -24,3 +24,36 @@ Read-only inspection of the installed ASAR (package entrypoint `lib/main.js`) co
 Zero Footprint observed for this attempt: filesystem fixture effects were confined to the external lab, and five sampled personal DSH manifest/config/lock paths matched their baseline hashes or absence afterward. The 16 staged deletions in DevOrch-Private were preserved. This evidence does not cover effects of a future install or removal. GitHub changes record evidence only.
 
 Proposed follow-up for owner review: qualify the exact installed build in a disposable Windows VM or separate Windows test account with an independently verified offline startup path and a different Electron state root, DSH home and backend profile. Capture effective roots and process identity before any package mutation. Verify that the host-provided filesystem export resolves from the installed fixture without adding a network dependency. If supported mounting or offline startup fails, bring that specific contract conflict back for review. Retain the approved collision and invocation checks. DSH-04 stays open, DSH-05 remains pending and both delegation skills stay BLOCKED until DSH-06. Progress remains 3/12 (25%).
+
+## Owner decision — shared-profile test strategy
+
+The owner explicitly withdrew the independent Windows VM prerequisite for this DSH-04 run and authorized testing in the current DSH Desktop `0.2.2-rc.5` profile `desktop`. This supersedes the isolation gate above for this run only; it does not establish independent isolation or a clean install.
+
+Before installation, inventory and capture the current bundles, providers, skills and relevant settings; prepare a secure local backup and verify a safe restoration procedure; qualify name/provider collisions; and match the exact approved fixture SHA-256. Keep backup contents and secrets outside Git and the evidence ledger. If any prerequisite is unknown, stop before mutation.
+
+Use official DSH management for the owned fixture only. Preserve unrelated extensions, settings and user projects; do not bypass security or Single Instance. Retain SD-01 evidence. Execute SD-02–SD-06 only where the approved controls can be exercised without modifying unrelated extensions or leaving residue; stop on unexpected effects or unresolvable conflicts. Remove the owned bundle and compare resulting profile, provider and project state with baseline. Record all observations as shared-profile runtime evidence, not independent isolation or clean installation. No merge, release, version change or DSH-05 before owner review.
+
+### Superseding execution authorization
+
+The owner expressly waived independent isolation, the backup/restore prerequisite, and proof of absence of hidden collisions before install. The previous preflight below is historical. Authorized operations are native install, activation, disable, re-enable, and removal of the exact fixture, and synthetic invocation tests using the current model provider. Stop on unexpected effects or unprovable winning identity. Do not create collisions in the shared profile, change other providers, approve build hooks, or bypass host controls. Results are shared-profile runtime evidence only; clean install, isolation, upgrade and rollback remain separate.
+
+### Shared-profile preflight (historical)
+
+The owner-supplied original archive was readable at the authorized path and matched the recorded SHA-256, 2,351,285 bytes and 172 entries. This is an identity check, not a rerun of SD-01. Read-only Plugin Manager inventory and session-visible skills supplied partial baseline evidence. Presence and SHA-256 were checked for the profile manifest, lockfile, pnpm workspace configuration, and both Cordis configuration layers; the profile compatibility override file was absent. No profile file contents are recorded here.
+
+A scoped check from the pinned checkout found no project `.dsh/skills` or `.agents/skills` root, no default DSH-home skill root, and no fixture ID matching a direct entry name in the default Agents-home skill root (nine entries, no reparse points). This is a path-name check only: it does not rule out an entry backed by different frontmatter, a custom root, or a runtime registration. The session-visible skill catalog and bundle listing do not establish all human-only, shadowed, and preset/runtime providers. A secure backup with a verified recovery procedure for the live profile has not been established. The installed manager documents limited rollback for some install failures, not a complete recovery guarantee after activation or removal. At that historical preflight, no installation, activation or removal was attempted. SD-01 remains PASS in its original scope.
+
+### Authorized shared-profile run
+
+The exact fixture SHA-256 was checked at use. Native DSH `plugin_manager` ran on Desktop `0.2.2-rc.5`, profile `desktop`. No model skill was loaded or submitted after the stop condition.
+
+| ID | Expected | Observed evidence and side effects | Result |
+|---|---|---|---|
+| SD-01 | Approved static and local fixture contract | Original PASS retained; archive identity checked, not a test rerun. | PASS (local/static) |
+| SD-02 | Admit and activate the exact bundle; prove provider, root and 26/25 counts | `install_bundle` on the local archive returned `devorch@0.2.0`, `enabled: true`, `application: applied`, pnpm exit 0. Session skill catalog gained fixture names. However pnpm reported `Packages: +1 -33` and `- DevOrch 0.0.0` as well as `+ devorch 0.2.0`; this unexpected output triggered stop and cleanup. The output alone does not prove a pre-existing bundle was removed. Provider/export resolution, absolute root and exact counts were not verified. Manifest and lockfile changed during install. | PARTIAL |
+| SD-03 | Native loads with canonical bodies and reference resolution | Not executed after the stop; no provider/resource/body evidence or load effects. | BLOCKED |
+| SD-04 | Model refusal and human `/triage` with canonical provenance | No invocation attempted after the stop; no invocation effects. | BLOCKED |
+| SD-05 | Winning provider and provenance for all 26 names | Zero of 26 individually verified; no artificial collisions introduced. Earlier partial baseline remains applicable. | BLOCKED |
+| SD-06 | Install, activate, disable, re-enable, remove and verify | Disable and re-enable skipped after the stop. Official `remove_bundle` for `devorch` returned `application: applied`, pnpm exit 0. Session catalog withdrew fixture names; fresh-session absence not independently tested. Readback found zero case-insensitive matching dependency or selection entries. All five sampled profile hashes (manifest, lock, pnpm workspace and two Cordis layers) matched preflight. Native operation logs were reported; cache/install-tree residue and full restoration were not verified. No manual deletion. | PARTIAL |
+
+Recommendation: NO-GO for DSH-04 acceptance on this evidence. Before any retry, explain the package manager removal report and qualify a supported way to avoid unrelated dependency changes in the shared profile. This is not clean-install, isolation, upgrade, or rollback evidence. No writes to user projects were made by the test commands; the public checkout received only these authorized documentation changes, and the private staged deletion count remained 16. No DSH-05 progression.

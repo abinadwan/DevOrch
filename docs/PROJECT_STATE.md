@@ -115,3 +115,7 @@ Owner accepted the DSH-03 static audit at `deaef4d2e9a3242bc2c98046557be8aa9ee59
 ## DSH-04 execution checkpoint
 
 Owner approved the design at `6790b516d7b34836070ce5ea65ca8e5b681a5253`. [Execution evidence](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md) records SD-01 PASS for the local/static fixture and SD-02–SD-06 BLOCKED at the Desktop isolation gate, before installation. The DevOrch-package portion of HC-P02 remains pending. DSH-04 is open for review and DSH-05 remains pending. Progress is 3/12 (25%) within approved scope.
+
+### Owner decision — shared Desktop test scope
+
+The owner superseded the independent-VM prerequisite for this DSH-04 run only. The current DSH Desktop `0.2.2-rc.5` shared profile `desktop` is authorized for official fixture installation, enable/disable and removal. The owner waived isolation, backup and restore rehearsal and accepted residual hidden-collision risk, subject to the stop conditions in the [discovery evidence ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-decision--shared-profile-test-strategy). This is shared-profile runtime evidence, not a clean-install or independent-isolation result. SD-01 remains PASS (local/static); authorized runtime execution yielded SD-02 and SD-06 PARTIAL and SD-03–SD-05 BLOCKED after an unexpected package-manager removal report. Official fixture removal was applied and five sampled profile files matched baseline; full restoration is unverified. DSH-04 remains OPEN (3/12, 25%); DSH-05, merge, publication and version changes remain gated.
