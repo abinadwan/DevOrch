@@ -130,4 +130,4 @@ Owner closed DSH-04 as ACCEPTED WITH LIMITATIONS; progress 4/12 (33.33%). SD-01/
 
 ### DSH-05 candidate checkpoint
 
-Owner approved DSH05-D01–D03. The candidate is limited to capability-based guidance in the orchestration entrypoint and integration reference. See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). DSH-05 awaits final owner review; progress stays 4/12 (33.33%). DSH-06 not started; deferred DSH-09 gates unchanged.
+Owner approved DSH05-D01–D03. The candidate is limited to capability-based guidance in the orchestration entrypoint and integration reference. See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). The owner accepted implementation `6f12d8f17db0135010fdae796acbb15a8c5a399f`; DSH-05 is CLOSED — ACCEPTED WITH LIMITATIONS, progress 5/12 (41.67%). Targeted live ChatGPT/Codex behavioral verification was NOT RUN and is required in DSH-10. Deferred DSH-09 gates are unchanged. Next: DSH-06 study/design only after publication of this checkpoint to the feature branch.

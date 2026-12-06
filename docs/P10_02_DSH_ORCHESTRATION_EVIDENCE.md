@@ -1,6 +1,6 @@
 # DSH-05 — Orchestration adaptation candidate
 
-Owner approved DSH05-D01–D03 on baseline `8a1aae17d1a9d8d9acc04c4a98ac5050bd397f7e`. Candidate awaiting owner acceptance; progress remains 4/12 (33.33%).
+Owner approved DSH05-D01–D03 on baseline `8a1aae17d1a9d8d9acc04c4a98ac5050bd397f7e`. The owner accepted implementation candidate `6f12d8f17db0135010fdae796acbb15a8c5a399f` with limitations: integration regression 34/34 PASS, structural checks 9/9 PASS, and native Windows local execution PASS within the observed scope. Independent live ChatGPT/Codex behavior was NOT RUN; DSH-10 must exercise the affected shared routes on each actual host before final acceptance. DSH-05 is CLOSED — ACCEPTED WITH LIMITATIONS; progress 5/12 (41.67%). The owner authorized a one-operation ordinary fast-forward push to the feature branch, accepting the residual race without claiming CAS or changing integration policy.
 
 | Decision | Candidate change | Verification and limits |
 |---|---|---|
