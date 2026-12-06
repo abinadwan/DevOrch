@@ -202,8 +202,8 @@ The [marketplace catalog](.agents/plugins/marketplace.json) pins the approved re
 
 | Host | Installation evidence | Upgrade evidence |
 | --- | --- | --- |
-| ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. | Native update available; formal upgrade test deferred. |
-| Codex | Maintainer-accepted Marketplace installation of v0.1.0; version, DevOrch identity, 26 skills and repository link checked. | Catalog pins v0.2.0; native installed upgrade and rollback verification remains open. |
+| ChatGPT | Maintainer-tested personal plugin installation; cloud availability confirmed in the maintainer's environment. | Maintainer-tested native archive update 0.2.0-alpha.1 to 0.2.0; in-place downgrade rejected by host. |
+| Codex | Maintainer-accepted v0.1.0 installation and fresh v0.2.0 Marketplace installation with exact published source pin. | Stable-to-stable installed upgrade and rollback not tested. |
 | Claude | Maintainer-reported successful ZIP import. | Maintainer-reported successful update to 0.1.0 (2026-12-03). |
 
 For manual installation or upgrade, use the verified built ZIP from [DevOrch v0.2.0 ZIP](https://github.com/abinadwan/DevOrch/releases/download/v0.2.0/devorch-0.2.0.zip), not the generated source archive. These are scoped compatibility observations, not independent installed-byte verification or certification of every skill or host. Actual host capabilities, permissions and activation remain host-dependent. See [Installation and upgrade policy](docs/UPGRADING.md) for the approved decisions, host procedures, migration, data preservation, rollback and deferred checks.

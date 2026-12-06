@@ -12,7 +12,7 @@ Current source: 0.2.0 (published stable [v0.2.0](https://github.com/abinadwan/De
 
 ## P10 — Skill Expansion & Consolidation
 
-Status: PROVISIONALLY APPROVED (2026-12-04); roadmap amendment approved 2026-12-05. P10-00 integrated; P10-01 stable v0.2.0 published, behavioral tests owner-accepted and closed (18/18 acceptance IDs, 2/2 controls PASS; evidence limitations retained), native upgrade and rollback verification and stage closure pending; P10-02 and later phases planned. See the full [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md). The owner will discuss and finalize each applicable decision at execution time. No skill changes or new releases are authorized by recording this roadmap.
+Status: PROVISIONALLY APPROVED (2026-12-04); roadmap amendment approved 2026-12-05. P10-00 integrated; P10-01 stable v0.2.0 published, behavioral tests owner-accepted and closed (18/18 acceptance IDs, 2/2 controls PASS; evidence limitations retained), qualified lifecycle evidence accepted and stage closed by owner on 2026-12-06 (host downgrade restriction and unverified paths retained); P10-02 next for research and design; later phases planned. See the full [P10 development plan](docs/P10_DEVELOPMENT_PLAN.md). The owner will discuss and finalize each applicable decision at execution time. No skill changes or new releases are authorized by recording this roadmap.
 
 | Phase | Skill | Action | Target Version | Skills |
 |---|---|---|---|---:|
