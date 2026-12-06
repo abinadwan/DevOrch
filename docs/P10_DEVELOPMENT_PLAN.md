@@ -267,7 +267,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Dependencies | P10-01 (closure or separately approved exception) |
 | Skill Count | 26 |
 | Priority | High |
-| Status | PLANNED |
+| Status | DSH-02 accepted within scope. DSH-03 audit delivered for owner review. |
 
 ### الهدف
 
@@ -279,8 +279,8 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 |---|---|---|
 | DSH-01 | Research & licensing | تثبيت إصدار DSH ومصدره وCommit SHA، مراجعة توافق صيغة SKILL.md، مواصفات الحزمة والتراخيص على مستوى المواد؛ عدم نسخ أو تشغيل مواد غير معتمدة. |
 | DSH-02 | Host capability matrix | مصفوفة ChatGPT/Codex/DSH للتحميل والتنفيذ والتفويض والعزل والاستعادة وضمانات Git؛ التحقق من قدرات الجلسة الفعلية بدل افتراضها من أسماء الأدوات. |
-| DSH-03 | Skill compatibility audit | فحص المهارات الـ26 ومراجعها ومساراتها والاعتماديات والتعليمات الخاصة بالمضيف؛ KEEP/ADAPT/BLOCKED لكل مهارة مع تحديد الاختبارات المتأثرة. |
-| DSH-04 | Skill discovery | تحديث host-compatibility.md واختبار skill-filesystem وcustomSkillDirs أو .dsh/skills/ بموافقة صريحة؛ اكتشاف مستوى واحد وشجرة كاملة، وتحميل development-orchestration وskill-discovery من المسار الصحيح وحل المراجع بينهما، مع كشف تعارض الأسماء والنسخ. |
+| DSH-03 | Skill compatibility audit | [تقرير المهارات الـ26](P10_02_DSH_SKILL_AUDIT.md) بتصنيف KEEP/ADAPT/BLOCKED، وملفات التأثير والاختبارات المطلوبة. نتائج التدقيق بانتظار الاعتماد. |
+| DSH-04 | Skill discovery | تحديث host-compatibility.md واختبار skill-filesystem وcustomSkillDirs أو .dsh/skills/ بموافقة صريحة؛ اكتشاف مستوى واحد وشجرة كاملة، وتحميل development-orchestration وskill-discovery من المسار الصحيح وحل المراجع بينهما، مع كشف تعارض الأسماء والنسخ. يشمل الجزء المرحّل من HC-P02 على حزمة DevOrch الفعلية وسياسة استدعاء triage. |
 | DSH-05 | Orchestration adaptation | تكييف development-orchestration/SKILL.md وreferences/integrations.md لتوجيه التنفيذ بحسب القدرات المتاحة: skill، subagent، pwsh على Windows، create_worktree عند الحاجة؛ Codex اختياري عند توفره وليس شرطًا للاختبارات المحلية. تحقق من أسماء الأدوات وعقودها قبل الاعتماد. |
 | DSH-06 | Execution, delegation & isolation | تشغيل اختبار محلي حقيقي، تفويض مراجعة مستقلة وفحص العزل في مشروع اصطناعي مصرح به؛ لا ادعاء بعزل أو استقلالية غير مثبتة. |
 | DSH-07 | Recovery & operation safeguards | اختبار الاستعادة بعد الانقطاع، حفظ ملكية المهمة، التحقق من الآثار قبل إعادة المحاولة، وضمانات المصدر/الهدف والعمليات الذرية عند توفرها؛ منع العمليات غير الآمنة عند غياب الضمانات. |
@@ -1473,3 +1473,9 @@ See [Host capability matrix](P10_02_DSH_CAPABILITY_MATRIX.md): 14 source/design 
 ## P10-02 DSH-02 native preflight checkpoint (2026-12-06)
 
 Windows DSH Desktop `0.2.2-rc.5` was tested in a fresh session against evidence anchor `3c01929b2ee43bef9abe69cb28de2a6f1ba1fd70`. [native DSH-02 runtime evidence](P10_02_DSH_CAPABILITY_MATRIX.md#6-native-windows-preflight-2026-12-06) records HC-P01 (PASS), HC-P02 (PARTIAL) and HC-P03 (PASS). Progress: 1/12 (8.33%) complete within scope. DSH-02 awaits qualified owner review; DSH-03–DSH-12 remain pending. Next eligible action after approval: static KEEP / ADAPT / BLOCKED audit of 26 canonical skills, carrying forward the open native checks. Stable v0.2.0 and DSH-D01–D10 remain the governing baseline.
+
+## P10-02 DSH-03 compatibility checkpoint (2026-12-06)
+
+Owner accepted DSH-02 within the study and operational matrix recorded at `88d2058074a8404fab3e01ca788e6637e98187f4`, including its partial outcomes and limitations. The canonical DevOrch-package portion of HC-P02 moves to DSH-04. HC-P04 stays in DSH-06, HC-P05 in DSH-07 and HC-P06 in DSH-08/09/10.
+
+[DSH-03 skill compatibility audit](P10_02_DSH_SKILL_AUDIT.md) covers all 26 skills at the approved source tree. **19 KEEP / 5 ADAPT / 2 BLOCKED.** Scope progress is 3/12 deliverables complete (25%), with DSH-03 awaiting owner acceptance and the first two tasks scoped complete (2/12, 16.67%). DSH-04–DSH-12 are pending. The next gate is owner acceptance of DSH-03 before DSH-04 design. Stable v0.2.0 remains the project baseline.
