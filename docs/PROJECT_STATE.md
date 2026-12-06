@@ -126,4 +126,8 @@ The owner accepted the shared-profile run as interim evidence only. The read-onl
 
 ### DSH-04 closure
 
-Owner closed DSH-04 as ACCEPTED WITH LIMITATIONS; progress 4/12 (33.33%). SD-01/03 and scoped SD-06 remain PASS; SD-02/04/05 remain PARTIAL. Read-only review confirmed fixture human `/triage` injection provenance. The [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) records the DSH-09 sequencing exception. Next: DSH-05 study/design only, with implementation gated by owner approval. Merge, publication and version changes remain gated.
+Owner closed DSH-04 as ACCEPTED WITH LIMITATIONS; progress 4/12 (33.33%). SD-01/03 and scoped SD-06 remain PASS; SD-02/04/05 remain PARTIAL. Read-only review confirmed fixture human `/triage` injection provenance. The [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) records the DSH-09 sequencing exception. At closure, DSH-05 study/design was next. Merge, publication and version changes remain gated.
+
+### DSH-05 candidate checkpoint
+
+Owner approved DSH05-D01–D03. The candidate is limited to capability-based guidance in the orchestration entrypoint and integration reference. See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). DSH-05 awaits final owner review; progress stays 4/12 (33.33%). DSH-06 not started; deferred DSH-09 gates unchanged.

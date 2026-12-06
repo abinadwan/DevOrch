@@ -267,7 +267,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Dependencies | P10-01 (closure or separately approved exception) |
 | Skill Count | 26 |
 | Priority | High |
-| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 design next. Progress: 4/12 (33.33%). |
+| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 candidate awaiting owner acceptance. Progress: 4/12 (33.33%). See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). |
 
 ### الهدف
 
@@ -1439,7 +1439,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ## 33. Current Checkpoint
 
-**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); 4/12 (33.33%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure). DSH-05 study/design only; implementation requires approval.
+**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 candidate awaiting owner acceptance; 4/12 (33.33%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). DSH-06 has not started.
 
 **Historical controlled retry:** The owner closed the historical package manager investigation and authorized a bounded retry. [Retry evidence](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#controlled-shared-profile-runtime-continuation): SD-01 PASS retained, SD-02/04/05 PARTIAL, SD-03/06 PASS within observed scope, fixture removed. No DSH-05 progression.
 
