@@ -267,7 +267,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Dependencies | P10-01 (closure or separately approved exception) |
 | Skill Count | 26 |
 | Priority | High |
-| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 candidate awaiting owner review. Progress: 5/12 (41.67%). See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). |
+| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 design next. Progress: 6/12 (50%). See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). |
 
 ### الهدف
 
@@ -1324,7 +1324,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
 | P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; qualified lifecycle evidence ACCEPTED; stage CLOSED |
-| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 candidate awaiting owner review; 5/12 (41.67%) |
+| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 design next; 6/12 (50%) |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
 | P10-05 | 0.6.0 | PLANNED |
@@ -1439,7 +1439,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ## 33. Current Checkpoint
 
-**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 candidate awaiting owner review; 5/12 (41.67%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). DSH-06 has not started.
+**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 design next; 6/12 (50%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). See the [DSH-06 closure and deferred verification](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure). DSH-07 is design-only pending approval.
 
 **Historical controlled retry:** The owner closed the historical package manager investigation and authorized a bounded retry. [Retry evidence](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#controlled-shared-profile-runtime-continuation): SD-01 PASS retained, SD-02/04/05 PARTIAL, SD-03/06 PASS within observed scope, fixture removed. No DSH-05 progression.
 

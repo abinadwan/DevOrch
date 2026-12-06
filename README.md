@@ -40,15 +40,15 @@ DevOrch is a portable collection of 26 modular engineering skills for requiremen
 
 ## DSH integration — in development
 
-[![DSH development progress](https://img.shields.io/badge/DSH%20progress-5%2F12%20%2841.67%25%29-EAB308?style=flat-square)](docs/P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution)
+[![DSH development progress](https://img.shields.io/badge/DSH%20progress-6%2F12%20%2850%25%29-EAB308?style=flat-square)](docs/P10_DEVELOPMENT_PLAN.md#8-p10-02--dsh-integration--distribution)
 
-**5 of 12 stages accepted within scope (41.67%)** · Target release: `0.3.0` (planned)
+**6 of 12 stages accepted within scope (50%)** · Target release: `0.3.0` (planned)
 
-`█████░░░░░░░`
+`██████░░░░░░`
 
-- DSH-01–DSH-05: accepted within documented scopes and limitations.
-- DSH-06 — Execution & Isolation: next.
-- DSH-07–DSH-12: pending.
+- DSH-01–DSH-06: accepted within documented scopes and limitations.
+- DSH-07 — Recovery and operation safeguards: design next.
+- DSH-08–DSH-12: pending.
 
 DSH support is experimental and under active development, not part of the stable v0.2.0 distribution. Final package, lifecycle, regression and acceptance checks remain open.
 

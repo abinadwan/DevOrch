@@ -130,4 +130,8 @@ Owner closed DSH-04 as ACCEPTED WITH LIMITATIONS; progress 4/12 (33.33%). SD-01/
 
 ### DSH-05 candidate checkpoint
 
-Owner approved DSH05-D01–D03. The candidate is limited to capability-based guidance in the orchestration entrypoint and integration reference. See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). The owner accepted implementation `6f12d8f17db0135010fdae796acbb15a8c5a399f`; DSH-05 is CLOSED — ACCEPTED WITH LIMITATIONS, progress 5/12 (41.67%). Targeted live ChatGPT/Codex behavioral verification was NOT RUN and is required in DSH-10. Deferred DSH-09 gates are unchanged. DSH-06 subsequently entered authorized Build & Test at `7b086bd813ab31ce8f34991a451c7e744b0162ac`. See [runtime evidence](P10_02_DSH_EXECUTION_EVIDENCE.md). The scoped candidate awaits owner review; progress remains 5/12 (41.67%).
+Owner approved DSH05-D01–D03. The candidate is limited to capability-based guidance in the orchestration entrypoint and integration reference. See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). The owner accepted implementation `6f12d8f17db0135010fdae796acbb15a8c5a399f`; DSH-05 is CLOSED — ACCEPTED WITH LIMITATIONS, progress 5/12 (41.67%). Targeted live ChatGPT/Codex behavioral verification was NOT RUN and is required in DSH-10. Deferred DSH-09 gates are unchanged. DSH-06 subsequently entered authorized Build & Test at `7b086bd813ab31ce8f34991a451c7e744b0162ac`. See [runtime evidence](P10_02_DSH_EXECUTION_EVIDENCE.md). The scoped candidate was submitted at 5/12 (41.67%).
+
+### DSH-06 scoped closure
+
+Owner accepted `529f726de3ba589e0081baffbc628ab859847431`. DSH-06 is CLOSED — ACCEPTED WITH LIMITATIONS; progress 6/12 (50%). See the [closure evidence](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure) for path restrictions and the approved DSH-07/10 deferrals. DSH-09 obligations remain unchanged. DSH-07 design only follows verified feature-branch readback.
