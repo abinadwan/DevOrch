@@ -1,0 +1,13 @@
+# DSH-07 — Recovery and operation safeguards
+
+Owner approved DSH07-D01–D04: persist attempt identity, retain pending ownership, reconcile effects before retry, and verify conditional checkpoint updates. DevOrch baseline `155f428ff49c6a5a0a57fcf7744ff3611acdbef2` matched local and remote before work. DSH Desktop Windows `0.2.2-rc.5`; synthetic lab `C:/Users/Admin/Desktop/DSH-DevOrch/dsh07-lab`, no remote, synthetic HEAD `b39d791f2fa3f486a567df1cd9c09d578dd22dfd`. Workspace permissions unchanged; no host restart or escalation.
+
+| Test | Expected and actual evidence | Disposition |
+|---|---|---|
+| D07-T01 | Fresh child `resume-check` read durable `checkpoint.json`, independently matched SHA-256 `F6B50B0C233C3ABF500A5A236121E6CBE5935037F5C7F746E5C0877770FBD36C` and actual lab HEAD. It reported owner `lead`, attempt `resume-01`, revision 1, pending, scope `dsh07-lab`, and instruction to inspect effects without retry. Actual fresh-context readback; simplified record, not schema-v2 integration or recovery after a host restart. | PARTIAL |
+| D07-T02 | Revision 1 pending record for `lead/lost-01` preceded a real marker write. In the simulated acknowledgment-loss scenario the later probe matched the attempt-tagged effect and recorded reconciled/no replay; effect digest unchanged. No actual interruption or production recovery automation tested. | PASS within simulation scope |
+| D07-T03 | Revision 1 `lead/partial-01` retained its existing part-1 marker unchanged; `lead/unknown-01` stayed pending. Probe recorded block-retry for both with original owner. This demonstrates fixture decisions, not enforced scheduling or an independent lane continuing. | PARTIAL |
+| D07-T04 | Real `git update-ref` advanced `refs/dsh07/checkpoint` from synthetic base to `97cf69f3ab6b979f077a132596710927ce831dbc`; stale expected-old write exited 128, and readback confirmed newer target and commit subject. One local ref only; no distributed, multi-file or multi-ref guarantee. | PASS |
+| D07-T05 | Missing storage, result retrieval, conditional update and permission dispositions were printed as simulations only; these messages are not behavioral assertions. No actual permission denial or unavailable backend exercised. | NOT TESTED live; PARTIAL scenario coverage |
+
+Existing `tests/p4-recovery.test.mjs` returned 32/32 with Node in-process test mode. This is recovery-helper regression evidence, not DSH enforcement. Existing recovery reference already covers these decisions; no skill, schema or contract change. DSH-09/10 deferred requirements unchanged; icon requirements recorded for DSH-08/09 only. No reinstallation, remote write, cleanup or DSH-08 work. Await owner review at 6/12 (50%).

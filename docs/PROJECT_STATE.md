@@ -134,4 +134,8 @@ Owner approved DSH05-D01–D03. The candidate is limited to capability-based gui
 
 ### DSH-06 scoped closure
 
-Owner accepted `529f726de3ba589e0081baffbc628ab859847431`. DSH-06 is CLOSED — ACCEPTED WITH LIMITATIONS; progress 6/12 (50%). See the [closure evidence](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure) for path restrictions and the approved DSH-07/10 deferrals. DSH-09 obligations remain unchanged. DSH-07 design only follows verified feature-branch readback.
+Owner accepted `529f726de3ba589e0081baffbc628ab859847431`. DSH-06 is CLOSED — ACCEPTED WITH LIMITATIONS; progress 6/12 (50%). See the [closure evidence](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure) for path restrictions and the approved DSH-07/10 deferrals. DSH-09 obligations remain unchanged. DSH-07 design followed verified feature-branch readback.
+
+### DSH-07 candidate checkpoint
+
+Owner approved DSH07-D01–D04 and D07-T01–T05 at `155f428ff49c6a5a0a57fcf7744ff3611acdbef2`. See [recovery evidence](P10_02_DSH_RECOVERY_EVIDENCE.md). Awaiting acceptance; progress remains 6/12 (50%). DSH-08 has not started. Owner approved `assets/composer-icon.png` (128 × 128 RGBA PNG, 10,085 bytes, actual transparency): DSH-08 must wire both icon fields, include the asset in `files`, and verify packed path, bytes, size and provenance; DSH-09 must verify the actual Plugin Manager entry and details rendering without fallback or metadata errors. No icon binding or packaging performed. Existing DSH-09/10 obligations remain.
