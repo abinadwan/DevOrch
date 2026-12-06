@@ -267,7 +267,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Dependencies | P10-01 (closure or separately approved exception) |
 | Skill Count | 26 |
 | Priority | High |
-| Status | DSH-02 accepted within scope. DSH-03 audit delivered for owner review. |
+| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 design next. Progress: 4/12 (33.33%). |
 
 ### الهدف
 
@@ -285,7 +285,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | DSH-06 | Execution, delegation & isolation | تشغيل اختبار محلي حقيقي، تفويض مراجعة مستقلة وفحص العزل في مشروع اصطناعي مصرح به؛ لا ادعاء بعزل أو استقلالية غير مثبتة. |
 | DSH-07 | Recovery & operation safeguards | اختبار الاستعادة بعد الانقطاع، حفظ ملكية المهمة، التحقق من الآثار قبل إعادة المحاولة، وضمانات المصدر/الهدف والعمليات الذرية عند توفرها؛ منع العمليات غير الآمنة عند غياب الضمانات. |
 | DSH-08 | Independent distribution package | بناء حزمة DSH مستقلة من شجرة المهارات المشتركة، مع package.json وdsh.bundle.patch وcordis.patch.yml إذا أكد البحث مواصفاتها؛ تضمين المراجع والأصول اللازمة والإشعارات القانونية والمخزون والبصمات. لا تحويل plugin.json إلى Manifest خاص بـ DSH، ولا تغيير صيغة توزيعة OpenAI لأجل التحميل. |
-| DSH-09 | Native lifecycle tests | اختبار التثبيت النظيف والتحميل والتفعيل والتحديث والرجوع والإزالة، حفظ إعدادات وبيانات المستخدم، والتحقق من الهوية الفعلية للحزمة وإزالة آثارها المملوكة فقط. |
+| DSH-09 | Native lifecycle tests | اختبار التثبيت النظيف والتحميل والتفعيل والتحديث والرجوع والإزالة، حفظ إعدادات وبيانات المستخدم، والتحقق من الهوية الفعلية للحزمة وإزالة آثارها المملوكة فقط. على بصمة حزمة التوزيع النهائية: إثبات الفائز ومصدره لكل مهارة، والتحقق من التعارضات دون استبدال صامت في بيئة مناسبة، وغياب المهارات في جلسة جديدة بعد الإزالة، وسلامة الاعتماديات قبل/بعد. إثبات حقن `/triage` عند الحاجة لقبول المرشح النهائي؛ ثبت مصدره للعينة فقط. ترحيل معتمد لا يلغي بوابات القبول. |
 | DSH-10 | Regression & platform verification | فحوصات بنيوية وتوجيه وتكامل وسلوك مستهدفة عبر ChatGPT وCodex وDSH، وفحوصات التغليف الإلزامية Windows/Linux؛ المحافظة على مسارات الاستيراد الحالية الموثقة (بما فيها Claude ضمن حدود التحقق السابق). |
 | DSH-11 | Documentation & discoverability | دليل تثبيت واستخدام وتحديث وإزالة، مصفوفة القدرات والقيود والإصدارات المختبرة، تحديث README وقنوات اكتشاف DSH المتاحة وشارة توافق بعد إثبات الدعم؛ لا نشر أو ادعاء اعتماد قبل الموافقة. |
 | DSH-12 | Independent acceptance & closure | مراجعة مستقلة للأدلة والتراخيص والحزم والضمانات؛ اعتماد المرشح ثم الدمج والنشر والتحقق والإغلاق عبر البوابات المعتمدة، بتصاريح منفصلة. |
@@ -1324,7 +1324,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
 | P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; qualified lifecycle evidence ACCEPTED; stage CLOSED |
-| P10-02 | 0.3.0 | NEXT — research and design; implementation not started |
+| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 design next; 4/12 (33.33%) |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
 | P10-05 | 0.6.0 | PLANNED |
@@ -1438,6 +1438,14 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 ---
 
 ## 33. Current Checkpoint
+
+**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); 4/12 (33.33%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure). DSH-05 study/design only; implementation requires approval.
+
+**Historical controlled retry:** The owner closed the historical package manager investigation and authorized a bounded retry. [Retry evidence](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#controlled-shared-profile-runtime-continuation): SD-01 PASS retained, SD-02/04/05 PARTIAL, SD-03/06 PASS within observed scope, fixture removed. No DSH-05 progression.
+
+**Historical investigation state:** The owner accepted the shared-profile observations as interim evidence only. SD-01 remains PASS (local/static), SD-02 and SD-06 PARTIAL, SD-03–SD-05 BLOCKED. The [read-only investigation](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#package-manager-root-cause-investigation) does not qualify an immediate retry. Obtain owner review before reinstalling or advancing.
+
+### Historical checkpoints
 
 Pre-release execution checkpoint (2026-12-05): P10-00 and P10-01 alpha integrated into develop at `98cf1c66d2ad5181b6affaec51c1206847e74430`; see [Project state](PROJECT_STATE.md) and [native runtime ledger](P10_01_RUNTIME.md). Native behavioral content 18/18 PASS and both controls content PASS (2/2); CTRL02 observed routing PASS in both trials. Target Sources evidence 10/19 concrete positive scenarios (AC01 targeted repeat added); activation and artifact-binding gaps remain. AC11 both variants PASS (counted once). Owner accepted behavioral results and closed the test cycle on 2026-12-05; additional Sources collection and repeated tests waived. Exact installed artifact identity remains unverified; actual native upgrade/rollback NOT RUN and deferred as separate lifecycle/release-readiness matters. No further behavioral tests scheduled; release and stage closure remain separate. Stable v0.1.0 unchanged; no new merge or release authorized. The owner approved the DSH roadmap amendment (P10-D13) on 2026-12-05; P10-02 is the next planned phase after P10-01 closure, not authorized for implementation. The original planning checkpoint below is historical.
 
