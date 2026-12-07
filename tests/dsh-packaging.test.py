@@ -3,19 +3,24 @@
 from contextlib import redirect_stderr, redirect_stdout
 import gzip
 import hashlib
-import importlib.util
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tarfile
 import unittest
 from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("verify_dsh", ROOT / "packaging/verify_dsh.py")
-VERIFIER = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(VERIFIER)
+sys.path.insert(0, str(ROOT / "packaging"))
+import verify_dsh as VERIFIER
+
+
+SOURCE = "a" * 40
+UNAPPROVED_SOURCE = "b" * 40
+APPROVED_PIN = json.dumps({"schemaVersion": 1, "sourceCommit": SOURCE}).encode()
 ICON = "assets/composer-icon.png"
 TRIAGE = "skills/triage/SKILL.md"
 
@@ -71,12 +76,30 @@ class VerifierTests(unittest.TestCase):
         }).encode())
         manifest = {"files": sorted(files), **self.manifest}
         files["package.json"] = json.dumps(manifest).encode("utf-8")
-        return pack(files, **kwargs)
+        archive, inventory = pack(files, **kwargs)
+        return archive, {**inventory, "sourceCommit": SOURCE, "version": self.manifest["version"]}
 
-    def check_cli(self, archive, inventory, failure=None):
+    def check_cli(self, archive, inventory, failure=None, *, source_version="0.2.0",
+                  source=None, pin=APPROVED_PIN, expected_reads=None):
         stdout, stderr = io.StringIO(), io.StringIO()
-        with (patch("sys.argv", ["verify_dsh.py", "candidate.tgz", "inventory.json"]),
-              patch.object(Path, "read_bytes", side_effect=[json.dumps(inventory).encode(), archive]),
+        args = ["verify_dsh.py", "candidate.tgz", "inventory.json"]
+        if source is not None:
+            args += ["--source", source]
+        git_outputs = {("show", "HEAD:packaging/p9-source-inventory.json"): pin}
+        for commit in (SOURCE, UNAPPROVED_SOURCE):
+            git_outputs["rev-parse", "--verify", commit + "^{commit}"] = commit.encode()
+            git_outputs["show", commit + ":plugin.json"] = json.dumps(
+                {"name": "devorch", "version": source_version}).encode()
+
+        def git_output(cmd, **_):
+            output = git_outputs[tuple(cmd[2:])]
+            if output is None:
+                raise subprocess.CalledProcessError(128, cmd)
+            return output
+
+        with (patch("sys.argv", args),
+              patch.object(subprocess, "check_output", side_effect=git_output),
+              patch.object(Path, "read_bytes", side_effect=[json.dumps(inventory).encode(), archive]) as read_bytes,
               redirect_stdout(stdout), redirect_stderr(stderr)):
             if failure is None:
                 VERIFIER.main()
@@ -86,9 +109,56 @@ class VerifierTests(unittest.TestCase):
                     VERIFIER.main()
                 self.assertEqual(raised.exception.code, 1)
                 self.assertIn(failure, stderr.getvalue())
+            if expected_reads is not None:
+                self.assertEqual(read_bytes.call_count, expected_reads)
 
     def test_valid_archive(self):
         self.check_cli(*self.payload())
+
+    def test_valid_archive_at_new_source_versions(self):
+        for version in ("0.3.0-alpha.1", "0.3.0"):
+            with self.subTest(version=version):
+                self.manifest["version"] = version
+                self.check_cli(*self.payload(), source_version=version)
+
+    def test_archive_version_must_match_approved_source(self):
+        self.manifest["version"] = "0.3.0"
+        archive, inventory = self.payload()
+        self.check_cli(archive, {**inventory, "version": "0.2.0"}, "archive version does not match")
+        self.check_cli(archive, inventory, "inventory version does not match")
+
+    def test_invalid_canonical_version(self):
+        for version in ("0.3.0-alpha.0", "0.3.0+build.1", "0.03.0"):
+            with self.subTest(version=version):
+                self.manifest["version"] = version
+                self.check_cli(*self.payload(), "invalid canonical version", source_version=version)
+
+    def test_inventory_source_must_match_approved_source(self):
+        archive, inventory = self.payload()
+        self.check_cli(archive, {**inventory, "sourceCommit": UNAPPROVED_SOURCE},
+                       "inventory source does not match", source=SOURCE, expected_reads=1)
+
+    def test_explicit_approved_source(self):
+        self.check_cli(*self.payload(), source=SOURCE)
+
+    def test_unapproved_explicit_source_with_matching_inventory(self):
+        archive, inventory = self.payload()
+        self.check_cli(archive, {**inventory, "sourceCommit": UNAPPROVED_SOURCE},
+                       "explicit source does not match", source=UNAPPROVED_SOURCE, expected_reads=0)
+
+    def test_invalid_explicit_source(self):
+        for source in ("", "HEAD", SOURCE[:12]):
+            with self.subTest(source=source):
+                self.check_cli(*self.payload(), "explicit source does not match", source=source, expected_reads=0)
+
+    def test_missing_or_invalid_approved_source(self):
+        for source in (None, SOURCE):
+            for pin in (None, b"{}", b'{"schemaVersion": 1, "sourceCommit": "HEAD"}',
+                        json.dumps({"schemaVersion": 2, "sourceCommit": SOURCE}).encode(),
+                        json.dumps({"schemaVersion": True, "sourceCommit": SOURCE}).encode()):
+                with self.subTest(source=source, pin=pin):
+                    self.check_cli(*self.payload(), "DSH archive verification failed:",
+                                   source=source, pin=pin, expected_reads=0)
 
     def test_hash_and_member_order(self):
         archive, inventory = self.payload()
@@ -131,7 +201,8 @@ class VerifierTests(unittest.TestCase):
                 del self.files[path]
 
     def test_unexpected_manifest_fields(self):
-        for key, value, error in (("version", "0.2.1", "invalid DSH package identity"),
+        for key, value, error in (("name", "other-package", "invalid DSH package identity"),
+                                  ("private", False, "invalid DSH package identity"),
                                   ("engines", {"dsh": "^0.2.2-rc.5"}, "engines.dsh"),
                                   ("files", ["skills/"], "files must exactly list"),
                                   ("dependencies", {"unexpected": "1.0.0"}, "dependencies and scripts"),

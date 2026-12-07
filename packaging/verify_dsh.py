@@ -7,11 +7,14 @@ import json
 from pathlib import Path
 import re
 import struct
+from subprocess import CalledProcessError
 import tarfile
 import unicodedata
 import zlib
 
 import yaml
+
+from build_candidate import git, is_candidate_version
 
 
 ICON = "assets/composer-icon.png"
@@ -143,12 +146,14 @@ def inspect_tar(tar, entries):
     return files
 
 
-def validate_manifest(files):
+def validate_manifest(files, expected_version):
     for path in (MANIFEST, PATCH, ICON, TRIAGE, ADAPTER, INTEGRITY):
         require(path in files, f"missing required archive member: {path}")
     manifest = load_object(files[MANIFEST], MANIFEST)
-    require(manifest.get("name") == "devorch" and manifest.get("version") == "0.2.0"
-            and manifest.get("private") is True, "invalid DSH package identity")
+    require(manifest.get("name") == "devorch" and manifest.get("private") is True,
+            "invalid DSH package identity")
+    require(manifest.get("version") == expected_version,
+            f"archive version does not match the approved source version {expected_version}")
     engines = manifest.get("engines")
     require(isinstance(engines, dict) and engines.get("dsh") == "0.2.2-rc.5",
             "engines.dsh must be exactly 0.2.2-rc.5")
@@ -269,8 +274,29 @@ def validate_icon(data):
     require(min_alpha < 255 and max_alpha > 0, "PNG icon lacks transparency or visible pixels")
 
 
-def verify(archive, inventory):
+def approved_source_version(requested_source):
+    pin = load_object(git("--no-replace-objects", "show", "HEAD:packaging/p9-source-inventory.json"),
+                      "approved source inventory")
+    source = pin.get("sourceCommit")
+    schema = pin.get("schemaVersion")
+    require(type(schema) is int and schema == 1, "invalid approved source inventory schema")
+    require(isinstance(source, str) and re.fullmatch(r"[0-9a-f]{40}", source), "invalid approved source SHA")
+    require(requested_source is None or requested_source == source,
+            "explicit source does not match the approved source pinned in HEAD")
+    resolved = git("--no-replace-objects", "rev-parse", "--verify", source + "^{commit}").decode("ascii").strip()
+    require(resolved == source, "source SHA must identify a commit directly")
+    manifest = load_object(git("--no-replace-objects", "show", f"{source}:plugin.json"), "canonical plugin.json")
+    version = manifest.get("version")
+    require(is_candidate_version(version), "invalid canonical version")
+    return source, version
+
+
+def verify(archive, inventory, source=None):
+    source, expected_version = approved_source_version(source)
     obj = validate_inventory(inventory.read_bytes())
+    require(obj.get("sourceCommit") == source, "inventory source does not match the approved source")
+    require(obj.get("version") == expected_version,
+            f"inventory version does not match the approved source version {expected_version}")
     data = archive.read_bytes()
     require(len(data) == obj["archiveSize"], "archive size mismatch")
     require(sha256(data) == obj["archiveSha256"], "archive sha256 mismatch")
@@ -280,7 +306,7 @@ def verify(archive, inventory):
     # Allow conventional record padding after the two required zero blocks.
     tar = gunzip(data, payload + 2 * block + tarfile.RECORDSIZE - block)
     files = inspect_tar(tar, entries)
-    validate_manifest(files)
+    validate_manifest(files, expected_version)
     return len(files)
 
 
@@ -288,10 +314,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("inventory", type=Path)
+    parser.add_argument("--source", help="full Git commit SHA that must match the approved source pinned in HEAD")
     args = parser.parse_args()
     try:
-        count = verify(args.archive, args.inventory)
-    except (OSError, ValueError, OverflowError, tarfile.TarError, yaml.YAMLError, zlib.error) as exc:
+        count = verify(args.archive, args.inventory, args.source)
+    except (OSError, ValueError, OverflowError, CalledProcessError, tarfile.TarError, yaml.YAMLError, zlib.error) as exc:
         parser.exit(1, f"DSH archive verification failed: {exc}\n")
     print(f"DSH archive verified: {count} files, 26 skills")
 

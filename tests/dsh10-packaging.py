@@ -57,7 +57,7 @@ def main():
     record = json.loads(inventory.read_bytes())
     require(record['sourceCommit'] == a.source and record['version'] == version, 'TGZ provenance mismatch')
     tgz = out / 'tgz' / record['archive']
-    run(*PY, 'packaging/verify_dsh.py', str(tgz), str(inventory))
+    run(*PY, 'packaging/verify_dsh.py', str(tgz), str(inventory), '--source', a.source)
     with tarfile.open(tgz) as tar:
         names = tar.getnames()
         require({n.split('/')[2] for n in names if re.fullmatch(r'package/skills/[^/]+/SKILL\.md', n)} == ids, 'TGZ skill IDs')
