@@ -145,3 +145,7 @@ The owner deferred README and architecture redesign to DSH-11: professional Engl
 ### DSH-08 development candidate checkpoint
 
 The owner approved DSH08-D01–D06, targeted D08-T01–T05 validation, and the six-blob source inventory repin. See the [packaging evidence](P10_02_DSH_PACKAGING_EVIDENCE.md) for the exact private TGZ, archive checks, Windows-only evidence and outstanding native lifecycle gates. Owner accepted implementation `5457f05f72d2011ce011148738028e53ce60f744` after archive provenance readback against canonical source `fb41698bcf1200a711fdd5dac97903b84b62b465`. DSH-08 is CLOSED — ACCEPTED WITH LIMITATIONS; progress 8/12 (66.67%). Stable v0.2.0 and target v0.3.0 are unchanged. DSH-09 is authorized for Analyze & Design only after remote readback. Linux, symbolic-link and affected regression checks are deferred to DSH-10 as capabilities permit. The DSH-11 redesign remains deferred.
+
+### DSH-09 environment checkpoint
+
+The owner approved controlled verification only in a qualified independent environment. The exact TGZ passed size and digest readback, but an independent Desktop environment was not established. DSH-09 remains OPEN, with native tests blocked and upgrade/rollback design only. See the [lifecycle evidence](P10_02_DSH_LIFECYCLE_EVIDENCE.md). Progress remains 8/12 (66.67%). No profile mutation, DSH-10 work or publication.
