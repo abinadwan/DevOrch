@@ -19,4 +19,56 @@ Current Windows Desktop `0.2.2-rc.5` is the shared `desktop` profile. Read-only 
 
 Propose privately prepared `devorch@0.3.0-alpha.1` and `devorch@0.3.0-alpha.2` (strictly increasing, not reserved). Use an owner-approved accessible private Git origin and identical package subpath, two immutable full commit refs holding the package-ready trees, including generated files. Record both commit IDs and both reference TGZ SHA-256 values after separate approval/build; none exist for this proposed pair yet. Verify that DSH actually saved an eligible pinned Git dependency and reports `update: git`; local TGZ admission does not establish native update eligibility. Install the older version then request the newer with exact pinned origin/path and expected identity. Capture selection, activation and installed bytes for each before/after; preserve unrelated dependency manifests, lock, install-tree evidence and configuration. Requesting the older version via the forward route is expected to be refused and leave state unchanged. No native user-directed downgrade established; HMR update may remove/reinstall the prior package after failure, which is conditional failure recovery, not arbitrary rollback. If separately authorized, test official removal and reinstall of the exact preserved earlier artifact as manual recovery, or restore the qualified guest snapshot. Preserve journal and compare saved/live state before retrying any unknown result. No tags, remote test branches, builds or publication in this checkpoint.
 
-NO-GO for lifecycle execution until an independent environment is available and qualified. Preserve DSH-08/10 obligations. DSH-09 remains open; progress 8/12 (66.67%).
+The independent-environment gate above remains blocked. The owner subsequently authorized the limited shared-profile run below; this does not waive clean installation, independent isolation or deferred lifecycle requirements.
+
+## Shared-profile runtime verification
+
+On Windows Desktop `0.2.2-rc.5`, profile `desktop`, the approved 2,366,146-byte TGZ matched the SHA-256 above. Six unrelated direct dependencies and their selections were recorded, together with 134 observable installed package manifest fingerprints and five profile hashes. No sampled package-management lock/run marker or visible DevOrch package collision was found before install; hidden providers were not ruled out. The current Cordis patch fingerprint, not an earlier historical value, was used. Fingerprints are not backups; official manager recovery is partial.
+
+| Test | Disposition and observed evidence |
+|---|---|
+| D09-T01 | PASS within shared-profile scope: official manager accepted `devorch@0.2.0` and reported `applied` (pnpm exit 0, operation-ouXNmY, no manager warnings or restart required). Saved dependency pointed to the approved TGZ and selection was present. All 175 expected installed files matched the artifact inventory. The details screenshot showed the exact adapter Running; native skill loads corroborated the effective host export resolution, provider registration and absolute installed skill roots. No separate live registry readback. Clean installation and isolation remain BLOCKED. |
+| D09-T02 | PARTIAL: 26/26 canonical entrypoints matched installed bytes, and all 25 expected names appeared in the current model-facing catalog. Native `skill` returned the installed resource bases for `development-orchestration` and `skill-discovery`. Human injection independently identifies `triage` on its human surface. The remaining model-facing names lacked per-name winning-source evidence; catalog visibility is not source identity. A separate cross-cwd resource traversal was not captured in this run. |
+| D09-T03 | PARTIAL overall: model `skill('triage')` explicitly refused model invocation. Maintainer-reported human `/triage` was corroborated by the fresh-session Trajectory, event 11 (installed resource-base injection). Event 170 returned `bug` / `needs-info` with application version, screen, reproduction and error details requested. The final classification step (events 165–170) had no tool call or file modification operation; this does not characterize earlier steps. Synthetic provider/skill conflicts BLOCKED, not attempted. |
+| D09-T04 | NOT RUN; upgrade, rollback and previous-version reinstallation remain outside authorization. Proposed alpha pair remains unreserved. |
+| D09-T05 | PARTIAL: before official removal, 175/175 bytes and exact saved archive source were rechecked, with no sampled active marker. Removal reported `applied`, exit 0 (operation-WqZRUn). Dependency, selection and installed directory disappeared; current catalog withdrew the names. The maintainer verified fresh-session absence of both routing names and `/triage` suggestions only. No separate provider registry inventory or full fresh-session skill enumeration. Four of five profile hashes and all 134 observed package manifest fingerprints matched baseline. Cordis patch changed after removal; full configuration integrity and separate synthetic workspace fingerprint comparison not established. |
+| D09-T06 | PASS within supplied visual scope: owner-supplied Installed and details screenshots show the DevOrch icon, no generic bundle fallback or visible metadata diagnostic, and details show `devorch` v0.2.0, Running adapter and the approved local archive path. Tied to the archive fingerprint and 175 installed hashes above. No claim about hidden diagnostics. Display Name and Description polish deferred to DSH-11; no package change. |
+
+During install only the observed DevOrch manifest was added to the 134-entry package fingerprint set; unrelated declaration/spec and selection comparisons showed no differences. The manifest and lock changed as expected during install and matched baseline afterward. `pnpm-workspace.yaml` and base Cordis also matched afterward. The Cordis patch matched immediately after install but changed by final readback: baseline SHA-256 `9e1bbd086d0dd74e31176b81ff99ad7ab3cf3511fdde8fa71c2482fd111f54f2`, final `a75b0e2e538c155fb515d82e66ec226d62bd464b62ff37e9d12eec5e01d7f681`; no sampled DevOrch text match in final patch. Exact edit and cause are unverified; no restoration, restart, repeat or manual cleanup. Native operation logs remain. This is shared-profile evidence only, not complete restoration or dependency byte integrity. DSH-09 stays open at 8/12 (66.67%); owner review required, no DSH-10.
+
+## Evidence readback after interruption
+
+At resume, the removal log still reported `- devorch 0.2.0`; dependency, selection and install path were absent, with no sampled lock/run marker. All 134 observed unrelated package manifests and four profile fingerprints again matched baseline. The Cordis patch still matched the previously observed post-removal digest (not the pre-install digest). No test or package operation was repeated. The two visual artifacts are retained in the conversation, not in Git: Installed list `sha256:66bf5c6f0259b798a22c19d6eaa612dcda8df42805956415e11f5a9a52cbdd88`; details `sha256:a10cb4f9721808ebc4b86a4bc77591e2284c3345b663f60aa1aa089dbfc4fab6`.
+
+### Skill source matrix
+
+Expected source for each row: `devorch-filesystem`, installed bundle `skills/<ID>/SKILL.md`. All 26 files matched the archive on disk; this does not fill the winning-source column. Visibility refers to the observed model catalog or, for triage, the tested invocation surfaces.
+
+| Technical ID | Visibility | Observed winning source / result |
+|---|---|---|
+| brainstorming | Model | Not verified |
+| codebase-design | Model | Not verified |
+| development-orchestration | Model | Installed DevOrch resource base via native loader — verified |
+| dispatching-parallel-agents | Model | Not verified |
+| domain-modeling | Model | Not verified |
+| executing-plans | Model | Not verified |
+| finishing-a-development-branch | Model | Not verified |
+| handoff | Model | Not verified |
+| improve-codebase-architecture | Model | Not verified |
+| prototype | Model | Not verified |
+| receiving-code-review | Model | Not verified |
+| requesting-code-review | Model | Not verified |
+| retro | Model | Not verified |
+| skill-discovery | Model | Installed DevOrch resource base via native loader — verified |
+| subagent-driven-development | Model | Not verified |
+| systematic-debugging | Model | Not verified |
+| technology-intelligence | Model | Not verified |
+| technology-selection | Model | Not verified |
+| test-driven-development | Model | Not verified |
+| to-tickets | Model | Not verified |
+| triage | Human; model refused | Installed DevOrch resource base in human injection — verified on human surface |
+| using-git-worktrees | Model | Not verified |
+| verification-before-completion | Model | Not verified |
+| wayfinder | Model | Not verified |
+| writing-plans | Model | Not verified |
+| writing-skills | Model | Not verified |
