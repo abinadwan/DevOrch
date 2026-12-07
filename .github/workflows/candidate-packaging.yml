@@ -30,12 +30,23 @@ on:
   push:
     branches: [main, develop]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Validation scope
+        type: choice
+        default: standard
+        options: [standard, dsh10]
+      candidate_sha:
+        description: Exact feature-branch execution commit (required for dsh10)
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   package:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'dsh10' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -115,7 +126,59 @@ jobs:
             ${{ runner.temp }}/candidate-a/candidate-evidence.json
           if-no-files-found: error
           retention-days: 7
+  dsh10:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dsh10' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      EXPECTED_SHA: ${{ inputs.candidate_sha }}
+      EVENT_SHA: ${{ github.sha }}
+      EVENT_REF: ${{ github.ref }}
+      SKILL_SOURCE_SHA: fb41698bcf1200a711fdd5dac97903b84b62b465
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - name: Verify dispatch scope
+        shell: pwsh
+        run: |
+          if ($env:EVENT_REF -cne 'refs/heads/feature/p10-02-dsh-integration' -or
+              $env:EXPECTED_SHA -cnotmatch '^[a-f0-9]{40}$' -or
+              $env:EXPECTED_SHA -cne $env:EVENT_SHA) { throw 'Unexpected dispatch ref or commit' }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify checkout and canonical input
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne $env:EXPECTED_SHA) { throw 'Checkout mismatch' }
+          git merge-base --is-ancestor $env:SKILL_SOURCE_SHA HEAD
+          if ($LASTEXITCODE) { throw 'Canonical source ancestry mismatch' }
+          git diff --exit-code $env:SKILL_SOURCE_SHA HEAD -- skills plugin.json
+          if ($LASTEXITCODE) { throw 'Canonical inputs changed' }
+          git --version
+          node --version
+          python --version
+      - name: Install pinned build-only YAML parser
+        run: python -m pip install -r packaging/requirements.txt
+      - name: Deferred Git fixtures only
+        if: ${{ runner.os == 'Linux' }}
+        run: node --test --test-name-pattern='^G0[1-6] ' tests/p9-r219.test.mjs
+      - name: Verify affected distribution outputs
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "dsh10-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          python -B tests/dsh10-packaging.py --candidate $env:EXPECTED_SHA --source $env:SKILL_SOURCE_SHA --output $out
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
   windows-packaging:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'dsh10' }}
     runs-on: windows-latest
     timeout-minutes: 10
     env:
