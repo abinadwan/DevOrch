@@ -91,4 +91,6 @@ The saved bundle selection sequence matches baseline exactly, with no DevOrch de
 | D09-T04 | On separately approved versions and immutable supported origin, verify native upgrade, distinguish downgrade refusal from native rollback capability, and test authorized manual recovery separately with before/after state readback. The proposed alpha pair is not reserved. |
 | D09-T05 | Read back the full fresh-session provider/skill state and unrelated provider/selection/configuration integrity from a verified before/after baseline, including patch bytes and semantics. |
 
-Recommend scoped closure only by explicit owner approval of the residual configuration uncertainty and sequencing exception. No deferred gate is waived. No change to progress, tests, host configuration or artifact.
+## Owner scoped closure
+
+The owner accepted candidate `8f89961550e1dd9589c6fe91cc40850ec127a266` and closed DSH-09 — ACCEPTED WITH LIMITATIONS. Progress: 9/12 (75%). Existing test dispositions stand, without reruns. Shared Desktop `0.2.2-rc.5` evidence does not prove independent isolation or clean installation. Winning-source and post-removal provider/skill inventories are incomplete. Synthetic conflicts remain blocked; native upgrade and manual recovery were not tested and native rollback is unverified. The owner accepted the unattributed Cordis digest difference without inferring full configuration restoration or authorizing host changes. The deferred matrix above is carried into DSH-10 design without waiving any final gate.
