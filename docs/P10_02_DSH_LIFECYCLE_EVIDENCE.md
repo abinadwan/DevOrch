@@ -72,3 +72,23 @@ Expected source for each row: `devorch-filesystem`, installed bundle `skills/<ID
 | wayfinder | Model | Not verified |
 | writing-plans | Model | Not verified |
 | writing-skills | Model | Not verified |
+
+## Final read-only reconciliation
+
+Readback at local `d1bd30bf860661d52301b5688bb3f870508922a4` (parent `690580b55a94757ab52fd82b775ba7d0e3130bdb`, remote `3c081f52b092a239bbd8fc16527d399ef6e33294`) confirmed the same post-removal Cordis patch digest. The saved baseline holds digests, package manifest fingerprints and selections, not the previous YAML bytes. No copy matching the pre-install digest was found among the three profile files named `cordis.patch.yml*` (including the current file), or a separate patch candidate in the task workspace. Digest mismatch establishes different bytes, not which bytes or whether semantics changed. Read-only YAML composition of the current file succeeded (sequence root); no scalar matched `devorch`, `customSkillDirs` or `providerName` case-insensitively. This is not a runtime inventory or proof that unrelated configuration is semantically unchanged.
+
+Installed Plugin Manager `lib/index.js` lines 3091–3113 and 3235–3260 show deselection updating the profile manifest, reloading, checking that contributed rows are no longer active, and then running package removal and publishing/reloading. This path does not directly serialize the profile Cordis patch. Individual plugin toggles can persist patch overrides, but no evidence attributes this digest difference to a toggle, ordinary formatting, or another specific write. Exact configuration diff and cause remain unknown; no restoration or host mutation attempted.
+
+The saved bundle selection sequence matches baseline exactly, with no DevOrch dependency or install directory and no sampled run marker. No independent live per-provider inventory or all-26 ownership observation was available via this session's supported read interfaces; no skill was invoked. Fresh-session absence remains limited to the maintainer's previous three-name observation. Preservation of unrelated live providers and exact patch semantics remain unverified. D09-T05 stays PARTIAL; all other dispositions remain unchanged.
+
+### Proposed DSH-10 deferred matrix (not executed or approved by this record)
+
+| Original ID | Deferred criterion and evidence |
+|---|---|
+| D09-T01 | Qualify independent Desktop roots and process, then prove clean installation and activation of an exact digest in that environment. |
+| D09-T02 | Verify the remaining per-name winning sources via supported runtime evidence, bound to provider and installed bytes; cover cross-cwd resource resolution. |
+| D09-T03 | Exercise synthetic provider and name conflicts only in a qualified environment. Observe actual winner and fail closed on unknown ownership; do not claim enforced protection without proof. |
+| D09-T04 | On separately approved versions and immutable supported origin, verify native upgrade, distinguish downgrade refusal from native rollback capability, and test authorized manual recovery separately with before/after state readback. The proposed alpha pair is not reserved. |
+| D09-T05 | Read back the full fresh-session provider/skill state and unrelated provider/selection/configuration integrity from a verified before/after baseline, including patch bytes and semantics. |
+
+Recommend scoped closure only by explicit owner approval of the residual configuration uncertainty and sequencing exception. No deferred gate is waived. No change to progress, tests, host configuration or artifact.
