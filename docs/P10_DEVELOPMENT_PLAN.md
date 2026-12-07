@@ -267,7 +267,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Dependencies | P10-01 (closure or separately approved exception) |
 | Skill Count | 26 |
 | Priority | High |
-| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 development candidate awaiting owner review. Progress: 7/12 (58.33%). See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). |
+| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 design next. Progress: 8/12 (66.67%). See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). |
 
 ### الهدف
 
@@ -286,7 +286,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | DSH-07 | Recovery & operation safeguards | اختبار الاستعادة بعد الانقطاع، حفظ ملكية المهمة، التحقق من الآثار قبل إعادة المحاولة، وضمانات المصدر/الهدف والعمليات الذرية عند توفرها؛ منع العمليات غير الآمنة عند غياب الضمانات. |
 | DSH-08 | Independent distribution package | بناء حزمة DSH مستقلة من شجرة المهارات المشتركة، مع package.json وdsh.bundle.patch وcordis.patch.yml إذا أكد البحث مواصفاتها؛ تضمين المراجع والأصول اللازمة والإشعارات القانونية والمخزون والبصمات. لا تحويل plugin.json إلى Manifest خاص بـ DSH، ولا تغيير صيغة توزيعة OpenAI لأجل التحميل. |
 | DSH-09 | Native lifecycle tests | اختبار التثبيت النظيف والتحميل والتفعيل والتحديث والرجوع والإزالة، حفظ إعدادات وبيانات المستخدم، والتحقق من الهوية الفعلية للحزمة وإزالة آثارها المملوكة فقط. على بصمة حزمة التوزيع النهائية: إثبات الفائز ومصدره لكل مهارة، والتحقق من التعارضات دون استبدال صامت في بيئة مناسبة، وغياب المهارات في جلسة جديدة بعد الإزالة، وسلامة الاعتماديات قبل/بعد. إثبات حقن `/triage` عند الحاجة لقبول المرشح النهائي؛ ثبت مصدره للعينة فقط. ترحيل معتمد لا يلغي بوابات القبول. |
-| DSH-10 | Regression & platform verification | فحوصات بنيوية وتوجيه وتكامل وسلوك مستهدفة عبر ChatGPT وCodex وDSH، وفحوصات التغليف الإلزامية Windows/Linux؛ المحافظة على مسارات الاستيراد الحالية الموثقة (بما فيها Claude ضمن حدود التحقق السابق). |
+| DSH-10 | Regression & platform verification | فحوصات بنيوية وتوجيه وتكامل وسلوك مستهدفة عبر ChatGPT وCodex وDSH، وفحوصات التغليف الإلزامية Windows/Linux؛ المحافظة على مسارات الاستيراد الحالية الموثقة (بما فيها Claude ضمن حدود التحقق السابق). يُرحّل من DSH-08 اختبار Linux والروابط الرمزية والانحدار المتأثر بحسب القدرات المتاحة، دون رفع النتائج الجزئية إلى PASS. |
 | DSH-11 | Documentation & discoverability | دليل تثبيت واستخدام وتحديث وإزالة، مصفوفة القدرات والقيود والإصدارات المختبرة، تحديث README وقنوات اكتشاف DSH المتاحة وشارة توافق بعد إثبات الدعم؛ لا نشر أو ادعاء اعتماد قبل الموافقة. |
 | DSH-12 | Independent acceptance & closure | مراجعة مستقلة للأدلة والتراخيص والحزم والضمانات؛ اعتماد المرشح ثم الدمج والنشر والتحقق والإغلاق عبر البوابات المعتمدة، بتصاريح منفصلة. |
 
@@ -1324,7 +1324,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
 | P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; qualified lifecycle evidence ACCEPTED; stage CLOSED |
-| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 development candidate awaiting owner review; 7/12 (58.33%) |
+| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 design next; 8/12 (66.67%) |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
 | P10-05 | 0.6.0 | PLANNED |
@@ -1439,7 +1439,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ## 33. Current Checkpoint
 
-**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 development candidate awaiting owner review; 7/12 (58.33%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). See the [DSH-06 closure and deferred verification](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure). DSH-07 Build & Test was authorized; see [recovery evidence](P10_02_DSH_RECOVERY_EVIDENCE.md). Owner accepted DSH-07 within documented limitations. DSH-10 retains the relevant runtime checks listed in the recovery evidence ledger.
+**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 design next; 8/12 (66.67%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). See the [DSH-06 closure and deferred verification](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure). DSH-07 Build & Test was authorized; see [recovery evidence](P10_02_DSH_RECOVERY_EVIDENCE.md). Owner accepted DSH-07 within documented limitations. DSH-10 retains the relevant runtime checks listed in the recovery evidence ledger.
 
 **Deferred DSH-08/09 icon requirement:** In DSH-08 set `icon` and `exports["./icon"]` to `./assets/composer-icon.png` and add the asset to `files`, preserving runtime exports and configuration. Inspect the actual packed archive for path containment, PNG format, size (≤256 KiB), digest and artwork provenance/licensing. See the [pinned bundle example](https://github.com/abinadwan/DSH-ABINADWAN-Plugins-Suite/blob/46694eaeb5dfa32fa6ccd44f5cdc298b9cad09f2/package.json). In DSH-09 visually verify the icon in the approved bundle's Plugin Manager entry and details page, without generic fallback or metadata errors. Archive presence is not UI evidence. No packaging, linking or installation during DSH-07.
 
