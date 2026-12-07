@@ -1,0 +1,25 @@
+{
+  "name": "devorch",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "DevOrch DSH development bundle; not the stable OpenAI distribution.",
+  "license": "MIT",
+  "engines": { "dsh": "0.2.2-rc.5" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "icon": "./assets/composer-icon.png",
+  "exports": { "./icon": "./assets/composer-icon.png" },
+  "files": [
+    "cordis.patch.yml",
+    "dsh/adapter.mjs",
+    "dsh/skills-integrity.json",
+    "skills/",
+    "assets/composer-icon.png",
+    "assets/avatar.png",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "packaging/distribution-policy.json",
+    "docs/APPROVED_SKILLS_INVENTORY.json",
+    "docs/SUPERPOWERS_INVENTORY.json"
+  ]
+}

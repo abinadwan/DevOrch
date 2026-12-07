@@ -1,0 +1,4 @@
+- insert:
+    - id: devorch-skill-filesystem
+      name: ./dsh/adapter.mjs
+      config: {}

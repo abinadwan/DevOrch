@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "P10-01 candidate inventory; deterministic proposal from the pinned skill implementation reviewed against the prior P9 inventory (four modified blobs, five new references, no removals). Integrity only, not runtime certification or acceptance.",
-  "sourceCommit": "2b056f0f3a259ae37a0ac8f2f84e9a5e7c1804a3",
+  "sourceCommit": "fb41698bcf1200a711fdd5dac97903b84b62b465",
   "files": [
     {
       "path": "skills/brainstorming/SKILL.md",
@@ -80,7 +80,7 @@
     },
     {
       "path": "skills/development-orchestration/SKILL.md",
-      "sha": "80637a89f71b084490cbf1490e01590dbb513f1f",
+      "sha": "cf77eff0b6e8a5b2b2bc7fb9d75bd958fa54a5bd",
       "mode": "100644"
     },
     {
@@ -120,7 +120,7 @@
     },
     {
       "path": "skills/development-orchestration/references/integrations.md",
-      "sha": "6acb9f350f2b499bba6ce7a515a382c5b1ce2707",
+      "sha": "7b635ed0a6bb80487bbf07a2a6ad58d1695d482e",
       "mode": "100644"
     },
     {
@@ -160,7 +160,7 @@
     },
     {
       "path": "skills/dispatching-parallel-agents/SKILL.md",
-      "sha": "cdf2a2851b2e0363f97452dfbb0da9aea51b5c97",
+      "sha": "51c314e55d6d3c00b2680045bbfdb59474cb60d2",
       "mode": "100644"
     },
     {
@@ -435,7 +435,7 @@
     },
     {
       "path": "skills/skill-discovery/references/host-compatibility.md",
-      "sha": "053e558fd1ab942fdf344fdf16e4099af09298a9",
+      "sha": "f92b5d9f47fcef66c83b60fe71d54e75552acebc",
       "mode": "100644"
     },
     {
@@ -495,7 +495,7 @@
     },
     {
       "path": "skills/subagent-driven-development/references/preflight.md",
-      "sha": "6237528242e01661fa7134d3200debfe194234c2",
+      "sha": "2b223066003969af40f3238b8dc439a24e31315c",
       "mode": "100644"
     },
     {
@@ -700,7 +700,7 @@
     },
     {
       "path": "skills/using-git-worktrees/SKILL.md",
-      "sha": "a58faf7fb443572dc602e33f98873cd96f916f8a",
+      "sha": "5e9f96df7b850ca8523f10af490cacd9914498b6",
       "mode": "100644"
     },
     {
