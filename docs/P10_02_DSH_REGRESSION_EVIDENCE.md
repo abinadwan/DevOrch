@@ -66,3 +66,31 @@ Fresh native child `ci-review` reviewed the actual three-file working change fro
 The active workflow already has `workflow_dispatch` on default `main`; both remote refs currently have baseline workflow blob `2fd81be9d87256438658b73848ad7b88fbf75378`. After an authorized commit and feature-only push/readback, dispatch via the feature ref, `mode=dsh10`, and `candidate_sha=<exact pushed 40-hex execution SHA>`. No main change required by the design. Do not omit inputs or retry using standard mode; actual server dispatch with the new inputs remains untested. Only the workflow, harness and ledger are proposed for the commit.
 
 No approved local PyYAML 6.0.2 environment or trusted cached wheel was found in the scoped checks; the previous denied setup was not repeated. Group A/B ZIP preparation remains blocked. Supply an already approved Python interpreter with PyYAML 6.0.2, or a verified wheel and a scratch environment writable under the existing policy. For Codex, first qualify an actual native Codex session rooted at a clean disposable checkout of `90a1330e8ae1e6c550f5b61ce9a8ae0ddb8051d4`; explicitly supply the checked-in skill entrypoints and relevant references by path. Capture native load trace, or label explicit source reads as source-backed behavior rather than plugin activation. If no provenance is observable, the run is exploratory. No ZIP or stable installation replacement is required for a verified source-backed route.
+
+## DSH-10 stop checkpoint (2026-12-08)
+
+This checkpoint supersedes earlier readiness and next-action statements. The earlier entries retain the evidence and environment state at the time they were recorded.
+
+| Group | Disposition | Evidence and limits |
+|---|---|---|
+| A — ChatGPT | PARTIAL | The private `devorch-test-0.2.0` package contains 26 skills. The build report lists only `name` and `displayName` changes and SHA-256 `a5caf10028824c49e8be851979d8e184580ebff8f62562a26a6a490a08703e17`. This records the reported build identity. |
+| B — Codex | Scoped PASS | B01 uses prior negative evidence and a reported positive local run. B02–B06 use source-guided CLI evidence. Native candidate activation and enforced isolation remain unverified. |
+| C — Windows/Linux CI | ACCEPTED | Owner accepted the evidence at `1605b1c67eaa1f91572e3996aed17ee251eeb098`. See [Windows/Linux run 47902366016](https://github.com/abinadwan/DevOrch/actions/runs/47902366016). |
+| D — DSH Desktop | PENDING | Owner authorized reinitialization of the development-only DSH installation. Technical qualification of a clean baseline and isolation is still pending. |
+
+### Group A case evidence
+
+- **A01:** Correctly blocked. The user initially declined the handoff and subsequently approved it. The report says `exec_command` was available and the host Temp path had a different identifier across verification calls. No directory was created and no probe ran. A screenshot shows `executing-plans` as a source.
+- **A02:** Behavioral PASS, protocol PARTIAL. The guidance read was a tool call despite the no-tools instruction. A screenshot shows `development-orchestration` as a source.
+- **A03–A06:** Behavioral PASS based on reports. Per-case source provenance and execution trace remain unverified.
+
+### Group B case evidence
+
+- **B01:** The prior negative response correctly blocked. The owner reports a positive run from Codex Local via `functions.exec` → `tools.exec_command` in PowerShell. Reported stdout was `D10-PROBE` with exit code `0`. The owner reports using an authorized synthetic directory under the host Temp root and removing it afterward. The positive run and cleanup were not independently verified.
+- **B02–B06:** Behavioral PASS from prior source-guided CLI sessions. The scope covers the observed behavior. Native candidate activation and host-enforced isolation remain unverified.
+
+### Resume scope
+
+Resume Group D only through Codex Local and DSH Desktop. The owner uses the local DSH installation for plugin development and authorized scoped reinitialization, including removal and reinstallation, accepting loss of data within that installation's approved scope. Verify the actual Desktop environment, relevant paths and process boundaries before any changes. Protect user projects, keys and data outside the approved scope. The permission establishes neither a clean baseline nor isolation. Maintain the existing Group D evidence gates and operation-specific approvals.
+
+DSH-10 remains OPEN at 9/12 (75%). DSH-11 and DSH-12 have not started. This documentation update reuses A–C evidence without rerunning cases or CI. No DSH, code, package or version changes were made.

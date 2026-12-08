@@ -267,7 +267,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 | Dependencies | P10-01 (closure or separately approved exception) |
 | Skill Count | 26 |
 | Priority | High |
-| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-10 design next. Progress: 9/12 (75%). See [targeted evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). |
+| Status | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-10 OPEN (A PARTIAL, B scoped PASS, C accepted, D pending). Progress: 9/12 (75%). See [DSH-10 checkpoint](P10_02_DSH_REGRESSION_EVIDENCE.md#dsh-10-stop-checkpoint-2026-12-08). |
 
 ### الهدف
 
@@ -1326,7 +1326,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 |---|---|---|
 | P10-00 | Baseline | MERGED (readiness; no standalone release) |
 | P10-01 | 0.2.0 | v0.2.0 PUBLISHED; behavioral tests ACCEPTED / CLOSED; qualified lifecycle evidence ACCEPTED; stage CLOSED |
-| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-10 design next; 9/12 (75%) |
+| P10-02 | 0.3.0 | IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-10 OPEN (A PARTIAL, B scoped PASS, C accepted, D pending); 9/12 (75%) |
 | P10-03 | 0.4.0 | PLANNED |
 | P10-04 | 0.5.0 | PLANNED |
 | P10-05 | 0.6.0 | PLANNED |
@@ -1441,7 +1441,7 @@ Execution checkpoint: [approved detailed design and acceptance cases](P10_01_DES
 
 ## 33. Current Checkpoint
 
-**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-10 design next; 9/12 (75%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). See the [DSH-06 closure and deferred verification](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure). DSH-07 Build & Test was authorized; see [recovery evidence](P10_02_DSH_RECOVERY_EVIDENCE.md). Owner accepted DSH-07 within documented limitations. DSH-10 retains the relevant runtime checks listed in the recovery evidence ledger.
+**Current: P10-02 IN PROGRESS — DSH-04 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-05 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-06 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-07 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-08 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-09 CLOSED (ACCEPTED WITH LIMITATIONS); DSH-10 OPEN (A PARTIAL, B scoped PASS, C accepted, D pending); 9/12 (75%).** See the [closure ledger](P10_02_DSH_SKILL_DISCOVERY_EVIDENCE.md#owner-scoped-acceptance-and-closure) and [DSH-05 evidence](P10_02_DSH_ORCHESTRATION_EVIDENCE.md). See the [DSH-06 closure and deferred verification](P10_02_DSH_EXECUTION_EVIDENCE.md#owner-scoped-closure). DSH-07 Build & Test was authorized; see [recovery evidence](P10_02_DSH_RECOVERY_EVIDENCE.md). Owner accepted DSH-07 within documented limitations. DSH-10 retains the relevant runtime checks listed in the recovery evidence ledger. Resume Group D only via Codex Local and DSH Desktop after technical environment verification. The owner approved scoped reinitialization of the development DSH installation. Protect user projects, keys and data outside the approved scope. Clean baseline and isolation remain unverified. DSH-11 and DSH-12 have not started. See the [DSH-10 checkpoint](P10_02_DSH_REGRESSION_EVIDENCE.md#dsh-10-stop-checkpoint-2026-12-08).
 
 **Deferred DSH-08/09 icon requirement:** In DSH-08 set `icon` and `exports["./icon"]` to `./assets/composer-icon.png` and add the asset to `files`, preserving runtime exports and configuration. Inspect the actual packed archive for path containment, PNG format, size (≤256 KiB), digest and artwork provenance/licensing. See the [pinned bundle example](https://github.com/abinadwan/DSH-ABINADWAN-Plugins-Suite/blob/46694eaeb5dfa32fa6ccd44f5cdc298b9cad09f2/package.json). In DSH-09 visually verify the icon in the approved bundle's Plugin Manager entry and details page, without generic fallback or metadata errors. Archive presence is not UI evidence. No packaging, linking or installation during DSH-07.
 
